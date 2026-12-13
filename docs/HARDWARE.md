@@ -1,0 +1,116 @@
+# TDV2USB hardware
+
+Every fact names its source. **NOT VALIDATED** means nobody has checked it on the real keyboard.
+
+## Sources
+
+| Name | What |
+|---|---|
+| DESIGN | RetroCore repository, `Nuget/_shared/docs/tdv4580-keyboard-usb-adapter.md`: the earlier study for this adapter (ROM disassembly, 1980 hardware manual) |
+| MAMMUX | https://github.com/Mammux/tdv2200kbd, `docs/hardware.md`, read 2026-12-13: a 4580 board from 1987, traced by its owner. The repository has no licence: read it for facts, do not copy code |
+| MAX | MAX3483-MAX3491 datasheet, copy in the HDLCGW repository, `docs/MAX3483-MAX3491.pdf` |
+| HDLCGW | HDLCGW repository, `docs/S2-S3-Dual-Target-Brief.md`, and the parts list of its board |
+
+## The keyboard's signals
+
+| Signal | Direction | What |
+|---|---|---|
+| +5 V | to keyboard | the only supply, 4.75 to 5.25 V (MAMMUX) |
+| GND | - | |
+| TRANS+ / TRANS- | from keyboard | wire pair, 2400 baud, 8 data bits, no parity, 1 stop bit |
+| REC+ / REC- | to keyboard | wire pair, 600 baud, 8 data bits, no parity |
+
+- The pairs are RS-422: the two wires of a pair always swing opposite ways. Inside the keyboard
+  an AM26LS31 sends and an AM26LS32 receives (MAMMUX).
+- It is not RS-232. RS-232 voltages can damage the keyboard (MAMMUX).
+- No reset, bell or click wire. Those are bytes on the serial line (DESIGN).
+- The two directions run at different speeds, so the firmware uses two UARTs.
+
+## The connector
+
+**The order of the signals on the RJ plug is NOT KNOWN.** No source found on 2026-12-13 describes a
+4580 with an RJ plug. The published 4580 cable ends in a 9-pin D plug:
+
+| 9-pin D | Inside the keyboard (J2) | Signal | Wire | Chip pin in the keyboard |
+|---|---|---|---|---|
+| 3 | 1 | +5 V | red | AM26LS31 pin 16 |
+| 7 | 2 | REC+ | blue | AM26LS32 pin 2 |
+| 2 | 3 | REC- | white | AM26LS32 pin 1 |
+| 9 | 4 | TRANS+ | brown | AM26LS31 pin 2 |
+| 4 | 5 | TRANS- | yellow | AM26LS31 pin 3 |
+| 6 | 6 | GND | black | AM26LS31 pin 8 |
+
+(MAMMUX; the same table was measured by another owner in 2013.)
+
+GUESS, NOT VALIDATED: the RJ contacts may follow the J2 order, 1 to 6 or reversed. Reversed puts
++5 V on GND, so this must be measured. Use [MEASURE-FIRST.md](MEASURE-FIRST.md).
+
+**TDV 1200 keyboards are not supported.** Photos of one show an RJ-type socket and no RS-422 chip.
+Its signals are unknown: do not plug one in.
+
+## The circuit
+
+```
+PC --USB--> S2/S3 Mini --3.3 V--> MAX3490E --two wire pairs--> RJ socket --> keyboard
+                |                                                  ^
+                +-- USB 5 V ---------- power part ------ +5 V -----+
+```
+
+### Line chip: one MAX3490E
+
+| Chip pin | Name | Goes to |
+|---|---|---|
+| 1 | VCC | 3.3 V, with 100 nF to GND |
+| 2 | RO | module RX pad |
+| 3 | DI | module TX pad |
+| 4 | GND | GND |
+| 5 | Y (+ out) | REC+ |
+| 6 | Z (- out) | REC- |
+| 7 | B (- in) | TRANS- |
+| 8 | A (+ in) | TRANS+ |
+
+Limits read in MAX, which answer the open questions in DESIGN:
+
+- The receiver works with common-mode voltages from -7 V to +12 V, so 0 to 5 V signals are fine.
+- The driver gives at least 2.0 V between the wires into 100 ohm. DESIGN says the AM26LS32 needs
+  about 0.2 V; that figure was not checked in the AM26LS32 datasheet.
+- DI needs 2.0 V for a high level, so 3.3 V logic drives it directly.
+- The copy read is for the MAX3490, not the E version with stronger static protection.
+
+### Module pads, same board for S2 and S3
+
+| Signal | Module header | S2 Mini | S3 Mini |
+|---|---|---|---|
+| TX (to keyboard) | J2.6 | GPIO11 | GPIO11 |
+| RX (from keyboard) | J2.5 | GPIO9 | GPIO13 |
+| 3.3 V | J2.8 | 3V3 | 3V3 |
+| GND | J4.7, J3.7 | GND | GND |
+| USB 5 V | J3.8 | VBUS | VBUS |
+
+These are the data pads HDLCGW uses, and its pad table was checked against the makers' drawings.
+
+### Power: the main risk
+
+- Below about 4.65 V the keyboard stays in reset and beeps all the time (MAMMUX).
+- With a 500 mA polyfuse MAMMUX measured 4.25 V at the keyboard: it did not start. With a plain
+  wire it got 4.93 V. MAMMUX concludes that the keyboard draws close to 500 mA; it was not measured.
+- A PC's USB 2.0 port is specified for 500 mA, and the ESP32 needs some of that.
+
+So: no polyfuse in the 5 V path, and the current must be measured before the power part is chosen.
+If keyboard plus module is above 500 mA, the board needs a second 5 V input. Not checked: how much
+current the Mini modules can pass from USB to their VBUS pad.
+
+## Parts already used on the HDLCGW board (made for JLCPCB)
+
+| Part | LCSC number |
+|---|---|
+| MAX3490EESA, SOIC-8 | C23404 |
+| 100 nF, 0603 | C14663 |
+| 1 uF, 0603 | C1592 |
+| ME6211C33M5G-N, 3.3 V regulator | C82942 |
+
+Stock and price not checked. The RJ socket is not chosen: it must fit the real plug. KiCad 9 has
+footprints for two 6-contact sockets, `RJ12_Amphenol_54601-x06_Horizontal` and
+`RJ25_Wayconn_MJEA-660X1_Horizontal`.
+
+Firmware: see [FIRMWARE.md](FIRMWARE.md).
