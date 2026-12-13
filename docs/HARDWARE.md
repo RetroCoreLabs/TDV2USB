@@ -40,13 +40,21 @@ Every fact names its source. **NOT VALIDATED** means nobody has checked it on th
 | 4 | 5 | TRANS- | yellow | AM26LS31 pin 3 |
 | 6 | 6 | GND | black | AM26LS31 pin 8 |
 
-(MAMMUX; the same table was measured by another owner in 2013.)
+(MAMMUX; the same table was measured by another owner in 2013.) Tandberg's own TDV 2200 Hardware
+Manual, publication 392894, gives the same signals on both ends: printed page 22, section 4.1 (9-pin
+plug) and page 25, section 5.1 (inside the keyboard). Both pages were checked in the scan on
+2026-12-14. That manual is from 1980 and has no RJ plug.
 
 GUESS, NOT VALIDATED: the RJ contacts may follow the J2 order, 1 to 6 or reversed. Reversed puts
 +5 V on GND, so this must be measured. Use [MEASURE-FIRST.md](MEASURE-FIRST.md).
 
-**TDV 1200 keyboards are not supported.** Photos of one show an RJ-type socket and no RS-422 chip.
-Its signals are unknown: do not plug one in.
+**TDV 1200 keyboards are not supported.** The photos of one (Tandberg order no. 967043) show a
+6-contact RJ socket, and next to it an ordinary logic chip, CD74HC244, but no RS-422 chip. Its
+signals are unknown: do not plug one in. No manual found describes that socket; the two TDV 1200
+user guides only say to connect the cable.
+
+**So a keyboard with an RJ12 plug may be a TDV 1200 type.** Read the label underneath before
+anything else: step 1 in [MEASURE-FIRST.md](MEASURE-FIRST.md).
 
 ## The circuit
 
@@ -99,6 +107,25 @@ These are the data pads HDLCGW uses, and its pad table was checked against the m
 So: no polyfuse in the 5 V path, and the current must be measured before the power part is chosen.
 If keyboard plus module is above 500 mA, the board needs a second 5 V input. Not checked: how much
 current the Mini modules can pass from USB to their VBUS pad.
+
+## Breadboard: the HDLCGW one can be used
+
+Only for a keyboard with RS-422 chips (4580). The HDLCGW breadboard already has its data line on the
+same S2 Mini pins as this project: GPIO11 out, GPIO9 in. Leave its clock half unconnected.
+
+| Keyboard signal | MAX3490E (3.3 V) | or two MAX485 modules (5 V) |
+|---|---|---|
+| REC+ | pin 5 (Y) | sending module, A |
+| REC- | pin 6 (Z) | sending module, B |
+| TRANS+ | pin 8 (A) | listening module, A |
+| TRANS- | pin 7 (B) | listening module, B |
+
+- The MAX3490E is the better choice: the real board uses it and it needs no level shifter.
+- MAX485 modules need DE and /RE at 5 V on the sending one and at GND on the listening one. They work
+  at 5 V, so the two logic wires must go through the level shifter (TXS0108E). A 5 V signal straight
+  into the ESP32 can destroy it. That A is the plus wire on these modules is an assumption.
+- The keyboard needs its own +5 V and GND wires. HDLCGW has no 5 V on its line plug.
+- Nothing here has been tried yet.
 
 ## Parts already used on the HDLCGW board (made for JLCPCB)
 

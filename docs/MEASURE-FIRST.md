@@ -6,14 +6,15 @@ Keyboard **unplugged from everything** for steps 1 to 4. Multimeter on continuit
 
 | Question | Answer |
 |---|---|
-| Item number on the label under the keyboard (expected 4580) | |
+| Type and item number on the label under the keyboard (expected TDV 2200 S, 4580) | |
 | Number of gold contacts in the RJ plug | |
 | Width of the plug body in mm | |
 | Does the cable come off at the keyboard end? What plug is there? | |
 | Marking on the two line chips (expected AM26LS31 and AM26LS32) | |
 | Marking on the crystal (expected 5.76 MHz) | |
 
-Stop if there are no such line chips: the circuit in HARDWARE.md is then wrong for this keyboard.
+Stop if the label says TDV 1200, or if there are no such line chips: the circuit in HARDWARE.md is
+then wrong for this keyboard.
 
 ## 2. Contact numbers
 
