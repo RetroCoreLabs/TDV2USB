@@ -1,0 +1,8 @@
+# Build output
+build/
+src/build/
+__pycache__/
+# KiCad automatic backups, per-user view settings and footprint cache
+*-backups/
+*.kicad_prl
+fp-info-cache
