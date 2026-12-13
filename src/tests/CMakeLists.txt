@@ -9,7 +9,8 @@ enable_testing()
 option(HOUSE_WERROR "Stop the build on any warning (set on GitHub)" OFF)
 
 set(FIRMWARE ${CMAKE_CURRENT_SOURCE_DIR}/../TDV2USB)
-add_executable(test_keymap test_keymap.c ${FIRMWARE}/tdv_decoder.c ${FIRMWARE}/tdv_keymap.c)
+add_executable(test_keymap test_keymap.c
+    ${FIRMWARE}/tdv_control.c ${FIRMWARE}/tdv_decoder.c ${FIRMWARE}/tdv_keymap.c)
 target_include_directories(test_keymap PRIVATE ${FIRMWARE})
 target_compile_options(test_keymap PRIVATE
     -Wall -Wextra -Wformat=2 -Wimplicit-fallthrough

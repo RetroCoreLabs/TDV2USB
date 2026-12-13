@@ -32,6 +32,7 @@ typedef struct
 {
     uint8_t modifiers;
     uint8_t usage;
+    bool special;           // A Tandberg key that a PC keyboard does not have
 } TdvStroke;
 
 /**

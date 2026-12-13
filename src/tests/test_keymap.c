@@ -8,6 +8,7 @@
 
 #include <stdio.h>
 
+#include "tdv_control.h"
 #include "tdv_decoder.h"
 #include "tdv_keymap.h"
 
@@ -110,12 +111,14 @@ static void test_every_rom_key(void)
             check_code(shifted, false, &other);
             check(other.usage == plain.usage, "Shift keeps the PC key", shifted);
             check(other.modifiers == (plain.modifiers | TDV_MOD_SHIFT), "Shift is held", shifted);
+            check(other.special == plain.special, "special with Shift too", shifted);
         }
         if (((flags & 0x08u) != 0) && (ctrl != normal))
         {
             check_code(ctrl, (flags & 0x10u) != 0, &other);
             check(other.usage == plain.usage, "Ctrl keeps the PC key", ctrl);
             check(other.modifiers == (plain.modifiers | TDV_MOD_CTRL), "Ctrl is held", ctrl);
+            check(other.special == plain.special, "special with Ctrl too", ctrl);
         }
     }
 }
@@ -170,12 +173,88 @@ static void test_known_keys(void)
     check(stroke.usage == 0x3A, "P1 is F1", 0xA0);
 }
 
+// Types a key code through the same two steps the main program uses.
+static bool is_typed(const TdvControl *control, uint8_t code)
+{
+    TdvStroke stroke;
+
+    check_code(code, false, &stroke);
+    return tdv_control_may_type(control, &stroke);
+}
+
+static void test_special_keys_are_off_until_asked(void)
+{
+    // STRYK, its Shift code, P1, HJELP, SLUTT, FUNK, EKSP INNS, LOKAL, F1, TAB+.
+    static const uint8_t special[] = {0xF1, 0xD0, 0xA0, 0xCB, 0xCC, 0xC1, 0x90, 0xFA, 0x9D, 0x87};
+    // A, Shift+A, AE, Return, up arrow, Home, DEL, pad 1, pad ENTER, TAB, roll up.
+    static const uint8_t standard[] = {0x61, 0x41, 0x3A, 0xCD, 0xB1, 0xB8,
+                                       0x7F, 0xE1, 0xED, 0x99, 0xC5};
+    TdvControl control;
+    TdvStroke stroke;
+
+    tdv_control_reset(&control);
+    for (size_t i = 0; i < sizeof special; i++)
+    {
+        check(!is_typed(&control, special[i]), "special key is silent at start", special[i]);
+    }
+    for (size_t i = 0; i < sizeof standard; i++)
+    {
+        check(is_typed(&control, standard[i]), "standard key types at start", standard[i]);
+    }
+    check(tdv_control_take(&control, 'S') == TDV_ACTION_NONE, "S stays in the adapter", 'S');
+    for (size_t i = 0; i < sizeof special; i++)
+    {
+        check(is_typed(&control, special[i]), "special key types after S", special[i]);
+    }
+    (void)tdv_control_take(&control, 's');
+    check(!is_typed(&control, 0xF1), "s switches them off", 0xF1);
+    (void)tdv_control_take(&control, 'S');
+    tdv_control_reset(&control);
+    check(!is_typed(&control, 0xF1), "closing the port switches them off", 0xF1);
+
+    // Whatever the key, nothing with Alt or above F12 may get out while special keys are off.
+    for (unsigned code = 0; code < 256; code++)
+    {
+        const TdvEvent event = {TDV_EVENT_KEY, (uint8_t)code, false};
+        if (tdv_keymap_lookup(&event, &stroke) && tdv_control_may_type(&control, &stroke))
+        {
+            check((stroke.modifiers & TDV_MOD_ALT) == 0, "no Alt while off", code);
+            check((stroke.usage < 0x68) || (stroke.usage > 0x73), "no F13-F24 while off", code);
+        }
+    }
+}
+
+static void test_bytes_from_the_pc(void)
+{
+    TdvControl control;
+
+    tdv_control_reset(&control);
+    for (unsigned byte = 0; byte < 0x40; byte++)
+    {
+        check(tdv_control_take(&control, (uint8_t)byte) == TDV_ACTION_TO_KEYBOARD,
+              "keyboard command is passed on", byte);
+    }
+    for (unsigned byte = 0x40; byte < 256; byte++)
+    {
+        check(tdv_control_take(&control, (uint8_t)byte) != TDV_ACTION_TO_KEYBOARD,
+              "adapter command is kept", byte);
+    }
+    check(tdv_control_take(&control, 'I') == TDV_ACTION_IDENTIFY, "I asks who it is", 'I');
+    tdv_control_reset(&control);
+    (void)tdv_control_take(&control, 'R');
+    check(control.raw_codes && !is_typed(&control, 0x61), "raw codes stop the typing", 'R');
+    (void)tdv_control_take(&control, 'r');
+    check(!control.raw_codes && is_typed(&control, 0x61), "typing is back", 'r');
+}
+
 int main(void)
 {
     test_every_rom_key();
     test_reports_are_not_keys();
     test_break_release();
     test_known_keys();
+    test_special_keys_are_off_until_asked();
+    test_bytes_from_the_pc();
     printf("%d failures\n", s_failures);
     return (s_failures == 0) ? 0 : 1;
 }

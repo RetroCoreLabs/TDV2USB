@@ -8,20 +8,60 @@ tested on the PC. **Not yet run on a module or with a keyboard.**
 | `tdv_line.c` | Serial line: 2400 baud in, 600 baud out |
 | `tdv_decoder.c` | Bytes from the keyboard to events |
 | `tdv_keymap.c` | Key code to PC key |
+| `tdv_control.c` | What a PC program has switched on over the serial port |
 | `TDV2USB.ino` | Main program. C++ only because the Arduino USB classes are |
 | `../tests/test_keymap.c` | Checks every key in keyboard ROM 965313, plain, with Shift and with Ctrl |
 
 ## How it behaves
 
-- It is a USB keyboard and a USB serial port at once. While a PC program has the serial port open,
-  that program gets the raw bytes and nothing is typed. Bytes it sends go to the keyboard (lamps,
-  beep).
+- It is a USB keyboard and a USB serial port at once.
+- Keys a PC keyboard also has (letters, digits, arrows, Return, TAB, Home, the number pad) always
+  type.
+- **Special keys send nothing at start.** These are the keys a PC keyboard does not have: STRYK,
+  MERK, P1-P8, F1-F8, HJELP, FUNK, SLUTT and the rest marked `true` in `tdv_keymap.c`. A PC program
+  switches them on over the serial port. They go silent again when it closes the port.
 - Each byte becomes one press and release. The keyboard repeats by itself while a key is held
   (after about 0.8 s, then every 50 ms), so holding a key works for text. Programs that need to
   know how long a key is held, such as games, will not work.
 - Ctrl and Shift alone send nothing from the keyboard, so the PC never sees them alone.
 - Keys go by position; the PC's keyboard layout picks the character. With a Norwegian layout the
   Tandberg signs that sit elsewhere on a PC ($ on Shift+4, ^ ~ and @ `) give the PC's sign.
+
+## The serial port
+
+A program finds the adapter by these USB names, not by the COM number:
+
+| What | Text |
+|---|---|
+| Product | `TDV2USB` |
+| Manufacturer | `RetroCore Labs` |
+| Serial number | the chip's own number, different on every module |
+| Name of the serial port itself | `TDV2USB Tandberg TDV 2200 S keyboard` |
+
+Do not look at the USB vendor and product numbers: they are the defaults of the ESP32 core, not
+ours, and differ between the S2 and the S3.
+
+Where a program should find the port name (not tried yet with this adapter): on Windows the device
+property `DEVPKEY_Device_BusReportedDeviceDesc`, on Linux the file `interface` of the USB interface
+under `/sys`. Windows' own list is expected to show only "USB Serial Device".
+
+Open the port with DTR and RTS on, at any speed except 1200 baud. Then send single bytes:
+
+| Byte | What it does |
+|---|---|
+| `I` | Answers with one line, see below |
+| `S` / `s` | Special keys on / off |
+| `R` / `r` | Raw codes on / off. While on, key codes go to the port and nothing is typed |
+| 00-3F | Passed on to the keyboard (lamps, beep) |
+| other | Ignored |
+
+The answer to `I`:
+
+```
+TDV2USB protocol=1 firmware=0.1.0 keyboard=TDV2200S-4580 line=ok special=0 raw=0
+```
+
+`line=ok` means the adapter's own serial line started. It does not mean a keyboard is plugged in.
 
 ## PC keys
 
@@ -46,9 +86,12 @@ LineFeed (D13) has no PC key.
 Arduino ESP32 core 3.3.12, from `src`:
 
 ```
-arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini TDV2USB
+arduino-cli compile --fqbn esp32:esp32:esp32s2 TDV2USB
 arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=default TDV2USB
 cmake -S tests -B <build folder> -G Ninja && cmake --build <build folder> && ctest --test-dir <build folder>
 ```
+
+The S2 is built as the general `esp32s2` board. The `lolin_s2_mini` choice always starts USB before
+our program runs, and then the names above cannot be set.
 
 The S3 must use `USBMode=default`; in the other mode it cannot be a USB keyboard, and the build stops.

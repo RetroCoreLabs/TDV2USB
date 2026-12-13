@@ -32,7 +32,7 @@ jobs:
       matrix:
         include:
           - name: s2-mini
-            board: esp32:esp32:lolin_s2_mini
+            board: esp32:esp32:esp32s2
           - name: s3-mini
             board: esp32:esp32:lolin_s3_mini:USBMode=default
     steps:

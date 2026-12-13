@@ -109,6 +109,9 @@ current the Mini modules can pass from USB to their VBUS pad.
 | 1 uF, 0603 | C1592 |
 | ME6211C33M5G-N, 3.3 V regulator | C82942 |
 
+For the breadboard: loose 6P6C sockets with six wires (type 623K), bought by Ronny. They have no
+pins for a board.
+
 Stock and price not checked. The RJ socket is not chosen: it must fit the real plug. KiCad 9 has
 footprints for two 6-contact sockets, `RJ12_Amphenol_54601-x06_Horizontal` and
 `RJ25_Wayconn_MJEA-660X1_Horizontal`.

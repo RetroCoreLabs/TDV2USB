@@ -29,6 +29,9 @@ plug.
    keys RetroTerm already uses for them.
  - Let a program read the keyboard's raw codes over a USB serial port, and light its lamps.
 
+The Norwegian keys and other keys a PC keyboard does not have send nothing until a program switches
+them on over the serial port: see [docs/FIRMWARE.md](docs/FIRMWARE.md#the-serial-port).
+
 These are what the firmware is written to do. See Status for what has been tried.
 
 ## Status
@@ -66,7 +69,7 @@ ctest --test-dir build/tests --output-on-failure
 ## Building from source
 
 ```
-arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini src/TDV2USB
+arduino-cli compile --fqbn esp32:esp32:esp32s2 src/TDV2USB
 arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=default src/TDV2USB
 ```
 
