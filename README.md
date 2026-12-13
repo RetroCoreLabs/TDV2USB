@@ -1,0 +1,112 @@
+# TDV2USB
+
+**TDV2USB is a small adapter board that lets you use a 1980s Tandberg terminal keyboard as a USB
+keyboard on a modern PC.**
+
+[![build](https://github.com/RetroCoreLabs/TDV2USB/actions/workflows/build.yml/badge.svg)](https://github.com/RetroCoreLabs/TDV2USB/actions/workflows/build.yml)
+[![licence](https://img.shields.io/github/license/RetroCoreLabs/TDV2USB)](LICENSE)
+
+[What it does](#what-you-can-use-it-for) · [Status](#status) · [Quick start](#quick-start) ·
+[Building](#building-from-source) · [The keyboard](#about-the-tandberg-tdv-2200-s-keyboard)
+
+> [!WARNING]
+> The order of the wires in the keyboard's RJ plug is not known yet. Do not connect a keyboard to
+> anything built from this repository: 5 V on the wrong wire can destroy it.
+
+## Why it exists
+
+The keyboard does not speak USB or PS/2. It sends its own key codes over two pairs of wires, at two
+different speeds, and needs 5 V from the machine it is plugged into. No PC can use it directly.
+
+TDV2USB sits in between. One end is USB, the other end is a socket for the keyboard's 6-contact RJ
+plug.
+
+## What you can use it for
+
+ - Type on a PC with the real keyboard. No driver is meant to be needed.
+ - Use the Norwegian word-processing keys (STRYK, KOPI, FLYTT, MERK and others) in the
+   [RetroTerm](https://github.com/RetroCoreLabs/RetroTerm) terminal program. They arrive as the PC
+   keys RetroTerm already uses for them.
+ - Let a program read the keyboard's raw codes over a USB serial port, and light its lamps.
+
+These are what the firmware is written to do. See Status for what has been tried.
+
+## Status
+
+No release yet.
+
+| Part | State |
+|---|---|
+| Firmware | Builds for the LOLIN S2 Mini and S3 Mini. Not yet run on a module |
+| Key map | Every key in the listing of keyboard ROM 965313 is tested on a PC, alone, with Shift and with Ctrl |
+| Wiring of the RJ plug | Not known. Must be measured |
+| Circuit board | Not drawn yet. The circuit is worked out on paper |
+
+What is left, in order: [docs/PLAN.md](docs/PLAN.md).
+
+## Prerequisites
+
+| # | Requirement | Needed for | How to check |
+|---|---|---|---|
+| 1 | arduino-cli with the ESP32 core 3.3.12 | building the firmware | `arduino-cli core list` |
+| 2 | CMake 3.16 or newer and a C11 compiler | the key map test | `cmake --version` |
+
+## Quick start
+
+There is no board to plug in yet. What runs today is the key map test, on a PC:
+
+```
+git clone https://github.com/RetroCoreLabs/TDV2USB.git
+cd TDV2USB
+cmake -S src/tests -B build/tests
+cmake --build build/tests
+ctest --test-dir build/tests --output-on-failure
+```
+
+## Building from source
+
+```
+arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini src/TDV2USB
+arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=default src/TDV2USB
+```
+
+## Current limitations
+
+ - Only the TDV 2200 S keyboard, item no. 4580. The TDV 1200 keyboard looks to have different
+   electronics: do not plug one in.
+ - The keyboard never tells when a key is let go. Typing and key repeat are covered, games are not.
+ - More in [docs/FIRMWARE.md](docs/FIRMWARE.md#limits-from-the-keyboard-itself).
+
+## About the Tandberg TDV 2200 S keyboard
+
+Tandberg Data was a Norwegian company that made computer terminals: a screen and a keyboard
+connected to a larger computer. The TDV 2200 series dates from around 1980, and Norsk Data sold
+the TDV 2200/9 S with its minicomputers. Its keyboard has over a hundred keys, many of them with
+Norwegian names for word processing. The
+[Deskthority wiki](https://deskthority.net/wiki/Tandberg_Data_TDV_2200_Series) has more.
+
+## Documentation
+
+| Document | What |
+|---|---|
+| [docs/HARDWARE.md](docs/HARDWARE.md) | Keyboard signals, connector, circuit, and the source of each fact |
+| [docs/MEASURE-FIRST.md](docs/MEASURE-FIRST.md) | Sheet to fill in with a multimeter before the board is drawn |
+| [docs/FIRMWARE.md](docs/FIRMWARE.md) | What the firmware does, its key map, how to build it |
+| [docs/PLAN.md](docs/PLAN.md) | What is left to do, next step first |
+
+## Contributing
+
+Measurements from a real 4580 keyboard are the most useful thing you can send. See
+[CONTRIBUTING.md](.github/CONTRIBUTING.md), and [SECURITY.md](.github/SECURITY.md) for security
+problems.
+
+## Acknowledgements
+
+ - Magnus Alvestad, who traced a 4580 keyboard and its 9-pin cable:
+   [tdv2200kbd](https://github.com/Mammux/tdv2200kbd).
+ - Frode, for the disassembly and layout listing of keyboard ROM 965313.
+ - Torfinn Ingolfsen, for the cable measurements and the redrawn TDV 2200 schematics.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

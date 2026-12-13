@@ -1,0 +1,5 @@
+{
+  "_readme": "Waivers for check-docs.py. Every waiver needs a reason. None are needed today.",
+  "app_folders": ["src"],
+  "waivers": []
+}

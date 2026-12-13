@@ -1,0 +1,61 @@
+# Checks the documents, runs the key map test, and builds the firmware for both modules.
+# Same tools as the local build: Arduino ESP32 core 3.3.12.
+name: build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the documents
+        run: python3 src/tools/check-docs.py
+
+      - name: Build and run the key map test
+        run: |
+          cmake -S src/tests -B build/tests -DHOUSE_WERROR=ON
+          cmake --build build/tests
+          ctest --test-dir build/tests --output-on-failure --no-tests=error
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: s2-mini
+            board: esp32:esp32:lolin_s2_mini
+          - name: s3-mini
+            board: esp32:esp32:lolin_s3_mini:USBMode=default
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.5.1
+
+      - name: Install the ESP32 core 3.3.12
+        env:
+          URL: https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+        run: |
+          arduino-cli core update-index --additional-urls "$URL"
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls "$URL"
+
+      - name: Build
+        run: |
+          arduino-cli compile --fqbn "${{ matrix.board }}" --warnings all \
+            --build-path "$PWD/build/firmware" src/TDV2USB
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TDV2USB-${{ matrix.name }}
+          path: build/firmware/TDV2USB.ino*.bin
+          if-no-files-found: error
