@@ -6,55 +6,126 @@ the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200
 No schematic, pinout or manual page for this connector has been found (searched 2026-12-14: both
 TDV 1200 user guides, the programmer's guide, the TDV 2200 and 2215 papers, and the web).
 
-## What is known
+## Ronny's keyboard
+
+Read from Ronny's four photos of the opened keyboard, 2026-12-14:
+
+| Part | Marking |
+|---|---|
+| Board | Tandberg Data, K31600-2, order no. **967003**, revision 3 |
+| U1, processor | Intel D8751H, label 967100 -3- |
+| U2 | TC74HC240P, inverting logic buffer, week 49 of 1986 |
+| U3 | TC74HC244P, logic buffer, week 20 of 1987 |
+| U4 | 74HC154, picks the key column |
+| U6 | MC1455P, the timer for the beeper |
+| J1 | RJ socket with 6 contacts |
+| RS-422 chip | **None** |
+
+A photo of a keyboard numbered 967003 in the RetroTerm documents shows the Norsk Data model with the
+same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
+
+**The photos do not show which contact carries what.** The copper from J1 runs under the parts and on
+the underside. The table below finds it.
+
+## What is known about the TDV 1200 line
 
 | Fact | Where it comes from |
 |---|---|
-| 6-contact RJ socket on the keyboard's board | Photo [KBD] |
-| Board: "RUBY KEYBOARD MK2", order no. 967032, revision 2. Processor marked 967144-1, 11.0 MHz crystal | Photo [KBD] |
-| Beside the socket sits a CD74HC244, an ordinary 5 V logic buffer. No RS-422 chip on the board | Photo [KBD] |
-| "967032 needs firmware 967144, and uses a serial interface" | Deskthority wiki [DT] |
-| Same key board (967043) as the later TDV 5010 PC keyboard | Deskthority wiki [DT] |
+| A later keyboard board, 967032, "uses a serial interface" and has no RS-422 chip either | Deskthority wiki [DT], photo [KBD] |
 | The terminal sets its one single-line serial chip (MC68B50, U28) to 8 data bits, no parity, 1 stop bit, clock divided by 16 (value 95h) | Terminal ROM 967200, address F000:0D6C, and the chip's data sheet |
 | Just before that it makes a 38400 Hz signal in the chip beside it (MC2681: 3.6864 MHz / 16 / 6) | ROM, F000:0D4D to 0D5E, and the data sheet |
 | In the terminal, next to U28: a shielded connector J6, an open-collector buffer 7407 and two filter coils | Photo [CPU] |
 
-## Guesses, NOT VALIDATED
+Guesses, NOT VALIDATED:
 
-- U28 is the keyboard line and J6 the keyboard socket. The photo and the ROM point that way.
-- Speed from the keyboard: 38400 / 16 = **2400 baud**, the same as the TDV 2200. A 74LS107 beside
-  U28 can divide by 4, which would give 600 baud to the keyboard, again as on the TDV 2200. The wire
-  from the 38400 Hz signal to U28 has not been traced.
-- The signals are single 5 V logic wires, not pairs. Then the RS-422 chip is not used at all, and the
-  ESP32 needs a level shifter (3.3 V to 5 V) in its place.
-- The key codes look like the TDV 2200's: the terminal ROM handles A0-A7, FB, CA and DE/DF.
+- U28 is the keyboard line and J6 the keyboard socket.
+- Speed from the keyboard: 38400 / 16 = **2400 baud**, as on the TDV 2200. Speed to the keyboard: 600
+  baud, if the 74LS107 beside U28 divides by 4.
+- One 5 V wire per direction, not pairs. Nothing on the board could drive or read a pair properly.
+- The key codes are those of the TDV 2200 S.
+- Ronny's older board works like the later one and like this terminal.
 
-## Measure this
+## Step 1: find the six signals
 
-Keyboard **unplugged**. Open it and find the 20-pin chip marked 74HC244 beside the RJ socket. If it
-is not there, stop and take a photo: it is then another version.
+Cable out, no power. Meter on beep, then on ohm where it does not beep.
 
-First find the wire for each contact of the loose 6P6C socket: step 2 in
-[MEASURE-FIRST.md](MEASURE-FIRST.md). Then beep, with the keyboard's own cable plugged in:
+**Contact names.** Look at the open socket J1 on the board. **K1 is the contact nearest the beeper
+and the coil L3. K6 is the one nearest the earth clip with the black wire.**
 
-| Socket contact | Wire colour | Beeps to 74HC244 pin | Ohm to pin 20 (+5 V) | Ohm to pin 10 (GND) |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
+**Finding the pins.** U1 has its notch at the end by the coil L1. Pin 1 is at that end, on the side
+facing U3. Pins 1 to 20 run along that side towards the crystal. Pin 40 is across from pin 1.
+Check: pin 20 of U1 must beep to pin 10 of U3.
 
-How to read it:
+| Contact | U1 pin 40 (+5 V) | U1 pin 20 (GND) | U1 pin 10 (data in) | U1 pin 11 (data out) | Earth clip |
+|---|---|---|---|---|---|
+| K1 | | | | | |
+| K2 | | | | | |
+| K3 | | | | | |
+| K4 | | | | | |
+| K5 | | | | | |
+| K6 | | | | | |
 
-- A filter coil sits in the power wires: a few ohms or less to pin 20 or pin 10 is the supply.
-- Pins 2, 4, 6, 8, 11, 13, 15, 17 are inputs: a contact there carries data **to** the keyboard.
-- Pins 3, 5, 7, 9, 12, 14, 16, 18 are outputs: a contact there carries data **from** the keyboard.
-- A resistor may sit in between: no beep, but some tens or hundreds of ohms. Write it down.
-- Two contacts may be the same signal. Beep the contacts against each other too.
+Write "beep" or the ohms in each box. A power wire may go through a coil: a few ohms or less. A data
+wire may go through a resistor, or through U2, U3 or a transistor. If no contact reaches pin 10 or 11,
+try every pin of U2 and U3 and write down which one answers.
 
-A sharp photo of both sides of the board around the socket helps as much as the table.
+**A sharp photo of the underside of the board around J1 would show most of this.**
+
+Then the loose 6P6C socket: plug the keyboard's cable into J1 and into the loose socket, and beep each
+coloured wire to K1-K6. Do not expect the same order: many such cables reverse it.
+
+| Contact | K1 | K2 | K3 | K4 | K5 | K6 |
+|---|---|---|---|---|---|---|
+| Wire colour | | | | | | |
+
+## Step 2: breadboard
+
+NOT VALIDATED: drawn for one 5 V wire per direction. Build it only when step 1 says so.
+
+```
+S2 Mini                  level shifter module             loose 6P6C socket
+                         (4 channels, BSS138)
+3V3  ------------------- LV          HV ---+------------- +5 V wire
+VBUS (USB 5 V) ----------------------------+
+GND  ------------------- GND        GND ----------------- GND wire
+GPIO9  (S3: GPIO13) <--- LV1        HV1 <---------------- data from the keyboard
+GPIO11 ----------------> LV2        HV2 ----------------> data to the keyboard
+```
+
+- **No MAX chips.** A MAX3490E or MAX485 is for wire pairs, a MAX232 for RS-232 voltages that can
+  destroy the keyboard. This keyboard needs a 5 V to 3.3 V level shifter.
+- The small BSS138 modules fit this slow line. The TXS0108E from the HDLCGW breadboard may work too, but
+  it is picky about extra resistors and capacitors on the wire, and the terminal end has both.
+- Never a keyboard wire straight into the ESP32: 5 V can destroy it.
+
+In this order:
+
+1. Nothing plugged in: +5 V to GND in the loose socket must not be near 0 ohm.
+2. Module on USB, keyboard not connected: the socket shows 5 V on the right wire, with the right sign.
+3. Only +5 V and GND to the keyboard. A short beep or a lamp is a good sign. Measure the current and
+   the 5 V at U1 pins 40 and 20. Below 4.75 V: stop.
+4. Volts to GND on the two data wires at rest. Near 5 V is the normal rest state of a serial line.
+   **Near 0 V means the line is inverted: the firmware must then be changed first.**
+5. Connect only "data from the keyboard". Open the TDV2USB serial port, send `R`, press A. A code must
+   come each time. Write down the codes for A, 1, Return, STRYK, P1 and F1.
+6. Last, "data to the keyboard": the lamps and the beep.
+
+The present firmware can be used for step 5. It already listens at 2400 baud, 8 bits, no parity.
+
+## Step 3: the real board
+
+Starts when the breadboard works. Planned parts:
+
+| Part | Why |
+|---|---|
+| S2 or S3 Mini | as on the breadboard |
+| 6P6C socket for boards | its pins go to the signals found in step 1 |
+| 2 x BSS138 and 4 x 10 kohm | the level shifter, one per direction. The 10 kohm is the usual value, to check against what the keyboard's own resistors need |
+| 6 small solder bridges or a 6 x 1 pin row between socket and circuit | a wrong or reversed contact order can then be fixed without a new board |
+| 100 nF and 22 uF on the 5 V wire | the keyboard has 22 uF of its own (C9) |
+
+A cable that reverses the contacts and one that does not need opposite orders on the board. So the board
+is drawn for the cable that was measured, and the cable type is printed on it.
 
 ## Sources
 

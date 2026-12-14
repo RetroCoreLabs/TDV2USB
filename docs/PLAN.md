@@ -1,7 +1,7 @@
 # Plan
 
-**Next:** open the TDV 1200 keyboard and fill in the table in
-[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md#measure-this). Everything below waits for it.
+**Next:** beep the six contacts of the RJ socket:
+[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md#step-1-find-the-six-signals). Everything below waits for it.
 
 1. Contact order and current measured. Needed for the socket, its wiring and the power part.
 2. Circuit, firmware and key map for the TDV 1200, from the measurements. Then a breadboard test: module and the real keyboard. Key codes arrive, a lamp lights, it beeps.
