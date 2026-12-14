@@ -1,5 +1,8 @@
 # Measure before the board is drawn
 
+**For the TDV 2200 S keyboard.** For a TDV 1200, use only steps 1 and 2 here and then
+[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md#measure-this).
+
 Keyboard **unplugged from everything** for steps 1 to 4. Multimeter on continuity (beep).
 
 ## 1. Look

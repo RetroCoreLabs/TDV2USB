@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="sans-serif" font-size="15">
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="20" y="28" font-size="18" font-weight="bold">TDV 2200 keyboard connector J2 (not the TDV 1200)</text>
+<text x="60" y="62" font-weight="bold">J2 pin</text><text x="150" y="62" font-weight="bold">Signal</text><text x="280" y="62" font-weight="bold">What</text><text x="610" y="62" font-weight="bold">9-pin D plug</text>
+<rect x="40" y="74" width="560" height="266" fill="none" stroke="#000000" stroke-dasharray="6 4"/>
+<text x="78" y="100">1</text><text x="150" y="100" font-weight="bold">+5 V</text><text x="280" y="100">power, 4.75 to 5.25 V</text><line x1="520" y1="95" x2="630" y2="95" stroke="#000000"/><circle cx="636" cy="95" r="5" fill="none" stroke="#000000"/><text x="654" y="100">3</text>
+<text x="78" y="136">2</text><text x="150" y="136" font-weight="bold">REC +</text><text x="280" y="136">to the keyboard, 220 ohm (R16)</text><line x1="520" y1="131" x2="630" y2="131" stroke="#000000"/><circle cx="636" cy="131" r="5" fill="none" stroke="#000000"/><text x="654" y="136">7</text>
+<text x="78" y="172">3</text><text x="150" y="172" font-weight="bold">REC -</text><text x="280" y="172">across the pair, to a 26LS32</text><line x1="520" y1="167" x2="630" y2="167" stroke="#000000"/><circle cx="636" cy="167" r="5" fill="none" stroke="#000000"/><text x="654" y="172">2</text>
+<text x="78" y="208">4</text><text x="150" y="208" font-weight="bold">TRANS +</text><text x="280" y="208">from the keyboard,</text><line x1="520" y1="203" x2="630" y2="203" stroke="#000000"/><circle cx="636" cy="203" r="5" fill="none" stroke="#000000"/><text x="654" y="208">9</text>
+<text x="78" y="244">5</text><text x="150" y="244" font-weight="bold">TRANS -</text><text x="280" y="244">from a 26LS31</text><line x1="520" y1="239" x2="630" y2="239" stroke="#000000"/><circle cx="636" cy="239" r="5" fill="none" stroke="#000000"/><text x="654" y="244">4</text>
+<text x="78" y="280">6</text><text x="150" y="280" font-weight="bold">GND</text><text x="280" y="280">ground</text><line x1="520" y1="275" x2="630" y2="275" stroke="#000000"/><circle cx="636" cy="275" r="5" fill="none" stroke="#000000"/><text x="654" y="280">6</text>
+<text x="78" y="316">7</text><text x="150" y="316" font-weight="bold">Housing</text><text x="280" y="316">cable screen</text><line x1="520" y1="311" x2="630" y2="311" stroke="#000000"/><circle cx="636" cy="311" r="5" fill="none" stroke="#000000"/><text x="654" y="316">1</text>
+<text x="20" y="368" font-size="13">Redrawn from Tandberg schematic 391170 (drawing 20007, October 1980) and the TDV 2200</text>
+<text x="20" y="386" font-size="13">Hardware Manual 392894, sections 4.1 and 5.1.</text>
+</svg>

@@ -10,13 +10,13 @@ keyboard on a modern PC.**
 [Building](#building-from-source) · [The keyboard](#about-the-tandberg-tdv-2200-s-keyboard)
 
 > [!WARNING]
-> The order of the wires in the keyboard's RJ plug is not known yet. Do not connect a keyboard to
+> The wires in the keyboard's RJ plug are not known yet. Do not connect a keyboard to
 > anything built from this repository: 5 V on the wrong wire can destroy it.
 
 ## Why it exists
 
-The keyboard does not speak USB or PS/2. It sends its own key codes over two pairs of wires, at two
-different speeds, and needs 5 V from the machine it is plugged into. No PC can use it directly.
+The keyboards do not speak USB. They send their own key codes over a serial line and need 5 V from
+the terminal they are plugged into. No PC can use them directly.
 
 TDV2USB sits in between. One end is USB, the other end is a socket for the keyboard's 6-contact RJ
 plug.
@@ -40,6 +40,7 @@ No release yet.
 
 | Part | State |
 |---|---|
+| Which keyboard | The firmware and circuit so far are for the **TDV 2200 S**. The keyboard on our bench is a **TDV 1200**, with other electronics: support for it is the next step |
 | Firmware | Builds for the LOLIN S2 Mini and S3 Mini. Not yet run on a module |
 | Key map | Every key in the listing of keyboard ROM 965313 is tested on a PC, alone, with Shift and with Ctrl |
 | Wiring of the RJ plug | Not known. Must be measured |
@@ -75,8 +76,8 @@ arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=default src/TDV2USB
 
 ## Current limitations
 
- - Only the TDV 2200 S keyboard, item no. 4580. The TDV 1200 keyboard looks to have different
-   electronics: do not plug one in.
+ - Only the TDV 2200 S keyboard, item no. 4580. The TDV 1200 keyboard is not supported yet: see
+   [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md).
  - The keyboard never tells when a key is let go. Typing and key repeat are covered, games are not.
  - More in [docs/FIRMWARE.md](docs/FIRMWARE.md#limits-from-the-keyboard-itself).
 
@@ -93,6 +94,8 @@ Norwegian names for word processing. The
 | Document | What |
 |---|---|
 | [docs/HARDWARE.md](docs/HARDWARE.md) | Keyboard signals, connector, circuit, and the source of each fact |
+| [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md) | What is known about the TDV 1200 keyboard, and what to measure |
+| [docs/USB-NUMBER.md](docs/USB-NUMBER.md) | How the adapter gets its own USB number |
 | [docs/MEASURE-FIRST.md](docs/MEASURE-FIRST.md) | Sheet to fill in with a multimeter before the board is drawn |
 | [docs/FIRMWARE.md](docs/FIRMWARE.md) | What the firmware does, its key map, how to build it |
 | [docs/PLAN.md](docs/PLAN.md) | What is left to do, next step first |

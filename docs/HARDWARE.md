@@ -1,5 +1,8 @@
 # TDV2USB hardware
 
+**For the TDV 2200 S keyboard only.** Ronny's keyboard is a TDV 1200: see
+[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md).
+
 Every fact names its source. **NOT VALIDATED** means nobody has checked it on the real keyboard.
 
 ## Sources
@@ -31,6 +34,8 @@ Every fact names its source. **NOT VALIDATED** means nobody has checked it on th
 **The order of the signals on the RJ plug is NOT KNOWN.** No source found on 2026-12-13 describes a
 4580 with an RJ plug. The published 4580 cable ends in a 9-pin D plug:
 
+![TDV 2200 keyboard connector J2, redrawn](images/tdv2200-keyboard-connector.svg)
+
 | 9-pin D | Inside the keyboard (J2) | Signal | Wire | Chip pin in the keyboard |
 |---|---|---|---|---|
 | 3 | 1 | +5 V | red | AM26LS31 pin 16 |
@@ -50,7 +55,7 @@ GUESS, NOT VALIDATED: the RJ contacts may follow the J2 order, 1 to 6 or reverse
 
 **TDV 1200 keyboards are not supported.** The photos of one (Tandberg order no. 967043) show a
 6-contact RJ socket, and next to it an ordinary logic chip, CD74HC244, but no RS-422 chip. Its
-signals are unknown: do not plug one in. No manual found describes that socket; the two TDV 1200
+signals are unknown: do not plug one in. What is known: [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md). No manual found describes that socket; the two TDV 1200
 user guides only say to connect the cable.
 
 **So a keyboard with an RJ12 plug may be a TDV 1200 type.** Read the label underneath before
