@@ -115,4 +115,4 @@ problems.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). It does not cover the Tandberg Data schematic in `docs/reference/`.

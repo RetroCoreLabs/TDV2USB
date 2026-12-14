@@ -36,6 +36,9 @@ Every fact names its source. **NOT VALIDATED** means nobody has checked it on th
 
 ![TDV 2200 keyboard connector J2, redrawn](images/tdv2200-keyboard-connector.svg)
 
+The whole keyboard: [Tandberg's schematic, part no. 391170, October 1980](reference/tandberg-tdv2200-keyboard-schematic-391170.pdf).
+The drawing belongs to Tandberg Data. It is here for reference, and the MIT licence does not cover it.
+
 | 9-pin D | Inside the keyboard (J2) | Signal | Wire | Chip pin in the keyboard |
 |---|---|---|---|---|
 | 3 | 1 | +5 V | red | AM26LS31 pin 16 |
