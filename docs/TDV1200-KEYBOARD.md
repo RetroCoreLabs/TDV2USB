@@ -19,7 +19,8 @@ Read from Ronny's four photos of the opened keyboard, 2026-12-14:
 | U4 | 74HC154, picks the key column |
 | U6 | MC1455P, the timer for the beeper |
 | J1 | RJ socket with 6 contacts |
-| RS-422 chip | **None** |
+| U5 | Not found in the photos |
+| RS-422 chip | **None seen on the top side. The underside has not been seen** |
 
 A photo of a keyboard numbered 967003 in the RetroTerm documents shows the Norsk Data model with the
 same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
@@ -41,7 +42,10 @@ Guesses, NOT VALIDATED:
 - U28 is the keyboard line and J6 the keyboard socket.
 - Speed from the keyboard: 38400 / 16 = **2400 baud**, as on the TDV 2200. Speed to the keyboard: 600
   baud, if the 74LS107 beside U28 divides by 4.
-- One 5 V wire per direction, not pairs. Nothing on the board could drive or read a pair properly.
+- One 5 V wire per direction, or RS-422 pairs? **Open.** For single wires: no RS-422 chip is seen on
+  the top side, and the terminal has a 7407 beside J6. For pairs: the TDV 2200 cable uses exactly six
+  signals (+5 V, GND and two pairs), and J1 has exactly six contacts. Look for an AM26LS31 and an
+  AM26LS32, or similar 16-pin chips, on the underside.
 - The key codes are those of the TDV 2200 S.
 - Ronny's older board works like the later one and like this terminal.
 
@@ -92,8 +96,9 @@ GPIO9  (S3: GPIO13) <--- LV1        HV1 <---------------- data from the keyboard
 GPIO11 ----------------> LV2        HV2 ----------------> data to the keyboard
 ```
 
-- **No MAX chips.** A MAX3490E or MAX485 is for wire pairs, a MAX232 for RS-232 voltages that can
-  destroy the keyboard. This keyboard needs a 5 V to 3.3 V level shifter.
+- **This drawing is for single wires only.** If step 1 finds RS-422 chips, use the MAX3490E circuit in
+  [HARDWARE.md](HARDWARE.md) instead, with the contact order from step 1.
+- Never a MAX232: its RS-232 voltages can destroy the keyboard.
 - The small BSS138 modules fit this slow line. The TXS0108E from the HDLCGW breadboard may work too, but
   it is picky about extra resistors and capacitors on the wire, and the terminal end has both.
 - Never a keyboard wire straight into the ESP32: 5 V can destroy it.
