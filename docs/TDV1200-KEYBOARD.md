@@ -20,7 +20,8 @@ Read from Ronny's four photos of the opened keyboard, 2026-12-14:
 | U6 | MC1455P, the timer for the beeper |
 | J1 | RJ socket with 6 contacts |
 | U5 | Not found in the photos |
-| RS-422 chip | **None seen on the top side. The underside has not been seen** |
+| Beside J1 | two 33 ohm resistors, R10, R13, R18, coil L3, C9 22 uF |
+| RS-422 chip | **None.** None in the photos of the top side, and Ronny looked: no chips on the underside |
 
 A photo of a keyboard numbered 967003 in the RetroTerm documents shows the Norsk Data model with the
 same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
@@ -42,10 +43,10 @@ Guesses, NOT VALIDATED:
 - U28 is the keyboard line and J6 the keyboard socket.
 - Speed from the keyboard: 38400 / 16 = **2400 baud**, as on the TDV 2200. Speed to the keyboard: 600
   baud, if the 74LS107 beside U28 divides by 4.
-- One 5 V wire per direction, or RS-422 pairs? **Open.** For single wires: no RS-422 chip is seen on
-  the top side, and the terminal has a 7407 beside J6. For pairs: the TDV 2200 cable uses exactly six
-  signals (+5 V, GND and two pairs), and J1 has exactly six contacts. Look for an AM26LS31 and an
-  AM26LS32, or similar 16-pin chips, on the underside.
+- One 5 V wire per direction, or pairs? **Open.** U2 (74HC240) is the best candidate for sending: it
+  could drive one wire, or two wires with opposite signals, through the two 33 ohm resistors. No part
+  that can compare the two wires of a pair has been found for receiving.
+- Q1 to Q3 are probably the beeper circuit, as on the TDV 2200 schematic (BC489B, BC548B, BC558).
 - The key codes are those of the TDV 2200 S.
 - Ronny's older board works like the later one and like this terminal.
 
@@ -68,6 +69,16 @@ Check: pin 20 of U1 must beep to pin 10 of U3.
 | K4 | | | | | |
 | K5 | | | | | |
 | K6 | | | | | |
+
+Then the two 33 ohm resistors beside J1. This decides between one wire and a pair:
+
+| Resistor | End 1 beeps to contact | End 2 beeps to U2 pin |
+|---|---|---|
+| nearest L3 | | |
+| nearest C9 | | |
+
+U2 outputs are pins 3, 5, 7, 9, 12, 14, 16 and 18; inputs are 2, 4, 6, 8, 11, 13, 15 and 17. Both resistors
+on outputs: the keyboard sends on a pair. One on an output: probably one wire each way.
 
 Write "beep" or the ohms in each box. A power wire may go through a coil: a few ohms or less. A data
 wire may go through a resistor, or through U2, U3 or a transistor. If no contact reaches pin 10 or 11,
@@ -96,8 +107,8 @@ GPIO9  (S3: GPIO13) <--- LV1        HV1 <---------------- data from the keyboard
 GPIO11 ----------------> LV2        HV2 ----------------> data to the keyboard
 ```
 
-- **This drawing is for single wires only.** If step 1 finds RS-422 chips, use the MAX3490E circuit in
-  [HARDWARE.md](HARDWARE.md) instead, with the contact order from step 1.
+- **This drawing is for single wires only.** If step 1 finds that the keyboard sends on a pair,
+  this drawing must be changed before it is built.
 - Never a MAX232: its RS-232 voltages can destroy the keyboard.
 - The small BSS138 modules fit this slow line. The TXS0108E from the HDLCGW breadboard may work too, but
   it is picky about extra resistors and capacitors on the wire, and the terminal end has both.
