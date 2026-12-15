@@ -1,6 +1,7 @@
 # The TDV 1200 keyboard
 
-Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
+The adapter is meant for the Tandberg keyboards ND 246 and ND 322, and maybe others with the same RJ12
+plug. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
 the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200 keyboard to them.**
 
 No schematic, pinout or manual page for this connector has been found (searched 2026-12-14: both
@@ -28,6 +29,23 @@ same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
 
 **The photos do not show which contact carries what.** The copper from J1 runs under the parts and on
 the underside. The table below finds it.
+
+### What the sintran.com photos add
+
+sintran.com has photos of both sides of the same board type, 967003 (revision 2; Ronny's is
+revision 3) [S967]. Read from those photos on 2026-12-14, not measured:
+
+| Contacts of J1 | Where the copper goes |
+|---|---|
+| One | Wide copper to C9 and the coil L3: power. Whether +5 V or ground is not settled |
+| Two | Each to its own 33 ohm resistor: signal wires. Direction not settled |
+| Three | Continue on the component side, not traced |
+
+Which contact is which is still not known: the beep test below settles it.
+
+The book that should hold the TDV 1200 schematics is **ND-721100, "Maintenance & Parts Manual for
+ND-110140"** (ND-110140 is the TDV 1200). It is listed in ND's service handbook; no copy has been
+found, and whether it holds the keyboard schematic is not known.
 
 ## What is known about the TDV 1200 line
 
@@ -148,3 +166,4 @@ is drawn for the cable that was measured, and the cable type is printed on it.
 - [KBD] [Photos of a TDV 1200 keyboard and terminal](https://terminals-wiki.org/wiki/index.php/Tandberg_TDV_1200), keyboard board photos of 2023-02-05
 - [CPU] Same page, processor board photos of 2020-07-09
 - [DT] [Deskthority wiki, TDV 5000 series](https://deskthority.net/wiki/Tandberg_Data_TDV_5000_Series), parts table
+- [S967] [sintran.com, keyboard board 967003](http://www.sintran.com/sintran/hardware/hw-terminal/nd-967003.html), photos of both sides
