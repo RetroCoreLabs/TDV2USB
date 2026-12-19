@@ -14,10 +14,20 @@
 // Wiring (LOLIN S2 Mini, through a 3.3 V / 5 V BSS138 level shifter; never wire 5 V straight to
 // an ESP32 pin):
 //   IO11 -> shifter -> RJ12 position 2, yellow, data to the keyboard
-//   IO9  <- shifter <- RJ12 position 3, green,  data from the keyboard
+//   IO9  <- divider <- RJ12 position 3, green,  data from the keyboard
+//          (10k from green to IO9, 20k from IO9 to GND: 5 V becomes 3.3 V, and with no keyboard
+//          the 20k pulls IO9 low, which is how an unplugged keyboard is seen. A BSS138 channel
+//          here would also work for data, but it pulls up, so unplug could not be seen.)
 //   IO7  -> shifter -> RJ12 position 5, black,  reset to the keyboard
 //   VBUS (5 V)      -> RJ12 position 1, white;  GND -> RJ12 position 4, red
+//   IO15 = the S2 Mini's own LED: on while the keyboard has passed the test and is plugged in.
 // The same pads as hardware/kicad/rev1 uses for the S2 Mini.
+//
+// Keyboard watching (on by default, command a): the data line from the keyboard should sit high
+// while it is idle (a serial line's rest level; NOT yet measured on this keyboard). Low for longer
+// than GONE_MS means the keyboard is gone; high again for SETTLE_MS means it is back. Then any
+// junk bytes are thrown away, the reset pulse is given if one is set (command k), and the
+// power-up test runs. A pass lights the LED. A failed test is tried again every RETRY_MS.
 //
 // Commands, one per line, over the USB serial port (any speed setting on the PC side):
 //   ?               this help
@@ -29,8 +39,13 @@
 //   t               run the terminal's power-up test: 01, 11, 10, each waiting for an answer
 //   w 500           how long t waits for each answer, in ms (default 500)
 //   x               show the settings and the error counts
+//   a 0 | a 1       keyboard watching off / on
+//   k 1 50 | k 0 0  reset pulse before each automatic test: level and ms (ms 0 = no pulse, the
+//                   default, because which level resets the keyboard is not known yet)
 
 #include <Arduino.h>
+
+#include "driver/gpio.h"
 
 #if !ARDUINO_USB_CDC_ON_BOOT
 #error "Set USB CDC On Boot to Enabled: the probe talks to the PC on the USB serial port"
@@ -43,6 +58,20 @@
 #define PIN_TO_KEYBOARD 11
 #define PIN_FROM_KEYBOARD 9
 #define PIN_RESET 7
+#define PIN_LED 15
+
+// A 00h byte at 2400 baud holds the line low for 9 bits, under 4 ms; 50 ms low is no byte.
+#define GONE_MS 50u
+#define SETTLE_MS 200u
+#define RETRY_MS 3000u
+
+typedef enum
+{
+    KEYBOARD_GONE,
+    KEYBOARD_SETTLING,
+    KEYBOARD_OK,
+    KEYBOARD_FAILED,
+} KeyboardState;
 
 #define DEFAULT_BAUD 2400u
 #define DEFAULT_WAIT_MS 500u
@@ -54,6 +83,13 @@ static uint32_t s_frame = SERIAL_8N1;
 static const char *s_frame_name = "8N1";
 static uint32_t s_wait_ms = DEFAULT_WAIT_MS;
 static int s_reset_level = 1;
+static bool s_watch = true;
+static int s_pulse_level = 1;
+static uint32_t s_pulse_ms = 0;
+static KeyboardState s_state = KEYBOARD_GONE;
+static uint32_t s_level_since;
+static int s_level_last = -1;
+static uint32_t s_failed_at;
 static char s_line[PC_LINE_MAX];
 static size_t s_line_length;
 static volatile uint32_t s_errors_frame;
@@ -97,6 +133,9 @@ static void print_settings(void)
     Serial.printf("errors: frame %lu, parity %lu, overflow %lu, other %lu\n",
                   (unsigned long)s_errors_frame, (unsigned long)s_errors_parity,
                   (unsigned long)s_errors_overflow, (unsigned long)s_errors_other);
+    Serial.printf("watching %s, reset pulse before test: %s level %d for %lu ms\n",
+                  s_watch ? "on" : "off", (s_pulse_ms > 0u) ? "yes" : "no", s_pulse_level,
+                  (unsigned long)s_pulse_ms);
 }
 
 static void print_help(void)
@@ -110,6 +149,9 @@ static void print_help(void)
     Serial.println("  t            power-up test 01, 11, 10");
     Serial.println("  w 500        answer wait for t, ms");
     Serial.println("  x            settings and error counts");
+    Serial.println("  a 0|1        keyboard watching off/on (LED on IO15)");
+    Serial.println("  k 1 50       reset pulse before each automatic test (k 0 0 = none)");
+    Serial.println("Plug in/out prints KEYBOARD GONE / BACK / OK / FAILED.");
     Serial.println("Every byte from the keyboard prints as: RX <ms since start> <hex> [<char>]");
 }
 
@@ -160,40 +202,41 @@ static int ask(uint8_t value)
     return -1;
 }
 
-// The terminal's own power-up test, F000:0840 in ROM 967200: result 0 is a pass.
-static void run_power_up_test(void)
+// The terminal's own power-up test, F000:0840 in ROM 967200. Returns the terminal's result
+// number: 0 is a pass.
+static int run_power_up_test(void)
 {
     int answer = ask(0x01u);
 
     if ((answer != 0x01) && ((answer < 0x06) || (answer > 0x0F)))
     {
         Serial.println("TEST result 6 (step 1: answer to 01 not 01 or 06-0F)");
-        return;
+        return 6;
     }
     answer = ask(0x11u);
     if (answer == 0x13)
     {
         Serial.println("TEST result 2 (step 2: answer 13)");
-        return;
+        return 2;
     }
     if (answer != 0x12)
     {
         Serial.println("TEST result 4 (step 2: answer not 12 or 13)");
-        return;
+        return 4;
     }
     answer = ask(0x10u);
     if (answer == 0x10)
     {
         Serial.println("TEST result 0: pass, as the terminal reads it");
+        return 0;
     }
-    else if (answer == 0x11)
+    if (answer == 0x11)
     {
         Serial.println("TEST result 3 (step 3: answer 11)");
+        return 3;
     }
-    else
-    {
-        Serial.println("TEST result 5 (step 3: answer not 10 or 11)");
-    }
+    Serial.println("TEST result 5 (step 3: answer not 10 or 11)");
+    return 5;
 }
 
 static void set_reset(int level)
@@ -201,6 +244,82 @@ static void set_reset(int level)
     s_reset_level = (level != 0) ? 1 : 0;
     digitalWrite(PIN_RESET, (s_reset_level != 0) ? HIGH : LOW);
     Serial.printf("RESET %lu level %d\n", (unsigned long)millis(), s_reset_level);
+}
+
+static void set_state(KeyboardState state, const char *text)
+{
+    s_state = state;
+    digitalWrite(PIN_LED, (state == KEYBOARD_OK) ? HIGH : LOW);
+    Serial.printf("KEYBOARD %lu %s\n", (unsigned long)millis(), text);
+}
+
+// Reset pulse if one is set, then the test; the result sets the state and the LED.
+static void check_keyboard(void)
+{
+    if (s_pulse_ms > 0u)
+    {
+        const int idle = s_reset_level;
+        set_reset(s_pulse_level);
+        delay(s_pulse_ms);
+        set_reset(idle);
+        delay(SETTLE_MS);
+    }
+    while (Serial1.available() > 0)
+    {
+        const uint8_t junk = (uint8_t)Serial1.read();
+        Serial.printf("JUNK %lu %02X (thrown away before the test)\n", (unsigned long)millis(), junk);
+    }
+    if (run_power_up_test() == 0)
+    {
+        set_state(KEYBOARD_OK, "OK: test passed, LED on");
+    }
+    else
+    {
+        s_failed_at = millis();
+        set_state(KEYBOARD_FAILED, "FAILED: test did not pass, trying again later");
+    }
+}
+
+// Watches the rest level of the line from the keyboard. Called from loop().
+static void watch_keyboard(void)
+{
+    const uint32_t now = millis();
+    // gpio_get_level, not digitalRead: digitalRead warns on every call for a pin the UART owns.
+    const int level = gpio_get_level((gpio_num_t)PIN_FROM_KEYBOARD);
+
+    if (level != s_level_last)
+    {
+        s_level_last = level;
+        s_level_since = now;
+    }
+    const uint32_t steady_ms = now - s_level_since;
+
+    if ((level == LOW) && (steady_ms >= GONE_MS))
+    {
+        if (s_state != KEYBOARD_GONE)
+        {
+            set_state(KEYBOARD_GONE, "GONE: line low, no keyboard");
+        }
+        return;
+    }
+    if (level != HIGH)
+    {
+        return;
+    }
+    if (s_state == KEYBOARD_GONE)
+    {
+        set_state(KEYBOARD_SETTLING, "BACK: line high, waiting for it to settle");
+        return;
+    }
+    if ((s_state == KEYBOARD_SETTLING) && (steady_ms >= SETTLE_MS))
+    {
+        check_keyboard();
+        return;
+    }
+    if ((s_state == KEYBOARD_FAILED) && ((now - s_failed_at) >= RETRY_MS))
+    {
+        check_keyboard();
+    }
 }
 
 static void command_send(char *arguments)
@@ -336,6 +455,31 @@ static void run_command(char *line)
     case 'x':
         print_settings();
         break;
+    case 'a':
+        s_watch = (arguments[0] == '1');
+        if (!s_watch)
+        {
+            digitalWrite(PIN_LED, LOW);
+        }
+        else
+        {
+            // Start from "gone" so a keyboard already in place is found and tested.
+            s_state = KEYBOARD_GONE;
+        }
+        print_settings();
+        break;
+    case 'k':
+        first = strtoul(arguments, &end, 10);
+        second = strtoul(end, NULL, 10);
+        if (second > 10000ul)
+        {
+            Serial.println("ERR k <level> <ms>, ms 0 to 10000 (0 = no pulse)");
+            break;
+        }
+        s_pulse_level = (first != 0ul) ? 1 : 0;
+        s_pulse_ms = (uint32_t)second;
+        print_settings();
+        break;
     default:
         Serial.println("ERR unknown command, ? for help");
         break;
@@ -377,12 +521,21 @@ void setup()
     // runs. Whether high means "in reset" on this keyboard is not known yet.
     pinMode(PIN_RESET, OUTPUT);
     digitalWrite(PIN_RESET, HIGH);
+    pinMode(PIN_LED, OUTPUT);
+    digitalWrite(PIN_LED, LOW);
     Serial.begin(115200);
     open_line();
+    // The UART owns IO9 now. Reading its level with gpio_get_level() is meant to still work, since
+    // the pin stays an input; NOT yet tried on the board. If KEYBOARD never changes state when
+    // the plug goes in and out, this is the first thing to check.
 }
 
 void loop()
 {
     read_pc();
+    if (s_watch)
+    {
+        watch_keyboard();
+    }
     drain_line();
 }
