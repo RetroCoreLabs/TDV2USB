@@ -54,6 +54,12 @@ jobs:
           arduino-cli compile --fqbn "${{ matrix.board }}" --warnings all \
             --build-path "$PWD/build/firmware" src/TDV2USB
 
+      - name: Build the TDV 1200 keyboard probe (S2 Mini only)
+        if: matrix.name == 's2-mini'
+        run: |
+          arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini --warnings all \
+            --build-path "$PWD/build/probe" src/TDV1200Probe
+
       - uses: actions/upload-artifact@v4
         with:
           name: TDV2USB-${{ matrix.name }}
