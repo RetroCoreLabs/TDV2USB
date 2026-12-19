@@ -11,9 +11,13 @@ colour.
 | File | Use |
 |---|---|
 | [TDV2USB-case.FCStd](TDV2USB-case.FCStd) | FreeCAD source. Every size is in the spreadsheet `Params` |
-| [TDV2USB-case-print-plate.3mf](TDV2USB-case-print-plate.3mf) | Base, and lid + inlay as one two-part object, laid out for Bambu Studio |
+| [TDV2USB-case-bambu-studio.3mf](TDV2USB-case-bambu-studio.3mf) | Bambu Studio project, ready to slice: P1S 0.4 mm, 0.2 mm layers, 3 walls, the inlay already on filament 2. **Open this one to print** |
+| [TDV2USB-case-print-plate.3mf](TDV2USB-case-print-plate.3mf) | The same plate as a plain 3MF: geometry only, no colours or settings. For other slicers |
 | [TDV2USB-case-base.stl](TDV2USB-case-base.stl) | Base alone |
 | [TDV2USB-case-lid.stl](TDV2USB-case-lid.stl), [TDV2USB-case-lid-inlay.stl](TDV2USB-case-lid-inlay.stl) | Lid (colour 1) and its inlay (colour 2), already turned plate-down and aligned to each other |
+| [TDV2USB-case-pins-bambu-studio.3mf](TDV2USB-case-pins-bambu-studio.3mf) | **Screwless version** (see below): Bambu Studio project, ready to slice, same settings and colours |
+| [TDV2USB-case-pins-print-plate.3mf](TDV2USB-case-pins-print-plate.3mf) | Screwless version as a plain 3MF: geometry only |
+| [TDV2USB-case-base-pins.stl](TDV2USB-case-base-pins.stl), [TDV2USB-case-lid-pins.stl](TDV2USB-case-lid-pins.stl) | Screwless base and lid. The lid takes the same inlay, `TDV2USB-case-lid-inlay.stl` |
 | [TDV2USB-case.step](TDV2USB-case.step) | Base, lid and inlay as solids, assembled |
 | [retrocore-logo-outline.json](retrocore-logo-outline.json) | The RetroCore logo outline in mm, used for the inlay |
 
@@ -34,6 +38,31 @@ colour.
   size and recompute.
 - 12.5 mm inside height above the board: the RJ12 socket (11.45 mm) is the tallest part, 1.05 mm from
   the lid.
+
+## Screwless option
+
+The parameter `pcb_fix` in `Params` chooses how the board is held: `0` is the screws above; `1`, as
+the FreeCAD file is saved now, replaces them with printed parts. Both versions have print files in
+this folder: the ones with `pins` in the name are the screwless ones. `TDV2USB-case.step` is still
+the screw version.
+
+- **Base:** a pin on each post through the board's corner hole (`pin_d` 2.9 mm in the 3.2 mm hole),
+  standing `pin_above` 1.4 mm over the board, with a tapered tip (`pin_tip`). The pilot holes are
+  filled.
+- **Lid:** four sleeves (`sleeve_od` 6 mm, bore `sleeve_id` 3.4 mm) that slip over the pin tips and
+  end `hold_gap` 0.15 mm above the board, so the board cannot lift off the pins.
+
+Fit check with `pcb_fix = 1`, against the board and part models in `BoardFit`: nothing intersects
+the base or the lid; pin to hole 0.15 mm all round; sleeve to pin 0.25 mm; nearest part to a sleeve
+is the module's board at 1.05 mm, then the RJ12 socket (1.08 mm), a resistor (1.2 mm) and the J4
+socket (1.6 mm). The board goes straight down onto the pins without touching the base at any height.
+
+Sliced as saved (2026-12-19, Bambu Studio 2.9): about 66 minutes and 25 g, no supports; both colours
+print on layers 1 to 3 only.
+
+Not printed yet. With this option the board is loose until the lid is on, the hold-down relies on
+the lid's snap, and the sleeve length may need one tuning print: `hold_gap` larger if the lid will
+not click, smaller if the board rattles. After changing a parameter, export the print files again.
 
 ## Snap-fit lid
 
@@ -105,9 +134,20 @@ The inlay (RetroCore logo, "RetroCore", "TDV 1200", "Keyboard to USB" and the th
 0.6 mm deep and flush with the lid top. Because the lid prints plate-down, the inlay is the first three
 layers at 0.2 mm, so the colour change happens only at the start of the lid.
 
-In Bambu Studio: open the 3MF, answer **Yes** if it asks to load the lid as one object with several
-parts, then in the Objects list give the part "lid inlay (colour 2)" the second filament. With the STL
-files, import both lid STLs together and choose "load as a single object with multiple parts".
+In Bambu Studio: open `TDV2USB-case-bambu-studio.3mf`. The lid is one object with two parts,
+"lid (colour 1)" on filament 1 and "lid inlay (colour 2)" on filament 2, and both filament slots are
+there already (Generic PLA, dark and white as placeholders). Set the two slots to the spools you have
+loaded, or use **Sync info** to take them from the AMS, then slice.
+
+The plain `TDV2USB-case-print-plate.3mf` carries no colours or settings: Bambu Studio says it "is not
+from Bambu Lab" and loads the geometry only. There the lid's two parts are listed as
+`TDV2USB-case-lid` (the lid) and `TDV2USB-case-lid_2` (the inlay): add a second filament, give
+`TDV2USB-case-lid_2` that filament, and set the walls to 3. With the STL files, import both lid STLs
+together and choose "load as a single object with multiple parts"; the inlay is then the part named
+after `TDV2USB-case-lid-inlay.stl`.
+
+Sliced as saved (2026-12-19, Bambu Studio 2.9): about 59 minutes and 24 g, of which 1.8 g is the
+second colour, nearly all of it purge and prime tower. Both colours print on layers 1 to 3 only.
 
 The smallest inlay details are the dots of "RC" in the logo, about 0.5 mm. They print with a 0.4 mm
 nozzle, but a 0.2 mm nozzle or a larger `logo_h` gives sharper dots. Text and logo sizes and positions
@@ -122,7 +162,7 @@ are parameters too (`logo_h`, `brand_size`, `title_size`, `label_size` and the `
 | Walls | 3 |
 | Infill | 15-20 % |
 | Supports | None. The openings' top edges are short bridges (max 14.3 mm) |
-| Orientation | Base on its floor; lid on its top face (as in the 3MF and the lid STLs) |
+| Orientation | Base on its floor; lid on its top face (as in both 3MF files and the lid STLs) |
 
 ## Fit check
 
