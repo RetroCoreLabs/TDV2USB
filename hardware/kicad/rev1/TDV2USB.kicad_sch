@@ -6565,22 +6565,22 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 147.32 132.07999999999998 0)
+		(at 147.32 143.51 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "31178b82-e1dc-448b-94c8-dddc02e1456c")
 		(property "Reference" "R5"
-			(at 149.352 132.08 90)
+			(at 149.352 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10k"
-			(at 147.32 132.08 90)
+		(property "Value" "1.5k"
+			(at 147.32 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6588,7 +6588,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 145.542 132.08 90)
+			(at 145.542 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6596,8 +6596,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17414"
-			(at 145.542 132.08 90)
+		(property "LCSC" "C4310"
+			(at 145.542 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6605,8 +6605,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0805W8F1002T5E"
-			(at 145.542 132.08 90)
+		(property "MPN" "0805W8F1501T5E"
+			(at 145.542 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6615,7 +6615,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 145.542 132.08 90)
+			(at 145.542 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6624,7 +6624,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 147.32 132.08 0)
+			(at 147.32 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6633,7 +6633,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 147.32 132.08 0)
+			(at 147.32 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6649,16 +6649,6 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 147.32 135.89) (xy 147.32 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6af1dee9-aa43-4591-b6f4-3df5431248b1")
 	)
 	(junction
 		(at 147.32 139.7)
@@ -7316,10 +7306,6 @@
 		(uuid "03555ff2-b94c-4f64-9293-794c1f5a768e")
 	)
 	(no_connect
-		(at 226.06 87.63)
-		(uuid "f93c3e2e-5632-46eb-bd44-4192dc4e5da2")
-	)
-	(no_connect
 		(at 226.06 97.79)
 		(uuid "71fa1266-e52f-4b54-9507-31344d7ea8ed")
 	)
@@ -7767,16 +7753,6 @@
 		)
 		(uuid "8bdc466c-c71c-4d5b-88ed-8b373a6b0c00")
 	)
-	(label "KBD_SUPPLY"
-		(at 147.32 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1046af25-b1ec-41ab-ab3f-5397ecad102b")
-	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
 		(at 190.5 160.02 0)
@@ -8153,26 +8129,16 @@
 			)
 		)
 	)
-	(label "KBD_SUPPLY"
-		(at 266.7 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "268bbe80-64b5-437d-af05-1dba77af8ec1")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 266.7 140.97 0)
+		(at 266.7 135.89 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "aede9aa2-e1b0-4e18-a8cb-691e43d6c9f1")
 		(property "Reference" "R8"
-			(at 268.732 140.97 90)
+			(at 268.732 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8180,7 +8146,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 266.7 140.97 90)
+			(at 266.7 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8188,7 +8154,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 264.922 140.97 90)
+			(at 264.922 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8197,7 +8163,7 @@
 			)
 		)
 		(property "LCSC" "C17513"
-			(at 264.922 140.97 90)
+			(at 264.922 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8206,7 +8172,7 @@
 			)
 		)
 		(property "MPN" "0805W8F1001T5E"
-			(at 264.922 140.97 90)
+			(at 264.922 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8215,7 +8181,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 264.922 140.97 90)
+			(at 264.922 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8224,7 +8190,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 266.7 140.97 0)
+			(at 266.7 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8233,7 +8199,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 266.7 140.97 0)
+			(at 266.7 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8252,22 +8218,22 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 266.7 149.86 90)
+		(at 266.7 144.78 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "3ce58e71-4459-4fee-b62a-b6afd5d579a6")
 		(property "Reference" "D3"
-			(at 264.16 149.86 0)
+			(at 264.16 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "green KBD PWR"
-			(at 269.24 149.86 0)
+		(property "Value" "green 5V"
+			(at 269.24 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8275,7 +8241,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8284,7 +8250,7 @@
 			)
 		)
 		(property "LCSC" "C2297"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8293,7 +8259,7 @@
 			)
 		)
 		(property "MPN" "KT-0805G"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8302,7 +8268,7 @@
 			)
 		)
 		(property "Manufacturer" "Hubei KENTO Elec"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8311,7 +8277,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8320,7 +8286,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8329,7 +8295,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 266.7 149.86 0)
+			(at 266.7 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8346,36 +8312,16 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 266.7 137.16) (xy 266.7 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "250c2083-9125-416d-9f28-97471cbb554c")
-	)
-	(wire
-		(pts
-			(xy 266.7 144.78) (xy 266.7 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f87382d4-9af8-43a5-bb46-d1b5d67f0eb2")
-	)
 	(symbol
 		(lib_id "power:GND")
-		(at 266.7 153.67 0)
+		(at 266.7 148.59 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "82bcc73e-d02a-42d0-a702-f0636cc342c6")
 		(property "Reference" "#PWR26"
-			(at 266.7 160.02 0)
+			(at 266.7 154.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8384,7 +8330,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 266.7 157.48 0)
+			(at 266.7 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8392,7 +8338,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 153.67 0)
+			(at 266.7 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8401,7 +8347,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 153.67 0)
+			(at 266.7 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8410,7 +8356,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 266.7 153.67 0)
+			(at 266.7 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9381,5 +9327,696 @@
 			(justify left bottom)
 		)
 		(uuid "a01a1029-bdd3-425c-8115-fe5023b994c8")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 147.32 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b7d60c30-8319-403d-af3f-cfa6fb38add1")
+		(property "Reference" "#PWR32"
+			(at 147.32 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 147.32 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 266.7 139.7) (xy 266.7 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb5011be-755b-402e-ad69-a896530ea998")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 266.7 132.07999999999998 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e566e417-cc0d-4029-b6f6-1c19d27110d1")
+		(property "Reference" "#PWR33"
+			(at 266.7 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 266.7 128.524 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 266.7 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 266.7 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 236.22 135.89 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0ef03fb1-5379-4bf7-9cca-979120474788")
+		(property "Reference" "R11"
+			(at 238.252 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 236.22 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 234.442 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 234.442 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 234.442 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17513"
+			(at 234.442 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 236.22 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 236.22 144.78 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b76bb476-089f-40ef-b688-13d50941792e")
+		(property "Reference" "D4"
+			(at 233.68 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "red EXT"
+			(at 238.76 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Foshan NationStar Optoelectronics"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "NCD0805R1"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C84256"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 236.22 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 236.22 139.7) (xy 236.22 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b7b7389-b7ab-4343-9a2f-e5b39e1ace85")
+	)
+	(label "EXT_5V"
+		(at 236.22 132.07999999999998 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46c69e8d-753e-4433-8a95-d8a250518d15")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 236.22 148.58999999999997 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5bbaddb9-8945-4b23-9f20-f4db74a53b6d")
+		(property "Reference" "#PWR34"
+			(at 236.22 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 236.22 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 251.46 135.89 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3d849894-aa7f-46de-8827-8359626e48b7")
+		(property "Reference" "R12"
+			(at 253.492 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330"
+			(at 251.46 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 249.682 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 249.682 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0805W8F3300T5E"
+			(at 249.682 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17630"
+			(at 249.682 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 251.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 251.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 251.46 144.78 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de42efa0-7b83-4382-a075-9e766d2114db")
+		(property "Reference" "D5"
+			(at 248.92 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "yellow KBD"
+			(at 254.0 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Hubei KENTO Elec"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0805Y"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2296"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 251.46 139.7) (xy 251.46 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d423bba-d73e-4a19-8fd1-066001c0319b")
+	)
+	(label "KBD_LED"
+		(at 251.46 132.07999999999998 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e08f7640-7fd9-4845-8c80-15823cc9b3eb")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 148.58999999999997 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "26e9f5d0-bf12-4439-a7bf-cfaf0cdbf7a9")
+		(property "Reference" "#PWR35"
+			(at 251.46 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 226.06 87.63) (xy 218.44 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1141a06b-667c-4f2c-9f7e-4c93771c5808")
+	)
+	(label "KBD_LED"
+		(at 218.44 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b2506c5d-30f7-47c3-af64-821966930556")
+	)
+	(text "LEDs, seen through the lid:\nD3 green 5V = the ESP32 has 5 V (USB, or EXT through D2)\nD4 red EXT = an external USB-C supply is in J4\nD5 yellow KBD = firmware: on when the keyboard answers\n   (pad A3: S2 Mini IO5, S3 Mini IO4; high = on)\nKeyboard unplugged: R5 1.5k pulls KBD_RXD_5V low.\nA keyboard drives its idle line high, so RX low for\nlonger than a byte (UART break) = no keyboard."
+		(exclude_from_sim no)
+		(at 101.6 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "4fc8281b-0668-45bc-861c-b30064747db2")
 	)
 )

@@ -26,7 +26,8 @@ printer works).
   four mounting holes. For brass heat-set inserts instead, set `screw_d` to the insert's hole size
   (often 4.0 mm) and recompute.
 - The lid is a 2 mm plate with a 3 mm lip that presses into the base (0.15 mm clearance per side). The lip
-  is cut back where the RJ12 socket stands. A 3 mm hole sits over the green KBD PWR LED.
+  is cut back where the RJ12 socket stands. Three 3 mm holes, 4.5 mm apart (`led_pitch`), sit over the LEDs: red EXT, green 5V,
+  yellow KBD.
 - 13.5 mm inside height above the board: the RJ12 socket (11.45 mm) is the tallest part.
 
 ## Fit check

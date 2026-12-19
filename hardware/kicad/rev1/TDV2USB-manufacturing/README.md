@@ -26,7 +26,7 @@ The placement file is KiCad's own export in JLCPCB's columns; no rotation correc
 |---|---|
 | Q1, Q2, Q3 (BSS138, SOT-23) | The single pin (drain) toward the RJ12 side, the two pins toward the module side, as on the silkscreen |
 | D2 (SS34, SMA) | Cathode band (pad 1, +5V) toward the bottom edge of the board, away from the module |
-| D3 (green LED, 0805) | Cathode (pad 1, GND) on the right, toward J3; anode toward R8 |
+| D4 red, D3 green, D5 yellow (LEDs, 0805) | All three the same way: cathode (pad 1, GND) on the right, toward J3; anode on the left, under its resistor (R11, R8, R12) |
 | J4 (USB-C) | Mouth at the board's left edge. The footprint's origin is at the board edge, 4.5 mm from the pad centre, so check it sits on its pads |
 | J1, J2, J3 | Through-hole: orientation from the silkscreen outline |
 
