@@ -25,6 +25,28 @@ Read from Ronny's four photos of the opened keyboard, 2026-12-14:
 | Beside J1 | two 33 ohm resistors, R10, R13, R18, coil L3, C9 22 uF |
 | RS-422 chip | **None.** None in the photos of the top side, and Ronny looked: no chips on the underside |
 
+More photos from Ronny, 2026-12-19:
+
+| Part | Marking |
+|---|---|
+| Board name | Printed beside U4: "TANDBERG DATA A.S, **TINY KEYBOARD**" |
+| ST1 | Green jumper block, two jumpers, beside U1 and crystal Y1. What it sets is not known |
+| Key board (the large board the switches sit on) | "TINY", C23972-F8101-C1-53-26 |
+
+The D8751H keeps its program inside the chip, in memory that can be erased; the label covers the
+window. Whether the C23972 number is a Siemens part number (it would fit the Siemens switches) is a
+guess, NOT VALIDATED.
+
+**Another TDV 1200 keyboard board exists.** A 2023 photo in Ronny's own photo folder (not in this
+repository) shows "TANDBERG DATA A/S ... RUBY KEYBOARD", REV 2, with an AMD 967144-1 "(C) INTEL
+1980" processor, CD74HC244E, CD74HC240E, CD74HC154E, an 11.0 MHz crystal, an RJ12 socket J2 and a
+second connector beside it. It has no RS-422 chip either. Whether its RJ12 contacts match the Tiny
+board's is not known.
+
+The TDV 2200 keyboard schematic (Tandberg part no. 391170, October 1980) is **not** this keyboard:
+it has an 8035 with a 2716, 26LS31 and 26LS32 line chips, and a 7-contact J2 (+5 V, REC, REC
+inverted, TRANS, TRANS inverted, GND, housing).
+
 A photo of a keyboard numbered 967003 in the RetroTerm documents shows the Norsk Data model with the
 same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
 
