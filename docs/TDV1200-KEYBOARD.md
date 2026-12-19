@@ -143,6 +143,57 @@ Guesses, NOT VALIDATED:
 - The key codes are those of the TDV 2200 S.
 - Ronny's older board works like the later one and like this terminal.
 
+## The protocol, read from the terminal's program
+
+Read on 2026-12-19 from the TDV 1200 terminal ROM 967200 in Ghidra (program `/TDV1200-main` in the
+RetroGhidra project). Addresses are in that program. "Read" means the instructions were read;
+"guess" means not proven. Chip register meanings are from memory, not checked against a data sheet.
+
+**This is not the TDV 2200 scheme.** The 2200 command list in [FIRMWARE.md](FIRMWARE.md) does not apply.
+
+**The line.** The keyboard line is the serial chip at ports 80h (control/status) and 81h (data). The
+port is read; that it is the keyboard is a strong guess (its traffic is a self-test, lamp pairs and key
+codes). Set-up writes 03h then 95h to port 80h (F000:0D67-0D6F): 8 data bits, no parity, 1 stop bit,
+clock divided by 16. The clock is 38400 Hz from the MC2681 beside it (F000:0D4D-0D5E), so **2400 baud**
+(guess). Whether both directions use the same clock is wired on the terminal board, not set in the
+program.
+
+**From the keyboard** (receive interrupt, F000:18E4; normal state F000:9C7A; read):
+
+| Byte | Meaning |
+|---|---|
+| bits 0-6 | key number |
+| bit 7 set | key released |
+| FFh | an answer follows: up to 3 ASCII digits (guess: an id or version), or a status code 01h-0Fh |
+| FEh | a key number follows (special handling; the terminal may answer 12h) |
+
+**To the keyboard** (every byte through F000:081C, which waits for the transmit register to be empty):
+
+| Byte | Use |
+|---|---|
+| 01h | reset/test; the keyboard answers FF ..., then the terminal sends 1Dh |
+| 05h/06h, 07h/08h | sent in pairs as a toggle (guess: a lamp on/off, for example CAPS) |
+| 09h/0Ah, 0Bh, 12h, 27h, 02h, 04h | sent; what the keyboard does with them is not known |
+
+**Power-up test** (F000:0840-08CB, read; the helper at F000:08D6 sends one byte and waits for the answer):
+
+| Step | Terminal sends | Keyboard answers | Result |
+|---|---|---|---|
+| 1 | 01h | 01h or 06h-0Fh | go on; anything else gives result 6 |
+| 2 | 11h | 12h | go on to step 3 |
+| 2 | 11h | 13h | result 2 |
+| 2 | 11h | anything else | result 4 |
+| 3 | 10h | 10h | **result 0: pass** |
+| 3 | 10h | 11h | result 3 |
+| 3 | 10h | anything else | result 5 |
+
+**Reset.** The program pulses no output that looks like a keyboard reset. The only candidate is the
+serial chip's RTS bit: F000:0DBA writes 95h (RTS on) or D5h (RTS off) to port 80h (bytes read). It is
+95h after start-up and pulsed only for microseconds in two places, one of them when the code C0h is
+received. Whether RTS is wired to the keyboard's reset contact is not known; the terminal may also reset
+the keyboard only at power-on, in hardware. The TDV2USB adapter will drive reset from a GPIO; the level
+and pulse length must be measured (an oscilloscope on the reset contact while the terminal starts).
+
 ## Step 1: find the six signals
 
 Cable out, no power. Meter on beep, then on ohm where it does not beep.
