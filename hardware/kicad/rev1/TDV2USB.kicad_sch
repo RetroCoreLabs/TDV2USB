@@ -4468,6 +4468,237 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Power_Management:TPS2116DRL"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.874 9.144 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TPS2116DRL"
+				(at 0.508 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"
+				(at 0 -22.352 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2116.pdf"
+				(at 0 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input Voltage, 2.5A Output Current, Ron 40 mOhm, SOT-583-8"
+				(at 0 -1.016 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "Texas-Instruments power-mux switchover"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT?5?3*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TPS2116DRL_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS2116DRL_1_0"
+				(pin power_out line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(hide yes)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "TPS2116DRL_1_1"
+				(pin power_in line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "VIN1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "PR1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "MODE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "VIN2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 10.16 -5.08 180)
+					(length 2.54)
+					(name "ST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "Connector:6P6C")
@@ -4559,93 +4790,6 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_02x06_Odd_Even")
-		(at 88.9 101.6 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f7c0689c-ea6a-44b6-9f9b-2455130e78fd")
-		(property "Reference" "J2"
-			(at 90.17 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Jumpers 2x6"
-			(at 90.17 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical"
-			(at 88.9 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C225521"
-			(at 88.9 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "A2541WV-2x6P"
-			(at 88.9 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "CJT(Changjiang Connectors)"
-			(at 88.9 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 88.9 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, double row, 02x06, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 88.9 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project ""
-				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(wire
 		(pts
 			(xy 60.96 96.52) (xy 83.82 96.52)
@@ -4678,7 +4822,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 104.14) (xy 83.82 104.14)
+			(xy 60.96 104.14) (xy 76.2 104.14)
 		)
 		(stroke
 			(width 0)
@@ -4706,8 +4850,8 @@
 		)
 		(uuid "b708af77-7f61-4285-9644-45155a8dfd1c")
 	)
-	(label "KBD_5V"
-		(at 71.12 96.52 0)
+	(label "KBD_SUPPLY"
+		(at 83.82 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4725,157 +4869,6 @@
 			(justify left bottom)
 		)
 		(uuid "299072c8-6bd7-46b1-8c1c-9dce7abd0a5c")
-	)
-	(wire
-		(pts
-			(xy 96.52 96.52) (xy 101.6 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d8fce08-e963-4b63-9dc8-f8f152a61a7c")
-	)
-	(wire
-		(pts
-			(xy 96.52 99.06) (xy 104.14 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a6f2797-43f6-4d1f-bada-5af2db861f1c")
-	)
-	(label "KBD_TXD_5V"
-		(at 104.14 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "db661371-323d-47f8-8f93-1d23ac195068")
-	)
-	(wire
-		(pts
-			(xy 96.52 101.6) (xy 104.14 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be41ffa2-6f1b-413d-843f-de894b964a3c")
-	)
-	(label "KBD_RXD_5V"
-		(at 104.14 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "635c41ea-63d2-4300-98a8-d68d708291a0")
-	)
-	(wire
-		(pts
-			(xy 96.52 104.14) (xy 124.46 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "073791d6-6778-428c-81bc-9a6a1c956968")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 124.46 104.14 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "bd155eca-2939-4431-a238-c6841e8e5a31")
-		(property "Reference" "#PWR02"
-			(at 124.46 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 124.46 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 124.46 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 124.46 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project ""
-				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
-					(reference "#PWR02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 96.52 106.68) (xy 104.14 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83a9c89d-2de2-45a5-a5c2-201fc068f094")
-	)
-	(label "KBD_RST_5V"
-		(at 104.14 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c5fb3adc-2bd8-40cd-8ea8-df6956e9ca65")
-	)
-	(wire
-		(pts
-			(xy 96.52 109.22) (xy 99.06 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b0f088b-e2c7-419b-86be-a7cff588fb0f")
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
@@ -5018,7 +5011,7 @@
 			)
 		)
 	)
-	(label "KBD_5V"
+	(label "KBD_SUPPLY"
 		(at 40.64 132.08 0)
 		(effects
 			(font
@@ -5329,21 +5322,19 @@
 		(uuid "f2efb162-0a73-4dda-b61a-87f3c26c244a")
 		(mirror x)
 		(property "Reference" "Q1"
-			(at 155.575 81.28 0)
+			(at 157.48 82.55 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "BSS138"
-			(at 157.48 81.28 0)
+			(at 157.48 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
@@ -5816,7 +5807,7 @@
 			)
 		)
 	)
-	(text "To keyboard: data (600 baud)"
+	(text "To keyboard: data (probably 2400 baud: terminal ROM 967200 sets one divider for both directions; not measured)"
 		(at 137.16 58.42 0)
 		(effects
 			(font
@@ -5836,21 +5827,19 @@
 		(uuid "4a43173e-a1ea-4ee0-8a49-fe705851f590")
 		(mirror x)
 		(property "Reference" "Q2"
-			(at 155.575 111.76 0)
+			(at 157.48 113.03 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "BSS138"
-			(at 157.48 111.76 0)
+			(at 157.48 115.57000000000001 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
@@ -6323,7 +6312,7 @@
 			)
 		)
 	)
-	(text "To keyboard: reset"
+	(text "To keyboard: reset (see note on the left)"
 		(at 137.16 88.9 0)
 		(effects
 			(font
@@ -6343,21 +6332,19 @@
 		(uuid "9e685dcd-7e17-4660-a594-00836cf9dce3")
 		(mirror x)
 		(property "Reference" "Q3"
-			(at 155.575 142.24 0)
+			(at 157.48 143.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "BSS138"
-			(at 157.48 142.24 0)
+			(at 157.48 146.05 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
@@ -6820,7 +6807,7 @@
 			)
 		)
 	)
-	(text "From keyboard: data (2400 baud)"
+	(text "From keyboard: data (2400 baud from the terminal ROM; not measured)"
 		(at 137.16 119.38 0)
 		(effects
 			(font
@@ -7403,8 +7390,8 @@
 		)
 		(uuid "cffa597f-7970-49e7-adf2-d376da321006")
 	)
-	(text "Pad letters as HDLCGW docs/S2-S3-Dual-Target-Brief.md: A = J2, B = J5, C = J4, D = J3."
-		(at 205.74 71.12 0)
+	(text "Pad letters as HDLCGW docs/S2-S3-Dual-Target-Brief.md:\nA = J2, B = J5, C = J4, D = J3."
+		(at 205.74 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7415,14 +7402,14 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 170.18 148.59 0)
+		(at 238.76 162.56 0)
 		(unit 1)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "2843c166-b0a3-4d2c-894d-c1a699901bce")
 		(property "Reference" "H1"
-			(at 170.18 143.51 0)
+			(at 238.76 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7430,7 +7417,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 170.18 145.415 0)
+			(at 238.76 159.385 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7438,7 +7425,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 170.18 148.59 0)
+			(at 238.76 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7447,7 +7434,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 170.18 148.59 0)
+			(at 238.76 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7456,7 +7443,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 170.18 148.59 0)
+			(at 238.76 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7475,14 +7462,14 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 180.34 148.59 0)
+		(at 248.92 162.56 0)
 		(unit 1)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "36be496a-66c9-4f47-96da-bb652db7988d")
 		(property "Reference" "H2"
-			(at 180.34 143.51 0)
+			(at 248.92 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7490,7 +7477,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 180.34 145.415 0)
+			(at 248.92 159.385 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7498,7 +7485,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 180.34 148.59 0)
+			(at 248.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7507,7 +7494,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 180.34 148.59 0)
+			(at 248.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7516,7 +7503,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 180.34 148.59 0)
+			(at 248.92 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7535,14 +7522,14 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 190.5 148.59 0)
+		(at 259.08 162.56 0)
 		(unit 1)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "55101e76-4126-4873-b884-19f988f1982c")
 		(property "Reference" "H3"
-			(at 190.5 143.51 0)
+			(at 259.08 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7550,7 +7537,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 190.5 145.415 0)
+			(at 259.08 159.385 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7558,7 +7545,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 190.5 148.59 0)
+			(at 259.08 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7567,7 +7554,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 190.5 148.59 0)
+			(at 259.08 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7576,7 +7563,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 190.5 148.59 0)
+			(at 259.08 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7595,14 +7582,14 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 200.66 148.59 0)
+		(at 269.24 162.56 0)
 		(unit 1)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "2682f060-354f-48d0-9d78-614f5c273b35")
 		(property "Reference" "H4"
-			(at 200.66 143.51 0)
+			(at 269.24 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7610,7 +7597,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 200.66 145.415 0)
+			(at 269.24 159.385 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7618,7 +7605,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 200.66 148.59 0)
+			(at 269.24 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7627,7 +7614,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 200.66 148.59 0)
+			(at 269.24 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7636,7 +7623,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 200.66 148.59 0)
+			(at 269.24 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7673,7 +7660,7 @@
 		)
 		(uuid "c0c3b6f1-e8d2-4e73-ab8b-49e1b3432f2c")
 	)
-	(text "4 GND, 5 reset to keyboard, 6 case earth. Which J1 pad carries which contact is NOT VALIDATED: compare a 1:1 print"
+	(text "4 GND, 5 reset to keyboard, 6 case earth. J1 pad n = contact n on the EVERCOM 5301-6P6C (JLC C3097716), checked against its drawing:"
 		(at 30.48 40.64 0)
 		(effects
 			(font
@@ -7683,7 +7670,7 @@
 		)
 		(uuid "3bafc530-8a27-4795-903d-e30380d3ba9c")
 	)
-	(text "with the real socket before soldering. J2 joins J1 to the circuit: jumpers 1-2, 3-4 ... 11-12 when the order is right,"
+	(text "pads 1, 3, 5 in the row away from the opening, pad 1 on the left. Other 6P6C sockets can swap the rows: check one before fitting it."
 		(at 30.48 43.18 0)
 		(effects
 			(font
@@ -7692,16 +7679,6 @@
 			(justify left bottom)
 		)
 		(uuid "7be23bf6-4cd5-432e-9c48-9261a2d7146f")
-	)
-	(text "crossed dupont wires when it is not. Pull the 1-2 jumper and put a meter across it to measure the keyboard's current."
-		(at 30.48 45.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8c8e3a13-3305-4764-addb-b5e7cfa961c0")
 	)
 	(text "Breadboard = the same circuit: loose 6P6C socket to a pin row, a 4-channel BSS138 module (3 channels used), S2 Mini."
 		(at 30.48 48.26 0)
@@ -7724,16 +7701,6 @@
 		(uuid "45c5cb40-0c12-42b7-8809-241c4e8fcba1")
 	)
 	(label "KBD_SUPPLY"
-		(at 101.6 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "87d55dfc-9215-4ed7-8e1b-3dc82b31b7d0")
-	)
-	(label "KBD_SUPPLY"
 		(at 147.32 67.31 0)
 		(effects
 			(font
@@ -7752,382 +7719,6 @@
 			(justify left bottom)
 		)
 		(uuid "8bdc466c-c71c-4d5b-88ed-8b373a6b0c00")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 190.5 160.02 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "83e70c58-2a16-48e5-bff7-fe9ad6517b40")
-		(property "Reference" "J3"
-			(at 190.5 154.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "KBD PWR: 1-2 USB, 2-3 EXT"
-			(at 190.5 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 190.5 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C49257"
-			(at 190.5 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "2.54-1*3P"
-			(at 190.5 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "BOOMELE(Boom Precision Elec)"
-			(at 190.5 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 190.5 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 190.5 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project ""
-				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 185.42 157.48) (xy 180.34 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58bc4c98-2724-41d9-bbb9-f46481f68330")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 180.34 157.48 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9404001e-5bc5-42cf-a052-833688a987aa")
-		(property "Reference" "#PWR24"
-			(at 180.34 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 180.34 153.924 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 180.34 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 180.34 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 180.34 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project ""
-				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
-					(reference "#PWR24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 185.42 160.02) (xy 177.8 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a876116-05d5-4dc9-ab3b-642bcb25665e")
-	)
-	(label "KBD_SUPPLY"
-		(at 177.8 160.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b9792e13-00d5-4b69-9534-4860581c9f2d")
-	)
-	(wire
-		(pts
-			(xy 185.42 162.56) (xy 177.8 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82c9dd5c-bbc1-4301-80c5-75de61499c72")
-	)
-	(label "EXT_5V"
-		(at 177.8 162.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "05a0be73-534d-4ce2-b06a-a46bfefa3e1e")
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 231.14 160.02 180)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "70a479e8-7499-45f5-ae81-ab9d8ab19cb3")
-		(property "Reference" "D2"
-			(at 231.14 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SS34"
-			(at 231.14 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 231.14 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 231.14 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 231.14 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
-			(at 231.14 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 231.14 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Schottky diode"
-			(at 231.14 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project ""
-				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
-					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 227.33 160.02) (xy 222.25 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49dce7da-3069-4a3a-b4b4-63f594a953b8")
-	)
-	(label "EXT_5V"
-		(at 222.25 160.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c9cbf54a-cf9d-4679-ab79-96d63b5983fc")
-	)
-	(wire
-		(pts
-			(xy 234.95 160.02) (xy 240.03 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b12175e-232e-4500-9666-58e76097b8c2")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 240.03 160.02 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0e29c2ee-84f6-49c2-9267-6d4446c60970")
-		(property "Reference" "#PWR25"
-			(at 240.03 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 240.03 156.464 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 240.03 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 240.03 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 240.03 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project ""
-				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
-					(reference "#PWR25")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -8382,21 +7973,19 @@
 		(dnp no)
 		(uuid "2993b009-fb71-4e27-bc16-a5f61bded4c8")
 		(property "Reference" "J4"
-			(at 50.8 143.51 0)
+			(at 64.77 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify bottom)
 			)
 		)
 		(property "Value" "USB-C 5V in"
-			(at 50.8 146.05 0)
+			(at 64.77 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify bottom)
 			)
 		)
 		(property "Footprint" "TDV2USB:USB_C_Receptacle_SHOUHAN_TYPE-C-6P"
@@ -9068,7 +8657,7 @@
 		(dnp no)
 		(uuid "b85d4205-79ec-42f9-b0ff-140859e7030b")
 		(property "Reference" "R10"
-			(at 72.39 165.1 90)
+			(at 68.58 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9076,7 +8665,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 72.39 170.18 90)
+			(at 68.58 172.72 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9298,27 +8887,7 @@
 			)
 		)
 	)
-	(text "External power (optional): any 5 V USB-C supply. R9/R10 (5.1k on CC1/CC2) make a USB-C charger switch its 5 V on."
-		(at 30.48 186.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d0a514bb-176c-44a4-85da-11b508e471f4")
-	)
-	(text "EXT_5V feeds the keyboard (J3 2-3) and, through D2, the ESP32 when no USB cable is in the module (stand-alone Wi-Fi)."
-		(at 30.48 189.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1e6fdf53-4bd5-49b9-9e89-71af3268180a")
-	)
-	(text "J3 1-2: keyboard from the module's USB. With both cables in, D2 keeps EXT out of the PC (EXT_5V - 0.3 V < VBUS)."
+	(text "External power (optional): any 5 V USB-C supply in J4. R9/R10 (5.1k on CC1/CC2) make a USB-C charger switch its 5 V on.\nU2 TPS2116 picks the keyboard's 5 V: J4 when it is in (R13/R14: above about 4.3 V), else the module's USB. 37 mOhm, no diode drop,\nand it blocks reverse current, so both cables can be in at once and nothing feeds back into the PC. The ESP32 runs from its own USB-C."
 		(at 30.48 191.77 0)
 		(effects
 			(font
@@ -9326,7 +8895,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a01a1029-bdd3-425c-8115-fe5023b994c8")
+		(uuid "d0a514bb-176c-44a4-85da-11b508e471f4")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10008,7 +9577,7 @@
 		)
 		(uuid "b2506c5d-30f7-47c3-af64-821966930556")
 	)
-	(text "LEDs, seen through the lid:\nD3 green 5V = the ESP32 has 5 V (USB, or EXT through D2)\nD4 red EXT = an external USB-C supply is in J4\nD5 yellow KBD = firmware: on when the keyboard answers\n   (pad A3: S2 Mini IO5, S3 Mini IO4; high = on)\nKeyboard unplugged: R5 1.5k pulls KBD_RXD_5V low.\nA keyboard drives its idle line high, so RX low for\nlonger than a byte (UART break) = no keyboard."
+	(text "LEDs, seen through the lid:\nD3 green 5V = 5 V on the module's USB\nD4 red EXT = an external USB-C supply is in J4\nD5 yellow KBD = firmware: on when the keyboard answers\n   (pad A3: S2 Mini IO5, S3 Mini IO4; high = on)\nKeyboard unplugged: R5 1.5k pulls KBD_RXD_5V low.\nA keyboard drives its idle line high, so RX low for\nlonger than a byte (UART break) = no keyboard."
 		(exclude_from_sim no)
 		(at 101.6 154.94 0)
 		(effects
@@ -10018,5 +9587,697 @@
 			(justify left top)
 		)
 		(uuid "4fc8281b-0668-45bc-861c-b30064747db2")
+	)
+	(label "KBD_TXD_5V"
+		(at 83.82 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5afd5374-17c9-4385-89a8-7947e8206b45")
+	)
+	(label "KBD_RXD_5V"
+		(at 83.82 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afc702c1-05d7-4ac6-b13b-b3d94b38a231")
+	)
+	(label "KBD_RST_5V"
+		(at 83.82 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "65ea4f94-7e70-413a-906b-588f50f125b9")
+	)
+	(wire
+		(pts
+			(xy 83.82 109.22) (xy 99.06 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33bd3bb7-2ae8-4617-96f9-895ef51aed29")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 104.14 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8584c0e0-b45b-4977-9e92-dc5ac33d2626")
+		(property "Reference" "#PWR36"
+			(at 83.82 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 80.645 104.14 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 83.82 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Reset to keyboard: R3 holds the line high whenever the ESP32\ndoes not drive it, also at power-up. Whether high means \"in reset\"\non this keyboard is not known (inside: 74HC244 pin 17 -> 3 -> R6 -> CR1 -> 8751 RST)."
+		(exclude_from_sim no)
+		(at 45.72 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "21bdebc7-6038-4a30-9659-c8be93f59129")
+	)
+	(symbol
+		(lib_id "Power_Management:TPS2116DRL")
+		(at 195.58 152.4 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ab9897a5-a5e4-4e03-815c-50bdddb390fd")
+		(property "Reference" "U2"
+			(at 187.706 143.256 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TPS2116"
+			(at 196.088 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"
+			(at 195.58 174.752 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 195.58 174.752 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS2116DRLR"
+			(at 195.58 174.752 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C3235557"
+			(at 195.58 174.752 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2116.pdf"
+			(at 195.58 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input Voltage, 2.5A Output Current, Ron 40 mOhm, SOT-583-8"
+			(at 195.58 153.416 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 175.26 146.05 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a4b4c45f-c050-4b97-8238-43d45310bd26")
+		(property "Reference" "R13"
+			(at 177.292 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "33k"
+			(at 175.26 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 173.482 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 173.482 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0805W8F3302T5E"
+			(at 173.482 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17633"
+			(at 173.482 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 175.26 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 175.26 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 175.26 153.67 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "46b3e3bd-0787-49dd-83fd-5e0747fd3662")
+		(property "Reference" "R14"
+			(at 177.292 153.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 175.26 153.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 173.482 153.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 173.482 153.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 173.482 153.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 173.482 153.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 175.26 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 175.26 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 175.26 149.86) (xy 185.42 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb755e00-5bdf-4a04-832c-f616e72a98d5")
+	)
+	(junction
+		(at 175.26 149.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af43e724-ca8a-44d1-848b-c86e2340d84b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 175.26 157.48 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dff7f2cf-6abb-4c7b-9849-ef9f90d91066")
+		(property "Reference" "#PWR37"
+			(at 175.26 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 175.26 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 185.42 147.32) (xy 182.88 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0904674c-a3ac-420a-9a52-a5198773f458")
+	)
+	(wire
+		(pts
+			(xy 182.88 147.32) (xy 182.88 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b223d9f-b629-4268-a6d3-3290c27ad623")
+	)
+	(wire
+		(pts
+			(xy 182.88 142.24) (xy 175.26 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "731ab90f-b70b-4f35-95cb-bb5516ed91ee")
+	)
+	(junction
+		(at 182.88 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0030cda5-9c04-481f-bd34-bc07a6c794a1")
+	)
+	(wire
+		(pts
+			(xy 185.42 154.94) (xy 182.88 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab78ce0c-58fe-4136-9fab-c1b97c5106c4")
+	)
+	(wire
+		(pts
+			(xy 182.88 154.94) (xy 182.88 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35eb9af9-7405-4ab9-b448-6adf58e4bf65")
+	)
+	(junction
+		(at 182.88 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "372ab185-9963-4279-9d8a-8db2cd2db142")
+	)
+	(wire
+		(pts
+			(xy 185.42 157.48) (xy 180.34 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66ad392c-b3d0-4ce1-b1a9-7c7ca6d30448")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 180.34 157.48 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ab7a8bc7-0065-4ee6-8331-da711ef47854")
+		(property "Reference" "#PWR38"
+			(at 180.34 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 180.34 153.924 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 180.34 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 180.34 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 205.74 147.32) (xy 210.82 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7be4534-d5e1-4f5d-b6d4-b27eaddb9d20")
+	)
+	(label "KBD_SUPPLY"
+		(at 210.82 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "249383df-d14e-4a62-8421-aabfebb9b3ba")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 195.58 162.56 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "761af588-0752-4e00-a7de-eb126a5ab2d8")
+		(property "Reference" "#PWR39"
+			(at 195.58 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 195.58 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 195.58 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/499a1c1d-779c-44b3-b58c-e75f2ea715c7"
+					(reference "#PWR39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 205.74 157.48)
+		(uuid "4aaa782b-c3b9-4eb3-97aa-d77fe98ef3a7")
+	)
+	(wire
+		(pts
+			(xy 182.88 142.24) (xy 193.04 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b12c0a48-b946-4b44-b99d-55f2812362de")
+	)
+	(label "EXT_5V"
+		(at 193.04 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "91068c60-bb0a-4153-bb88-5d90a1c5cdde")
 	)
 )

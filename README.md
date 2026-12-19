@@ -43,8 +43,8 @@ No release yet.
 | Which keyboard | The firmware and circuit so far are for the **TDV 2200 S**. The keyboard on our bench is a **TDV 1200**, with other electronics: support for it is the next step |
 | Firmware | Builds for the LOLIN S2 Mini and S3 Mini. Not yet run on a module |
 | Key map | Every key in the listing of keyboard ROM 965313 is tested on a PC, alone, with Shift and with Ctrl |
-| Wiring of the RJ plug | Not known. Must be measured |
-| Circuit board | Rev 1 for the **TDV 1200** keyboard drawn and checked in KiCad 9, with JLCPCB files and a 3D-printed case: [hardware/README.md](hardware/README.md). Not built yet |
+| Wiring of the RJ plug | TDV 1200: measured 2026-12-19, see [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md). TDV 2200 S: not known |
+| Circuit board | Rev 1 for the **TDV 1200** keyboard (36 x 54 mm) drawn and checked in KiCad 9, with JLCPCB files and a snap-fit two-colour 3D-printed case: [hardware/README.md](hardware/README.md). Not built yet |
 
 What is left, in order: [docs/PLAN.md](docs/PLAN.md).
 
