@@ -20,10 +20,14 @@ colour.
 ## What it is
 
 - Outside **41.3 x 59.0 x 25.1 mm**: 2 mm walls and floor, 3 mm rounded corners, 2 mm lid.
-- Left wall: opening for the keyboard's RJ12 plug. Right wall: openings for both USB-C sockets, the
-  board's power input (J4, lower) and the module's own USB-C (upper). The two openings are 9.4 mm apart
-  edge to edge, so both cables fit at the same time. The USB openings are 12.5 x 7 mm (module 12.5 x 7.5),
-  big enough for a normal cable overmould.
+- Left wall: a slot for the keyboard's RJ12 socket, 14.3 mm wide (the socket is 13.8), open to the top
+  of the base and closed by the lid, so there is no thin strip of wall to print above the socket.
+- Right wall: openings for both USB-C sockets, the board's power input (J4, lower) and the module's own
+  USB-C (upper), 7.9 mm apart edge to edge, so both cables fit at the same time. Each opening is
+  **14 x 8 mm**, centred on its socket. The sockets sit 2.6-3 mm behind the outside of the wall, so the
+  plug's plastic overmould has to go about 2.5 mm into the opening before the plug is fully in: the
+  USB-C specification allows an overmould of 12.35 x 6.5 mm, which leaves 0.8 mm each side. For a cable
+  with a fatter plug, raise `usbc_w`/`usbc_h` (J4) and `mod_w`/`mod_h` (module).
 - The board sits on four posts, **7 mm above the floor**, so the module's header pins can come through
   the board long end down. The posts have 2.6 mm pilot holes for **M3 self-tapping screws, 6 mm long**,
   through the board's four corner holes. For brass heat-set inserts set `screw_d` to the insert's hole
@@ -33,10 +37,15 @@ colour.
 
 ## Snap-fit lid
 
-The lid has a 3.4 mm lip that goes inside the base (0.15 mm clearance per side, `lip_gap`). On the two
-long sides the lip carries a wedge bead, 0.45 mm proud (`snap_p`), with its ramp facing down; the base
-has a matching groove in each long inner wall. Press the lid down: the lip flexes in and the beads click
-into the grooves. To open, pry at a short end with a fingernail or a thin blade.
+The lid has a 3.4 mm lip, 1.2 mm thick, that goes inside the base all the way round (0.15 mm clearance
+per side, `lip_gap`); it keeps the lid from sliding. On the two long sides the lip carries a wedge
+bead: sloped underneath, flat on top, reaching 0.45 mm (`snap_p`) into a groove in the base's inner
+wall, 1.4 mm below the rim. The bead is 46 mm long on the USB side and 25 mm on the RJ12 side (it starts
+after the socket). Press the lid down: the slopes push the walls apart by 0.45 mm each, and the beads
+click into the grooves. The flat tops then hold the lid: it does not come off by pulling.
+
+To open, push a fingernail or a thin blade into the seam on a long side and lever that wall outwards
+while lifting the lid there; the other side then tilts out.
 
 - Too hard to close or open: lower `snap_p` (0.3 mm). Falls off: raise it (0.6 mm).
 - Too tight or loose sideways: `lip_gap` (0.1 tighter, 0.2 looser).
