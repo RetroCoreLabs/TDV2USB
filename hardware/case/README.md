@@ -44,8 +44,48 @@ wall, 1.4 mm below the rim. The bead is 46 mm long on the USB side and 25 mm on 
 after the socket). Press the lid down: the slopes push the walls apart by 0.45 mm each, and the beads
 click into the grooves. The flat tops then hold the lid: it does not come off by pulling.
 
-To open, push a fingernail or a thin blade into the seam on a long side and lever that wall outwards
-while lifting the lid there; the other side then tilts out.
+### Closing the lid
+
+The lid fits one way only. Seen from below it has the lip, a snap ridge on each long side, a gap in
+the lip for the RJ12 socket, and three light pipes at one end:
+
+![The lid from below](../../docs/images/tdv2usb-case-lid-underside.png)
+
+1. Screw the board into the base first (four M3 x 6 mm self-tapping screws).
+2. Hold the lid over the base with the LED holes at the LED end, so the gap in the lip is over the
+   RJ12 socket. The text then reads with the RJ12 opening on the left.
+3. Lower it until the lip is inside the rim and the light pipes stand over the LEDs.
+4. Press down on both long edges, thumbs near the middle, until each side clicks. The lid then lies
+   flat on the rim all the way round, with no gap.
+
+![Closing the lid](../../docs/images/tdv2usb-case-lid-close.png)
+
+What happens at each long wall while you press:
+
+![How the snap closes](../../docs/images/tdv2usb-case-lid-snap.png)
+
+If one side will not click, do not force it: check that the board is screwed down and that nothing
+(a tall header pin, a wire) is under a light pipe or the lip.
+
+### Opening the lid
+
+The flat top of each ridge is caught under the edge of its groove, so pulling the lid straight up does
+not open it. One wall has to be bent outwards by 0.45 mm to let its ridge go. Start on the RJ12 side:
+the ridge there is the short one (25 mm), and the wall next to the RJ12 opening has a free end, so it
+bends most easily.
+
+![Opening the lid](../../docs/images/tdv2usb-case-lid-open.png)
+
+1. Unplug the cables.
+2. Push a thin blade (a plastic spudger, a guitar pick, a small flat screwdriver) into the seam between
+   lid and base on the long side with the RJ12 opening, just beside the opening.
+3. Twist the blade so the wall bends outwards and slide it along the seam towards the far corner. The
+   ridge comes out of its groove and that edge of the lid lifts.
+4. Lift that edge and tilt the lid off the other long side. If the second side holds, lever it the same
+   way.
+
+Do not lever against the RJ12 socket or push anything down through the LED holes. A metal blade can
+mark the plastic; a plastic one does not.
 
 - Too hard to close or open: lower `snap_p` (0.3 mm). Falls off: raise it (0.6 mm).
 - Too tight or loose sideways: `lip_gap` (0.1 tighter, 0.2 looser).
