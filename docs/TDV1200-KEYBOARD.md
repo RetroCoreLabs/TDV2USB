@@ -52,6 +52,9 @@ through the keyboard cable.
 | front-left | black | reset, adapter to keyboard |
 | back-left | blue | case earth |
 
+**The terminal supplies the power.** Breakout plugged straight into the TDV 1200's keyboard socket,
+terminal on, 2026-12-19: white to red measured **+5.16 V**.
+
 There is no standard that fixes how a PCB footprint numbers these pins, so the board layout must follow
 this table, not a library footprint's pin numbers, unless the two have been compared.
 
