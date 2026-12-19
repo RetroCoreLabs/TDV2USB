@@ -31,8 +31,29 @@ The 74HC244 pin functions are from TI's SN74HC244 data sheet (2Y3 on pin 5 drive
 level, buffered by the 74HC244, and there is a reset line from the terminal that the TDV 2200
 keyboard does not have.
 
-Not measured yet: the values of the two resistors, which way CR1 points, the speed and level of the
-signals with the terminal on, and whether the cable to the terminal keeps this order or reverses it.
+Not measured yet: the values of the two resistors, which way CR1 points, and the speed and level of
+the signals with the terminal on.
+
+### The 90-degree PCB socket for the adapter
+
+Ronny's 6P6C right-angle PCB socket (AliExpress), beeped 2026-12-19. Held with the opening towards
+you and the six pins on top, the pins stand in two rows of three. The keyboard's own cable, plugged
+into the keyboard at one end and this socket at the other, carries the signals straight through: +5 V
+(D8751H pin 40) reached the front-right pin and ground (D8751H pin 20) the back-middle pin, as the
+table below predicts. The other four follow from the breakout-cable beep test; they were not beeped
+through the keyboard cable.
+
+| Socket pin | Breakout colour | Signal |
+|---|---|---|
+| front-right | white | +5 V |
+| back-right | yellow | data, adapter to keyboard |
+| front-middle | green | data, keyboard to adapter |
+| back-middle | red | ground |
+| front-left | black | reset, adapter to keyboard |
+| back-left | blue | case earth |
+
+There is no standard that fixes how a PCB footprint numbers these pins, so the board layout must follow
+this table, not a library footprint's pin numbers, unless the two have been compared.
 
 ## Ronny's keyboard
 
