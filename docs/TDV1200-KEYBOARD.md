@@ -5,8 +5,34 @@ checked yet. ND 246 is the name of a TDV 2200/9S *terminal* (Wikipedia, Deskthor
 has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
 the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200 keyboard to them.**
 
-No schematic, pinout or manual page for this connector has been found (searched 2026-12-14: both
-TDV 1200 user guides, the programmer's guide, the TDV 2200 and 2215 papers, and the web).
+No schematic or manual page for this connector has been found (searched 2026-12-14: both TDV 1200
+user guides, the programmer's guide, the TDV 2200 and 2215 papers, and the web). The pinout below
+was measured instead.
+
+## Measured pinout of the RJ12 socket
+
+Ronny's beep test on his Tiny Keyboard (967003 rev 3), 2026-12-19, with the keyboard unplugged and
+a 6-wire RJ12 breakout cable. Position 1 is the leftmost contact when the socket on the board is seen
+from the top as in Ronny's photos of that day. The colours are those of his breakout cable.
+
+| Position | Breakout wire | Path on the keyboard board | Signal |
+|---|---|---|---|
+| 1 | white | 967100 chip (Intel D8751H) pin 40 | +5 V |
+| 2 | yellow | 2nd resistor beside the socket, TC74HC244P pin 11 in, pin 9 out, D8751H pin 10 (serial in, RXD) | **data, terminal to keyboard** |
+| 3 | green | TC74HC244P pin 5 out, from pin 15 in, from D8751H pin 11 (serial out, TXD) | **data, keyboard to terminal** |
+| 4 | red | D8751H pin 20, TC74HC240P pin 10 | chip ground |
+| 5 | black | 3rd resistor beside the socket, TC74HC244P pin 17 in, pin 3 out, R6, diode CR1, D8751H pin 9 (RST) | **reset, terminal to keyboard** |
+| 6 | blue | the earth tab with the black wire; **not** joined to chip ground | case earth |
+
+The 74HC244 pin functions are from TI's SN74HC244 data sheet (2Y3 on pin 5 driven by 2A3 on pin 15,
+2Y1 on pin 9 by 2A1 on pin 11, 2Y4 on pin 3 by 2A4 on pin 17).
+
+**So the TDV 1200 keyboard has no TRANS+/- and REC+/- pairs.** Each signal is one wire at 5 V logic
+level, buffered by the 74HC244, and there is a reset line from the terminal that the TDV 2200
+keyboard does not have.
+
+Not measured yet: the values of the two resistors, which way CR1 points, the speed and level of the
+signals with the terminal on, and whether the cable to the terminal keeps this order or reverses it.
 
 ## Ronny's keyboard
 
@@ -87,9 +113,8 @@ Guesses, NOT VALIDATED:
 - U28 is the keyboard line and J6 the keyboard socket.
 - Speed from the keyboard: 38400 / 16 = **2400 baud**, as on the TDV 2200. Speed to the keyboard: 600
   baud, if the 74LS107 beside U28 divides by 4.
-- One 5 V wire per direction, or pairs? **Open.** U2 (74HC240) is the best candidate for sending: it
-  could drive one wire, or two wires with opposite signals, through the two 33 ohm resistors. No part
-  that can compare the two wires of a pair has been found for receiving.
+- (Settled 2026-12-19 by the beep test above: one 5 V wire per direction, through the 74HC244, not
+  the 74HC240; no pairs.)
 - Q1 to Q3 are probably the beeper circuit, as on the TDV 2200 schematic (BC489B, BC548B, BC558).
 - The key codes are those of the TDV 2200 S.
 - Ronny's older board works like the later one and like this terminal.
