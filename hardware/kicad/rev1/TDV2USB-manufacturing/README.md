@@ -9,6 +9,7 @@ reported 0 errors, 0 warnings, 0 unconnected items and no schematic/board differ
 | `TDV2USB-gerbers.zip` | "Add gerber file" (copper, mask, paste, silkscreen, outline and Excellon drill in mm) |
 | `bom-jlcpcb.csv` | Assembly: BOM |
 | `positions.csv` | Assembly: CPL (pick and place) |
+| `bom.csv` | Not uploaded: the same parts with manufacturer and manufacturer's part number, for reference |
 
 ## Order settings
 

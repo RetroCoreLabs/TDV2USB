@@ -1,4 +1,4 @@
-Comment,Designator,Footprint,JLCPCB Part #
+Comment,Designator,Footprint,LCSC Part #
 22uF,"C1,C3",C_0805_2012Metric,C45783
 100nF,"C2,C4",C_0805_2012Metric,C49678
 green 5V,D3,LED_0805_2012Metric,C2297
