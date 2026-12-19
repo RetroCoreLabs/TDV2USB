@@ -24,8 +24,22 @@ reported 0 errors, 0 warnings, 0 unconnected items and no schematic/board differ
 
 ## Check in JLCPCB's placement preview before paying
 
-The placement file is KiCad's own export in JLCPCB's columns. No rotation corrections from JLCPCB's
-part models are applied, so every part below must be checked in the preview.
+The placement file is KiCad's export in JLCPCB's columns, with these parts corrected so that they sit
+as JLCPCB's own footprint for each part number is drawn (its EasyEDA library footprint, laid on the
+board's pads and holes; every pad lands within 0.3 mm):
+
+| Part | Correction to KiCad's row |
+|---|---|
+| J1 (RJ12, C3097716) | +90 degrees |
+| J4 (USB-C, C456012) | +180 degrees, and placed by the middle of its pads (140.5) instead of the board-edge origin (145.0) |
+| Q1, Q2, Q3 (BSS138, C40912) | +180 degrees |
+| U2 (TPS2116, C3235557) | +270 degrees |
+
+Without them JLCPCB's preview shows both connectors, the transistors and U2 turned off their pads.
+The resistors, capacitors and LEDs need no correction. Still check every part below in the preview.
+
+How these were found, and the check to run before this file is changed or handed over again:
+[docs/JLCPCB-PLACEMENT.md](../../../../docs/JLCPCB-PLACEMENT.md).
 
 | Part | Look for |
 |---|---|

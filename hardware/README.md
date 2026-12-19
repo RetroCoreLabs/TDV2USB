@@ -14,6 +14,7 @@ S3 Mini module.
 | Schematic (PDF) | [kicad/rev1/TDV2USB-schematic.pdf](kicad/rev1/TDV2USB-schematic.pdf) |
 | Board STEP (for the case) | [kicad/rev1/TDV2USB.step](kicad/rev1/TDV2USB.step) |
 | JLCPCB files (gerbers, BOM, placement) | [kicad/rev1/TDV2USB-manufacturing](kicad/rev1/TDV2USB-manufacturing/README.md) |
+| How the placement file is made and checked against JLCPCB's footprints | [docs/JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |
 | 3D-printed case | [case/README.md](case/README.md) |
 | Footprints drawn for this board | [kicad/rev1/TDV2USB.pretty](kicad/rev1/TDV2USB.pretty) |

@@ -11,3 +11,5 @@ vector-drafts/
 hardware/datasheets/
 *.FCBak
 ~*.lck
+# JLCPCB footprints fetched by hardware/kicad/tools/jlcpcb_placement_check.py
+jlcpcb-footprints/
