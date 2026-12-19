@@ -1,8 +1,8 @@
 # The TDV 1200 keyboard
 
-The adapter is meant for the Tandberg keyboards Ronny calls ND 246 and ND 322, and maybe others with
-the same RJ12 plug. **Not confirmed:** Wikipedia and Deskthority use ND 246 for a TDV 2200/9S
-*terminal*, whose keyboard has a 9-pin plug; no source for ND 322 was found (searched 2026-12-19). Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
+Ronny has a TDV 1200 terminal with this RJ12 keyboard, and a TDV 2200 whose keyboard plug is not
+checked yet. ND 246 is the name of a TDV 2200/9S *terminal* (Wikipedia, Deskthority), whose keyboard
+has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
 the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200 keyboard to them.**
 
 No schematic, pinout or manual page for this connector has been found (searched 2026-12-14: both
