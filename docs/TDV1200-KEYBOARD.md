@@ -1,7 +1,8 @@
 # The TDV 1200 keyboard
 
-The adapter is meant for the Tandberg keyboards ND 246 and ND 322, and maybe others with the same RJ12
-plug. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
+The adapter is meant for the Tandberg keyboards Ronny calls ND 246 and ND 322, and maybe others with
+the same RJ12 plug. **Not confirmed:** Wikipedia and Deskthority use ND 246 for a TDV 2200/9S
+*terminal*, whose keyboard has a 9-pin plug; no source for ND 322 was found (searched 2026-12-19). Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
 the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200 keyboard to them.**
 
 No schematic, pinout or manual page for this connector has been found (searched 2026-12-14: both
@@ -40,6 +41,9 @@ revision 3) [S967]. Read from those photos on 2026-12-14, not measured:
 | One | Wide copper to C9 and the coil L3: power. Whether +5 V or ground is not settled |
 | Two | Each to its own 33 ohm resistor: signal wires. Direction not settled |
 | Three | Continue on the component side, not traced |
+
+The same page calls the board **"TDV-1200 keyboard", keyboard item type 8720**, with 114 keys on
+**Siemens D11-K6** switches.
 
 Which contact is which is still not known: the beep test below settles it.
 

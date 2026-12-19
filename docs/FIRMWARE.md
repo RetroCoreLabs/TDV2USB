@@ -63,6 +63,27 @@ TDV2USB protocol=1 firmware=0.1.0 keyboard=TDV2200S-4580 line=ok special=0 raw=0
 
 `line=ok` means the adapter's own serial line started. It does not mean a keyboard is plugged in.
 
+## More from MAMMUX, not yet checked or used
+
+Read 2026-12-19 in https://github.com/Mammux/tdv2200kbd (`docs/protocol.md`, `docs/hardware.md`,
+`firmware/README.md`). Their facts, not tried with this adapter:
+
+- **Junk bytes at plug-in.** Plugging the 9-pin plug in while powered gives a few junk bytes; the
+  keyboard may restart more than once. This firmware would type them. Not handled yet.
+- **Is a keyboard there?** Command `2D` makes ROM 965313 answer `AA` (ROM checksum). `2E` is a RAM
+  test: `AA` good, `EE` bad. Could turn `line=ok` into "keyboard answers". Not checked in the ROM listing.
+- **More commands to the keyboard:** `11`-`18` lamp 1-8 blinks, `20` reset, `21`/`22` click on/off,
+  `23` Caps on, `24` beep, `25` all lamps off, `26` lamps 5-8 off, `28`/`29` repeat on/off.
+- **A replacement keyboard ROM with press and release codes.** MAMMUX made two images for the 2716 in
+  socket U8 (an AT28C16 fits): `965313-0-rawmode.bin` (original, plus raw mode on command `31`) and
+  `tdv2200-raw.bin` (raw only). In raw mode, `00`-`7F` is key k pressed and `k + 80` released, and
+  `00 xx` gives Shift, Ctrl, Caps, Lock and SLUTT. This would allow games and Ctrl or Shift alone. The
+  raw-only ROM is reported working on a real keyboard; the patched one only in their emulator.
+- **Licence.** Their Rust programs are now marked MIT in `Cargo.toml`; the repository still has no
+  licence file. Read for facts; copy nothing.
+
+Their work is for the 4580 keyboard with the 9-pin plug only, not the TDV 1200 keyboard with the RJ plug.
+
 ## PC keys
 
 RetroTerm's own TDV 2200 key map, read backwards: STRYK is Alt+S, MERK Alt+M, P1-P8 are F1-F8,
