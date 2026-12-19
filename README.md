@@ -44,7 +44,7 @@ No release yet.
 | Firmware | Builds for the LOLIN S2 Mini and S3 Mini. Not yet run on a module |
 | Key map | Every key in the listing of keyboard ROM 965313 is tested on a PC, alone, with Shift and with Ctrl |
 | Wiring of the RJ plug | Not known. Must be measured |
-| Circuit board | Not drawn yet. The circuit is worked out on paper |
+| Circuit board | Rev 1 for the **TDV 1200** keyboard drawn and checked in KiCad 9, with JLCPCB files and a 3D-printed case: [hardware/README.md](hardware/README.md). Not built yet |
 
 What is left, in order: [docs/PLAN.md](docs/PLAN.md).
 
@@ -99,6 +99,9 @@ Norwegian names for word processing. The
 | [docs/MEASURE-FIRST.md](docs/MEASURE-FIRST.md) | Sheet to fill in with a multimeter before the board is drawn |
 | [docs/FIRMWARE.md](docs/FIRMWARE.md) | What the firmware does, its key map, how to build it |
 | [docs/PLAN.md](docs/PLAN.md) | What is left to do, next step first |
+| [hardware/README.md](hardware/README.md) | The rev 1 board: circuit, checks, what to verify before soldering |
+| [Interactive BOM](docs/hardware/tdv2usb-rev1-ibom.html) | Where each part goes on the board (open the HTML file in a browser) |
+| [hardware/case/README.md](hardware/case/README.md) | The 3D-printed case and how to print it |
 
 ## Contributing
 

@@ -1,0 +1,183 @@
+(footprint "BarrelJack_SOFNG_DC-005-T20_Horizontal"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "DC barrel jack 5.5x2.1 mm, SOFNG DC-005-T20 (LCSC C111567), from the maker's drawing: pin 4 centre at 14.0 mm from the front, pin 6 switch at 7.8 mm, pin 5 sleeve at 10.75 mm and 4.8 mm aside, slots 3.5 x 0.8 mm. Pad 1 = centre (pin 4), pad 2 = sleeve (pin 5), pad 3 = switch (pin 6).")
+	(tags "barrel jack DC005")
+	(property "Reference" "REF**"
+		(at -7 -6 0)
+		(layer "F.SilkS")
+		(uuid "33029921-3f54-428d-9af5-6f1e9e4d2d6e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "DC 5-12V"
+		(at -7 7.5 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7df5669-edca-493a-b3f9-7aedfca9b56d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e12f4978-bd11-4ca0-99f1-4b81f27f5d8e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a68132e7-a44d-412a-bdbd-55ac447b3b55")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 1.02 -4.62)
+		(end 1.02 -2.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6eeda937-55b0-4289-ba1b-8a9cecdcc671")
+	)
+	(fp_line
+		(start -14.25 -4.75)
+		(end 1.25 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "35518f49-cf35-46f1-8348-220235c26651")
+	)
+	(fp_line
+		(start -14.25 6)
+		(end -14.25 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a618d408-8b33-42ea-9bd9-e12d9bb75942")
+	)
+	(fp_line
+		(start 1.25 -4.75)
+		(end 1.25 6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "65faf6de-62ea-4e06-addf-b1f20d408cbc")
+	)
+	(fp_line
+		(start 1.25 6)
+		(end -14.25 6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d8ef1e3c-d079-41a8-b12e-04a19604f07e")
+	)
+	(fp_line
+		(start -14 -4.5)
+		(end 0.9 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ea85b7aa-3efa-41b2-8d51-e311c4460504")
+	)
+	(fp_line
+		(start -14 4.5)
+		(end -14 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "190771b5-6236-4460-bc52-2f408d6f2941")
+	)
+	(fp_line
+		(start 0.9 -4.5)
+		(end 0.9 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0c7ce6d9-37f1-4bd4-8ac2-88012d0645ca")
+	)
+	(fp_line
+		(start 0.9 4.5)
+		(end -14 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "47f66b8e-a25a-4bde-99d3-46bd658fd69f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at -7 0 0)
+		(layer "F.Fab")
+		(uuid "5c301649-9c19-4ff1-bbfd-2e94c2580e72")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 1.8 4.5)
+		(drill oval 0.8 3.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.25)
+		(uuid "48ba4d63-20f5-4287-bf12-14ae8c011f52")
+	)
+	(pad "2" thru_hole oval
+		(at -3.25 4.8)
+		(size 4.5 1.8)
+		(drill oval 3.5 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "514f7f9e-c279-4382-b41e-a6dbc4893c1b")
+	)
+	(pad "3" thru_hole oval
+		(at -6.2 0)
+		(size 1.8 4.5)
+		(drill oval 0.8 3.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "daf1b743-e125-4e88-81d3-6939fb11e066")
+	)
+	(embedded_fonts no)
+)

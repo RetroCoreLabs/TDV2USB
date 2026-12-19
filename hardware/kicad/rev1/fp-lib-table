@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "TDV2USB")(type "KiCad")(uri "${KIPRJMOD}/TDV2USB.pretty")(options "")(descr "TDV2USB project footprints"))
+)

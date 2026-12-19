@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "TDV2USB")(type "KiCad")(uri "${KIPRJMOD}/TDV2USB.kicad_sym")(options "")(descr "TDV2USB project symbols"))
+)
