@@ -29,6 +29,10 @@
 // junk bytes are thrown away, the reset pulse is given if one is set (command k), and the
 // power-up test runs. A pass lights the LED. A failed test is tried again every RETRY_MS.
 //
+// Made to be driven by a program or an AI as well as by hand: every command ends with a line "OK"
+// or "ERR ...", and every event line starts with a fixed word (RX, TX, RESET, KEYBOARD, JUNK,
+// TEST) followed by the time in ms since start.
+//
 // Commands, one per line, over the USB serial port (any speed setting on the PC side):
 //   ?               this help
 //   s 01 11 10      send bytes (hex)
@@ -39,6 +43,7 @@
 //   t               run the terminal's power-up test: 01, 11, 10, each waiting for an answer
 //   w 500           how long t waits for each answer, in ms (default 500)
 //   x               show the settings and the error counts
+//   i               identity line, "TDV1200Probe 1"
 //   a 0 | a 1       keyboard watching off / on
 //   k 1 50 | k 0 0  reset pulse before each automatic test: level and ms (ms 0 = no pulse, the
 //                   default, because which level resets the keyboard is not known yet)
@@ -73,6 +78,9 @@ typedef enum
     KEYBOARD_FAILED,
 } KeyboardState;
 
+// What a program (or an AI) checks with the i command to know it found the probe.
+#define IDENTITY "TDV1200Probe 1"
+
 #define DEFAULT_BAUD 2400u
 #define DEFAULT_WAIT_MS 500u
 #define PC_LINE_MAX 96
@@ -96,6 +104,15 @@ static volatile uint32_t s_errors_frame;
 static volatile uint32_t s_errors_parity;
 static volatile uint32_t s_errors_overflow;
 static volatile uint32_t s_errors_other;
+static bool s_command_failed;
+
+// Every command ends with one line: "OK", or a line starting "ERR". A program reads until it
+// sees one of them. Lines starting RX, TX, RESET, KEYBOARD, JUNK and TEST can come at any time.
+static void report_error(const char *text)
+{
+    s_command_failed = true;
+    Serial.println(text);
+}
 
 // Called by the core from its UART task when the line reports an error.
 static void on_line_error(hardwareSerial_error_t error)
@@ -149,6 +166,7 @@ static void print_help(void)
     Serial.println("  t            power-up test 01, 11, 10");
     Serial.println("  w 500        answer wait for t, ms");
     Serial.println("  x            settings and error counts");
+    Serial.println("  i            identity line (for programs)");
     Serial.println("  a 0|1        keyboard watching off/on (LED on IO15)");
     Serial.println("  k 1 50       reset pulse before each automatic test (k 0 0 = none)");
     Serial.println("Plug in/out prints KEYBOARD GONE / BACK / OK / FAILED.");
@@ -339,7 +357,7 @@ static void command_send(char *arguments)
         }
         if (value > 0xFFul)
         {
-            Serial.println("ERR a byte is 00 to FF");
+            report_error("ERR a byte is 00 to FF");
             return;
         }
         bytes[count] = (uint8_t)value;
@@ -348,7 +366,7 @@ static void command_send(char *arguments)
     }
     if (count == 0)
     {
-        Serial.println("ERR give bytes in hex: s 01 11");
+        report_error("ERR give bytes in hex: s 01 11");
         return;
     }
     for (size_t i = 0; i < count; i++)
@@ -381,7 +399,7 @@ static void command_frame(const char *name)
     }
     else
     {
-        Serial.println("ERR frame is 8N1, 8N2, 8E1 or 8O1");
+        report_error("ERR frame is 8N1, 8N2, 8E1 or 8O1");
         return;
     }
     open_line();
@@ -401,6 +419,9 @@ static void run_command(char *line)
     }
     switch (line[0])
     {
+    case 'i':
+        Serial.println(IDENTITY);
+        break;
     case '?':
         print_help();
         break;
@@ -411,7 +432,7 @@ static void run_command(char *line)
         first = strtoul(arguments, &end, 10);
         if ((end == arguments) || (first < 50ul) || (first > 115200ul))
         {
-            Serial.println("ERR speed is 50 to 115200");
+            report_error("ERR speed is 50 to 115200");
             break;
         }
         s_baud = (uint32_t)first;
@@ -429,7 +450,7 @@ static void run_command(char *line)
         second = strtoul(end, NULL, 10);
         if ((second == 0ul) || (second > 10000ul))
         {
-            Serial.println("ERR p <level> <ms>, ms 1 to 10000");
+            report_error("ERR p <level> <ms>, ms 1 to 10000");
             break;
         }
         {
@@ -446,7 +467,7 @@ static void run_command(char *line)
         first = strtoul(arguments, &end, 10);
         if ((end == arguments) || (first == 0ul) || (first > 10000ul))
         {
-            Serial.println("ERR wait is 1 to 10000 ms");
+            report_error("ERR wait is 1 to 10000 ms");
             break;
         }
         s_wait_ms = (uint32_t)first;
@@ -473,7 +494,7 @@ static void run_command(char *line)
         second = strtoul(end, NULL, 10);
         if (second > 10000ul)
         {
-            Serial.println("ERR k <level> <ms>, ms 0 to 10000 (0 = no pulse)");
+            report_error("ERR k <level> <ms>, ms 0 to 10000 (0 = no pulse)");
             break;
         }
         s_pulse_level = (first != 0ul) ? 1 : 0;
@@ -481,7 +502,7 @@ static void run_command(char *line)
         print_settings();
         break;
     default:
-        Serial.println("ERR unknown command, ? for help");
+        report_error("ERR unknown command, ? for help");
         break;
     }
 }
@@ -497,7 +518,12 @@ static void read_pc(void)
             if (s_line_length > 0)
             {
                 s_line[s_line_length] = '\0';
+                s_command_failed = false;
                 run_command(s_line);
+                if (!s_command_failed)
+                {
+                    Serial.println("OK");
+                }
                 s_line_length = 0;
             }
         }
@@ -510,7 +536,7 @@ static void read_pc(void)
         {
             // Too long: drop the line rather than run half of it.
             s_line_length = 0;
-            Serial.println("ERR line too long");
+            report_error("ERR line too long");
         }
     }
 }
