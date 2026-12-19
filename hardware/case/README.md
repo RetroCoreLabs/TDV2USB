@@ -77,11 +77,12 @@ are parameters too (`logo_h`, `brand_size`, `title_size`, `label_size` and the `
 
 ## Fit check
 
-The FreeCAD file contains the board as exported from KiCad (group `BoardFit`) and stand-in blocks for
-the parts KiCad has no 3D model for (group `StandIns`: RJ12 socket, the J4 USB-C socket, the module on
-2.5 mm headers with its USB-C and parts). None of them intersect the base or the lid. Smallest gaps:
-RJ12 to lid 1.05 mm, J4 to lid 2.3 mm, module USB-C to the base 1.85 mm. The stand-ins are datasheet
-sizes, not the real parts.
+The FreeCAD file contains the board as exported from KiCad (group `BoardFit`), with the 3D models of
+the RJ12 socket and the J4 USB-C socket (the LCSC models of the exact parts) and a simplified LOLIN S2
+Mini on 2.5 mm headers. No part intersects the base or the lid. Smallest gaps: RJ12 body to the lid
+0.85 mm (the model is 11.65 mm tall) and to the left wall 0.2 mm, J4 to the lid 3.4 mm, the module's
+USB-C to the right wall 0.65 mm, the module's pin ends 2.5 mm above the floor. The module model is not
+from a LOLIN drawing: its USB-C height depends on the headers you use.
 
 ## Assembly
 

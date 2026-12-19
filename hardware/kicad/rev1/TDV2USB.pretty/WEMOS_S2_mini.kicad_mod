@@ -589,4 +589,15 @@
 		(uuid "1ecf06e6-0da0-42bd-8ae1-3b9cbd36d195")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/TDV2USB.3dshapes/LOLIN_S2_Mini.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

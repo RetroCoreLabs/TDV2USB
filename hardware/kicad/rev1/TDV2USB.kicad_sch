@@ -8482,14 +8482,14 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 82.55 165.1 90)
+		(at 72.39 167.64 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "6b0460f7-e187-4525-9577-efff52bf6666")
 		(property "Reference" "R9"
-			(at 82.55 162.56 90)
+			(at 68.58 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8497,7 +8497,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 82.55 167.64 90)
+			(at 68.58 172.72 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8505,7 +8505,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 82.55 165.1 90)
+			(at 72.39 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8514,7 +8514,7 @@
 			)
 		)
 		(property "LCSC" "C27834"
-			(at 82.55 165.1 90)
+			(at 72.39 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8523,7 +8523,7 @@
 			)
 		)
 		(property "MPN" "0805W8F5101T5E"
-			(at 82.55 165.1 90)
+			(at 72.39 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8532,7 +8532,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 82.55 165.1 90)
+			(at 72.39 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8541,7 +8541,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 82.55 165.1 90)
+			(at 72.39 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8550,7 +8550,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 82.55 165.1 90)
+			(at 72.39 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8650,14 +8650,14 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 72.39 167.64 90)
+		(at 82.55 165.1 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "b85d4205-79ec-42f9-b0ff-140859e7030b")
 		(property "Reference" "R10"
-			(at 68.58 170.18 90)
+			(at 82.55 162.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8665,7 +8665,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 68.58 172.72 90)
+			(at 82.55 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8673,7 +8673,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 72.39 167.64 90)
+			(at 82.55 165.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8682,7 +8682,7 @@
 			)
 		)
 		(property "LCSC" "C27834"
-			(at 72.39 167.64 90)
+			(at 82.55 165.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8691,7 +8691,7 @@
 			)
 		)
 		(property "MPN" "0805W8F5101T5E"
-			(at 72.39 167.64 90)
+			(at 82.55 165.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8700,7 +8700,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 72.39 167.64 90)
+			(at 82.55 165.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8709,7 +8709,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 167.64 90)
+			(at 82.55 165.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8718,7 +8718,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 72.39 167.64 90)
+			(at 82.55 165.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)

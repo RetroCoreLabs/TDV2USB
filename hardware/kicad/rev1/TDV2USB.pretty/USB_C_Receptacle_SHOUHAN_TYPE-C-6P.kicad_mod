@@ -4,30 +4,215 @@
 	(layer "F.Cu")
 	(descr "USB-C power-only receptacle, SHOU HAN TYPE-C 6P (LCSC C456012), from the maker's recommended PCB layout: mouth at y=0 (board edge), signal pads at x -2.70/-1.50/-0.50/0.50/1.50/2.70, shell slots 0.6x1.4 at x +-4.32, y 2.60 and 6.40. Signal pads lengthened to 1.4 mm to cover the 0.45 mm offset in the drawing either way.")
 	(tags "USB C Type-C power only 6P")
-	(property "Reference" "REF**" (at 0 -1.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-	(property "Value" "TYPE-C 6P" (at 0 8.6) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Reference" "REF**"
+		(at 0 -1.5)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TYPE-C 6P"
+		(at 0 8.6)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(attr smd)
-	(fp_line (start -4.47 0) (end 4.47 0) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
-	(fp_line (start 4.47 0) (end 4.47 6.8) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
-	(fp_line (start 4.47 6.8) (end -4.47 6.8) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
-	(fp_line (start -4.47 6.8) (end -4.47 0) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
-	(fp_line (start -5.0 3.75) (end -5.0 5.25) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
-	(fp_line (start 5.0 3.75) (end 5.0 5.25) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
-	(fp_line (start -5.2 -0.3) (end 5.2 -0.3) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
-	(fp_line (start 5.2 -0.3) (end 5.2 7.6) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
-	(fp_line (start 5.2 7.6) (end -5.2 7.6) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
-	(fp_line (start -5.2 7.6) (end -5.2 -0.3) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
-	(fp_line (start -4.47 0) (end 4.47 0) (stroke (width 0.1) (type dash)) (layer "Dwgs.User"))
-	(fp_text user "PCB edge" (at 0 -0.8) (layer "Dwgs.User") (effects (font (size 0.5 0.5) (thickness 0.08))))
-	(fp_text user "${REFERENCE}" (at 0 3.4) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
-	(pad "B12" smd roundrect (at -2.70 6.10) (size 0.70 1.40) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-	(pad "B9" smd roundrect (at -1.50 6.10) (size 0.70 1.40) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-	(pad "A5" smd roundrect (at -0.50 6.10) (size 0.70 1.40) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-	(pad "B5" smd roundrect (at 0.50 6.10) (size 0.70 1.40) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-	(pad "A9" smd roundrect (at 1.50 6.10) (size 0.70 1.40) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-	(pad "A12" smd roundrect (at 2.70 6.10) (size 0.70 1.40) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-	(pad "S1" thru_hole oval (at -4.32 2.60) (size 1.0 1.8) (drill oval 0.6 1.4) (layers "*.Cu" "*.Mask"))
-	(pad "S1" thru_hole oval (at 4.32 2.60) (size 1.0 1.8) (drill oval 0.6 1.4) (layers "*.Cu" "*.Mask"))
-	(pad "S1" thru_hole oval (at -4.32 6.40) (size 1.0 1.8) (drill oval 0.6 1.4) (layers "*.Cu" "*.Mask"))
-	(pad "S1" thru_hole oval (at 4.32 6.40) (size 1.0 1.8) (drill oval 0.6 1.4) (layers "*.Cu" "*.Mask"))
+	(fp_line
+		(start -4.47 0)
+		(end 4.47 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.47 0)
+		(end 4.47 6.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.47 6.8)
+		(end -4.47 6.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -4.47 6.8)
+		(end -4.47 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.0 3.75)
+		(end -5.0 5.25)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.0 3.75)
+		(end 5.0 5.25)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.2 -0.3)
+		(end 5.2 -0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.2 -0.3)
+		(end 5.2 7.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.2 7.6)
+		(end -5.2 7.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -5.2 7.6)
+		(end -5.2 -0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -4.47 0)
+		(end 4.47 0)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_text user "PCB edge"
+		(at 0 -0.8)
+		(layer "Dwgs.User")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3.4)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "A12" smd roundrect
+		(at -2.7 6.55)
+		(size 0.8 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+	)
+	(pad "A9" smd roundrect
+		(at -1.5 6.55)
+		(size 0.7 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+	)
+	(pad "B5" smd roundrect
+		(at -0.5 6.55)
+		(size 0.7 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+	)
+	(pad "A5" smd roundrect
+		(at 0.5 6.55)
+		(size 0.7 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+	)
+	(pad "B9" smd roundrect
+		(at 1.5 6.55)
+		(size 0.7 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+	)
+	(pad "B12" smd roundrect
+		(at 2.7 6.55)
+		(size 0.8 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+	)
+	(pad "S1" thru_hole oval
+		(at -4.32 2.6)
+		(size 1.0 1.8)
+		(drill oval 0.6 1.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at 4.32 2.6)
+		(size 1.0 1.8)
+		(drill oval 0.6 1.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at -4.32 6.4)
+		(size 1.0 1.8)
+		(drill oval 0.6 1.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "S1" thru_hole oval
+		(at 4.32 6.4)
+		(size 1.0 1.8)
+		(drill oval 0.6 1.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(model "${KIPRJMOD}/TDV2USB.3dshapes/USB_C_SHOUHAN_TYPE-C-6P_C456012.step"
+		(offset
+			(xyz 0 -2.6 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

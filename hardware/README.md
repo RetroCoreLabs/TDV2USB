@@ -5,6 +5,8 @@ A small two-layer board (**36 x 54 mm**) that connects a **Tandberg TDV 1200 key
 S3 Mini module.
 
 ![TDV2USB rev 1, top](../docs/images/tdv2usb-pcb-top.png)
+![TDV2USB rev 1, 3D, USB side](../docs/images/tdv2usb-pcb-3d.png)
+![TDV2USB rev 1, 3D, RJ12 side](../docs/images/tdv2usb-pcb-3d-rj12.png)
 
 | What | Where |
 |---|---|
@@ -15,6 +17,7 @@ S3 Mini module.
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |
 | 3D-printed case | [case/README.md](case/README.md) |
 | Footprints drawn for this board | [kicad/rev1/TDV2USB.pretty](kicad/rev1/TDV2USB.pretty) |
+| 3D models of the sockets and the module | [kicad/rev1/TDV2USB.3dshapes](kicad/rev1/TDV2USB.3dshapes): the RJ12 and USB-C are the LCSC/EasyEDA models of the exact parts (C3097716, C456012); the LOLIN S2 Mini is a simplified model drawn in FreeCAD (outline, headers, USB-C and chip positions from the footprint, not from a LOLIN drawing) |
 | Datasheets used | `hardware/datasheets/` (LCSC copies; not in git, see below) |
 
 ## The circuit
@@ -85,6 +88,9 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
   2.5 mm gap the header plastic leaves. The tallest is 1.25 mm (the 22 uF 0805 capacitors). This assumes
   the module's underside is flat (the LOLIN S2/S3 Mini have parts on the top only); check yours.
 - Module antenna end: no copper on either layer under it (keep-out zone).
+- **Nothing but ground on the top layer under the J4 shell.** The USB-C socket's metal shell sits on
+  the board, so the +5V LED feed and CC1 run on the back layer there, and the signal pads start
+  0.35 mm behind the shell's rear edge.
 
 ## Checks done
 
@@ -106,9 +112,11 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 
 1. **The keyboard's current.** Not measured. The TPS2116 carries up to 2.5 A and a PC port gives 500 mA,
    shared with the module. If the keyboard misbehaves on the PC's power, plug a charger into J4.
-2. **J4 USB-C signal pads.** The SHOU HAN drawing gives a 0.45 mm offset between the pad row and the rear
-   shell legs whose direction could not be read for certain. The signal pads are drawn 1.4 mm long so
-   they cover the leads either way. Check the part in JLCPCB's placement preview.
+2. **J4 in JLCPCB's placement preview.** The J4 footprint was re-checked against the SHOU HAN drawing
+   and the part's 3D model: the signal pads span 5.95-7.15 mm from the board edge (drawing: 5.95-6.95,
+   the leads 5.87-6.70), and the pad names now follow the drawing (they were mirrored before; harmless
+   on a power-only socket, where both sides carry the same signals). Still check that the part sits on
+   its pads in the preview: its origin is at the board edge.
 3. **The S2/S3 Mini VBUS path.** Whether the module has a diode between its USB-C and its VBUS pad (which
    would lower the keyboard's 5 V when it runs from the PC) was not checked. Measure 5 V at J1 pin 1
    before plugging in the keyboard.
