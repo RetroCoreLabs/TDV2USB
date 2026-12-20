@@ -3,6 +3,10 @@
 **For the TDV 2200 S keyboard only.** Ronny's keyboard is a TDV 1200: see
 [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md).
 
+**No board has been drawn for the circuit on this page.** The board that exists (rev 1,
+[hardware/README.md](../hardware/README.md)) is for the TDV 1200 keyboard and has another circuit:
+level shifters, no RS-422 chip.
+
 Every fact names its source. **NOT VALIDATED** means nobody has checked it on the real keyboard.
 
 ## Sources
@@ -56,9 +60,11 @@ plug) and page 25, section 5.1 (inside the keyboard). Both pages were checked in
 GUESS, NOT VALIDATED: the RJ contacts may follow the J2 order, 1 to 6 or reversed. Reversed puts
 +5 V on GND, so this must be measured. Use [MEASURE-FIRST.md](MEASURE-FIRST.md).
 
-**TDV 1200 keyboards are not supported.** The photos of one (Tandberg order no. 967043) show a
-6-contact RJ socket, and next to it an ordinary logic chip, CD74HC244, but no RS-422 chip. Its
-signals are unknown: do not plug one in. What is known: [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md). No manual found describes that socket; the two TDV 1200
+**A TDV 1200 keyboard must not be plugged into this circuit.** The photos of one (Tandberg order
+no. 967043) show a 6-contact RJ socket, and next to it an ordinary logic chip, CD74HC244, but no
+RS-422 chip. On Ronny's TDV 1200 keyboard (board 967003) the six contacts were measured on
+2026-12-19: one 5 V logic wire in each direction and a reset wire, no pairs. See
+[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md). No manual found describes that socket; the two TDV 1200
 user guides only say to connect the cable.
 
 **So a keyboard with an RJ12 plug may be a TDV 1200 type.** Read the label underneath before
@@ -147,8 +153,9 @@ same S2 Mini pins as this project: GPIO11 out, GPIO9 in. Leave its clock half un
 For the breadboard: loose 6P6C sockets with six wires (type 623K), bought by Ronny. They have no
 pins for a board.
 
-Stock and price not checked. The RJ socket is not chosen: it must fit the real plug. KiCad 9 has
-footprints for two 6-contact sockets, `RJ12_Amphenol_54601-x06_Horizontal` and
-`RJ25_Wayconn_MJEA-660X1_Horizontal`.
+Stock and price not checked. The RJ socket for this circuit is not chosen: it must fit the real
+plug. KiCad 9 has footprints for two 6-contact sockets, `RJ12_Amphenol_54601-x06_Horizontal` and
+`RJ25_Wayconn_MJEA-660X1_Horizontal`. The rev 1 board for the TDV 1200 uses an EVERCOM 5301-6P6C
+(LCSC C3097716) on a footprint drawn for it; whether the TDV 2200 S plug is the same is not known.
 
 Firmware: see [FIRMWARE.md](FIRMWARE.md).

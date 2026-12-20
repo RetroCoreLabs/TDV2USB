@@ -3,6 +3,11 @@
 C11 for the LOLIN S2 Mini and S3 Mini, in `src/TDV2USB`. State: builds for both modules, key map
 tested on the PC. **Not yet run on a module or with a keyboard.**
 
+**This firmware is for the TDV 2200 S keyboard.** It is not the firmware for the rev 1 board, which
+is drawn for the TDV 1200 keyboard ([hardware/README.md](../hardware/README.md)): that keyboard has
+another protocol and a reset line, and its firmware is not written. What there is for the TDV 1200
+is the bench program at the end of this page.
+
 | File | What |
 |---|---|
 | `tdv_line.c` | Serial line: 2400 baud in, 600 baud out |
@@ -116,3 +121,23 @@ The S2 is built as the general `esp32s2` board. The `lolin_s2_mini` choice alway
 our program runs, and then the names above cannot be set.
 
 The S3 must use `USBMode=default`; in the other mode it cannot be a USB keyboard, and the build stops.
+
+## The TDV 1200 probe
+
+`src/TDV1200Probe` is a bench tool, not adapter firmware: it lets a person or a program send any byte
+to a TDV 1200 keyboard, change the speed and the frame, drive the reset line, run the terminal's
+power-up test, and see every byte that comes back with its time. It also watches whether a keyboard
+is plugged in. The wiring and the command list are in the head of
+`src/TDV1200Probe/TDV1200Probe.ino`; what is known of the protocol is in
+[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md).
+
+S2 Mini only, built as the `lolin_s2_mini` board, from `src`:
+
+```
+arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini TDV1200Probe
+```
+
+It talks to the PC on the module's own USB serial port, so "USB CDC On Boot" must be enabled (the
+`lolin_s2_mini` default); the build stops otherwise. It uses the same module pads as the rev 1 board
+for the two data lines and reset. Its keyboard LED is the module's own LED (IO15), not the board's
+KBD LED.

@@ -5,6 +5,14 @@ checked yet. ND 246 is the name of a TDV 2200/9S *terminal* (Wikipedia, Deskthor
 has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
 the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200 keyboard to them.**
 
+What exists for this keyboard, 2026-12-20:
+
+| What | State |
+|---|---|
+| The rev 1 board, drawn from the pinout below | Drawn and checked, not built: [hardware/README.md](../hardware/README.md) |
+| `src/TDV1200Probe`, a bench program for the S2 Mini | Sends any byte to the keyboard, drives the reset line, logs every byte that comes back. Its wiring and commands are in the head of `src/TDV1200Probe/TDV1200Probe.ino`. Builds; no result with the keyboard is recorded here yet |
+| Adapter firmware and key map for this keyboard | Not written. They wait for what the probe finds |
+
 No schematic or manual page for this connector has been found (searched 2026-12-14: both TDV 1200
 user guides, the programmer's guide, the TDV 2200 and 2215 papers, and the web). The pinout below
 was measured instead.
@@ -101,7 +109,7 @@ A photo of a keyboard numbered 967003 in the RetroTerm documents shows the Norsk
 same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
 
 **The photos do not show which contact carries what.** The copper from J1 runs under the parts and on
-the underside. The table below finds it.
+the underside. The beep test of 2026-12-19 settled it: "Measured pinout" at the top of this page.
 
 ### What the sintran.com photos add
 
@@ -117,7 +125,8 @@ revision 3) [S967]. Read from those photos on 2026-12-14, not measured:
 The same page calls the board **"TDV-1200 keyboard", keyboard item type 8720**, with 114 keys on
 **Siemens D11-K6** switches.
 
-Which contact is which is still not known: the beep test below settles it.
+These photos did not settle which contact is which. The beep test of 2026-12-19 did: "Measured
+pinout" at the top of this page.
 
 The book that should hold the TDV 1200 schematics is **ND-721100, "Maintenance & Parts Manual for
 ND-110140"** (ND-110140 is the TDV 1200). It is listed in ND's service handbook; no copy has been
@@ -196,6 +205,10 @@ and pulse length must be measured (an oscilloscope on the reset contact while th
 
 ## Step 1: find the six signals
 
+**Done for Ronny's Tiny Keyboard on 2026-12-19: the result is "Measured pinout" at the top of this
+page.** The sheet below is kept for another keyboard: the Ruby board, another revision, or a second
+Tiny board to compare.
+
 Cable out, no power. Meter on beep, then on ohm where it does not beep.
 
 **Contact names.** Look at the open socket J1 on the board. **K1 is the contact nearest the beeper
@@ -239,7 +252,11 @@ coloured wire to K1-K6. Do not expect the same order: many such cables reverse i
 
 ## Step 2: breadboard
 
-NOT VALIDATED: drawn for one 5 V wire per direction. Build it only when step 1 says so.
+Step 1 found one 5 V wire per direction, so this drawing applies. NOT VALIDATED: no result from it
+is written down here. It has no reset wire; the probe program's wiring adds one (IO7 through the shifter to position
+5), and puts a resistor divider instead of a shifter channel on the line from the keyboard, so that
+an unplugged keyboard reads low. Use the wiring in the head of `src/TDV1200Probe/TDV1200Probe.ino`
+when the probe is the program on the module.
 
 ```
 S2 Mini                  level shifter module             loose 6P6C socket
@@ -251,8 +268,8 @@ GPIO9  (S3: GPIO13) <--- LV1        HV1 <---------------- data from the keyboard
 GPIO11 ----------------> LV2        HV2 ----------------> data to the keyboard
 ```
 
-- **This drawing is for single wires only.** If step 1 finds that the keyboard sends on a pair,
-  this drawing must be changed before it is built.
+- **This drawing is for single wires only**, which is what step 1 found on the Tiny board. A
+  keyboard that sends on a pair needs another circuit.
 - Never a MAX232: its RS-232 voltages can destroy the keyboard.
 - The small BSS138 modules fit this slow line. The TXS0108E from the HDLCGW breadboard may work too, but
   it is picky about extra resistors and capacitors on the wire, and the terminal end has both.
@@ -274,18 +291,24 @@ The present firmware can be used for step 5. It already listens at 2400 baud, 8 
 
 ## Step 3: the real board
 
-Starts when the breadboard works. Planned parts:
+Drawn on 2026-12-19, before any breadboard result was written down here: rev 1, in
+[hardware/README.md](../hardware/README.md). It is not built yet. What became of each planned part:
 
-| Part | Why |
+| Planned | On rev 1 |
 |---|---|
-| S2 or S3 Mini | as on the breadboard |
-| 6P6C socket for boards | its pins go to the signals found in step 1 |
-| 2 x BSS138 and 4 x 10 kohm | the level shifter, one per direction. The 10 kohm is the usual value, to check against what the keyboard's own resistors need |
-| 6 small solder bridges or a 6 x 1 pin row between socket and circuit | a wrong or reversed contact order can then be fixed without a new board |
-| 100 nF and 22 uF on the 5 V wire | the keyboard has 22 uF of its own (C9) |
+| S2 or S3 Mini | The same |
+| 6P6C socket for boards, its pins on the signals found in step 1 | EVERCOM 5301-6P6C (C3097716). The footprint's pad numbers were checked against its drawing. The AliExpress socket that was beeped has its rows the other way round and does not fit the board as wired |
+| 2 x BSS138 and 4 x 10 kohm, one shifter per direction | 3 x BSS138: the third is for the reset line. The line from the keyboard is pulled down with 1.5 kohm on the keyboard side, so an unplugged keyboard reads low |
+| 6 solder bridges or a pin row between socket and circuit, to fix a wrong contact order without a new board | **Not there.** The socket is wired straight to the circuit: a wrong order means a new board. The only jumper is JP1, for the case earth |
+| 100 nF and 22 uF on the 5 V wire | C2 and C1, at the socket |
+| The cable type printed on the board | The contact list is printed on the back: 1 +5V, 2 data to keyboard, 3 data from keyboard, 4 GND, 5 reset to keyboard, 6 earth |
 
-A cable that reverses the contacts and one that does not need opposite orders on the board. So the board
-is drawn for the cable that was measured, and the cable type is printed on it.
+Added since the plan: a second USB-C socket (J4) for an external 5 V supply, a power mux that picks
+between it and the module's USB 5 V, and three LEDs.
+
+The board is drawn for the keyboard's own cable, plugged straight from the keyboard into the adapter:
+that cable carried +5 V and ground straight through when it was beeped ("The 90-degree PCB socket
+for the adapter" above).
 
 ## Sources
 

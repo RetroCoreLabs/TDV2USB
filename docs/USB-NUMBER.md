@@ -22,8 +22,8 @@ They may say no: their page says devices with standard drivers normally do not n
 |---|---|
 | Public source code | Yes |
 | LICENSE file with an open source licence | Yes, MIT |
-| Board design files published too (schematic and layout) | **Missing.** Firmware alone may be asked to explain itself |
-| An open licence that covers the board as well | **To decide** when the board is drawn |
+| Board design files published too (schematic and layout) | Yes since 2026-12-19: the KiCad project of the rev 1 board is in `hardware/kicad/rev1` |
+| An open licence that covers the board as well | **To decide.** The board is drawn; the repository has one licence file, MIT, and nothing says separately what covers the hardware |
 
 A number from 2000 to FFFF that is not in [their list](https://pid.codes/1209/). 0000-1FFF is reserved.
 One request read took 38 days (18 October to 25 November 2026). It is a pull request to

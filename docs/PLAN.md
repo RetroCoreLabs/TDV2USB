@@ -1,16 +1,37 @@
 # Plan
 
-**Next:** beep the six contacts of the RJ socket:
-[TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md#step-1-find-the-six-signals). Everything below waits for it.
+State on 2026-12-20. Nothing has been connected to a real keyboard yet.
 
-1. Contact order and current measured. Needed for the socket, its wiring and the power part.
-2. Circuit, firmware and key map for the TDV 1200, from the measurements. Then a breadboard test: module and the real keyboard. Key codes arrive, a lamp lights, it beeps.
-3. Firmware on a real module: the PC sees the keyboard and the serial port with the names in
-   [FIRMWARE.md](FIRMWARE.md#the-serial-port). Then with the keyboard.
-4. RetroTerm and ndterm find the adapter by its port name and switch the special keys on.
-5. Own USB product number: [USB-NUMBER.md](USB-NUMBER.md).
-6. KiCad 9 schematic, starting from the HDLCGW module symbol and footprint. Electrical check clean.
-7. RJ socket chosen as a real part with an LCSC number. Footprint printed 1:1 and tried with the plug.
-8. Board layout: USB at one edge, RJ socket at the other, no copper under the antenna. Design check clean.
-9. JLCPCB files: Gerber and drill zip, parts list, placement list. Check chip rotation in their preview.
-10. Order a small first batch. Test +5 V and GND on the socket before a keyboard is plugged in.
+**Next:** the bench test of the TDV 1200 keyboard with the probe program (step 1), and ordering the
+rev 1 board, whose files are ready (step 2). Neither waits for the other.
+
+## Left to do
+
+1. Bench test: S2 Mini with `src/TDV1200Probe`, a level shifter and the real keyboard, wired as in the
+   head of `src/TDV1200Probe/TDV1200Probe.ino`. Find the reset level and pulse length, confirm 2400
+   baud, run the terminal's power-up test, write down key codes and what the bytes to the keyboard do.
+   Measure the keyboard's current. Background: [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md).
+2. Order a small first batch of the rev 1 board: [hardware/README.md](../hardware/README.md). Look at
+   every polarised part in JLCPCB's placement preview before paying. On the board, test +5 V and GND
+   on the socket before a keyboard is plugged in, and go through "Not verified" in that file.
+3. Print the case, base first, and try the board in it: [hardware/case/README.md](../hardware/case/README.md).
+4. Firmware and key map for the TDV 1200, from what step 1 finds. The KBD LED is on another pin on the
+   board than in the probe program (see "Module pins" in the hardware README).
+5. Firmware on the real board: the PC sees the keyboard and the serial port with the names in
+   [FIRMWARE.md](FIRMWARE.md#the-serial-port).
+6. RetroTerm and ndterm find the adapter by its port name and switch the special keys on.
+7. Own USB product number: [USB-NUMBER.md](USB-NUMBER.md).
+8. The TDV 2200 S keyboard: its RJ plug is still not measured ([MEASURE-FIRST.md](MEASURE-FIRST.md)),
+   and the circuit in [HARDWARE.md](HARDWARE.md) has no board.
+
+## Done
+
+| What | When | Where |
+|---|---|---|
+| The six contacts of the TDV 1200 keyboard's RJ12 socket beeped out | 2026-12-19 | [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md#measured-pinout-of-the-rj12-socket) |
+| RJ12 socket chosen as a real part with an LCSC number (EVERCOM 5301-6P6C, C3097716); footprint checked against its drawing, not yet tried with the plug | 2026-12-19 | [hardware/README.md](../hardware/README.md) |
+| KiCad 9 schematic for the TDV 1200, electrical check clean | 2026-12-19 | [hardware/README.md](../hardware/README.md) |
+| Board layout, 36 x 54 mm, no copper under the antenna, design check clean | 2026-12-19 | [hardware/README.md](../hardware/README.md) |
+| JLCPCB files: gerber and drill zip, parts list, placement list, the placement checked against JLCPCB's footprints | 2026-12-19, gerbers again 2026-12-20 | [TDV2USB-manufacturing](../hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
+| 3D-printed case drawn, with print files for a screwless and a screw version | 2026-12-19 | [hardware/case/README.md](../hardware/case/README.md) |
+| Probe program for the TDV 1200 keyboard | 2026-12-19 | `src/TDV1200Probe` |
