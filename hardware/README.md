@@ -22,7 +22,7 @@ firmware for this board is not written: `src/TDV2USB` is for the TDV 2200 S keyb
 | Design rules report (KiCad 9, 2026-12-20) | [kicad/rev1/TDV2USB-drc.json](kicad/rev1/TDV2USB-drc.json) |
 | JLCPCB files (gerbers, BOM, placement) | [kicad/rev1/TDV2USB-manufacturing](kicad/rev1/TDV2USB-manufacturing/README.md) |
 | Estimated cost of a batch of five | [docs/COST.md](../docs/COST.md) |
-| The same files on one web page, with direct downloads | https://retrocorelabs.github.io/TDV2USB/ |
+| The same files on one page, with the case files | [docs/FILES.md](../docs/FILES.md) |
 | How the placement file is made and checked against JLCPCB's footprints | [docs/JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |
 | 3D-printed case | [case/README.md](case/README.md) |

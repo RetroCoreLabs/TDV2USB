@@ -6,9 +6,29 @@
 |---|---|---|---|
 | 1 | arduino-cli with the ESP32 core 3.3.12 | the firmware | `arduino-cli core list` |
 | 2 | CMake 3.16 or newer and a C11 compiler | the key map test | `cmake --version` |
-| 3 | Python 3 | the document check | `python --version` |
+| 3 | Python 3 | the document check and the documentation site | `python --version` |
 
 The commands are in [docs/FIRMWARE.md](../docs/FIRMWARE.md#build-and-test).
+
+## Documentation site
+
+<https://retrocorelabs.github.io/TDV2USB/> is built from the Markdown files of this repository by
+MkDocs with the Material theme, on every push to `master` (`.github/workflows/docs.yml`). The page
+tree on the left is made from the folders: a new `.md` file is on the site without further work.
+What is left out, and the addresses of the earlier site that are forwarded, are in
+`docs-site/mkdocs.yml`; links to files that are not on the site are sent to GitHub by
+`docs-site/hooks.py`.
+
+Build it before pushing a change to a document, from the repository root, into a folder outside the
+checkout. It must end without a warning:
+
+```
+python -m venv ../tdv2usb-site-venv
+../tdv2usb-site-venv/bin/pip install -r docs-site/requirements.txt
+../tdv2usb-site-venv/bin/mkdocs build --strict -f docs-site/mkdocs.yml -d ../tdv2usb-site-out
+```
+
+On Windows the two programs are in `..\tdv2usb-site-venv\Scripts\`.
 
 ## What the code is expected to look like
 
@@ -28,7 +48,8 @@ guess, write that it is. A wrong pin can destroy a keyboard that cannot be repla
 
  1. Branch off `master`.
  2. One change per commit. Say what changed and why, in plain words.
- 3. Run the test, build for both modules, and run `python src/tools/check-docs.py`.
+ 3. Run the test, build for both modules, and run `python src/tools/check-docs.py`. After a change
+    to a document, build the documentation site as above.
  4. Say in the pull request what you checked and how: "Ctrl+F2 read from a 965313-1 keyboard, test
     added" rather than "works".
 

@@ -6,6 +6,9 @@ keyboard on a modern PC.**
 [![build](https://github.com/RetroCoreLabs/TDV2USB/actions/workflows/build.yml/badge.svg)](https://github.com/RetroCoreLabs/TDV2USB/actions/workflows/build.yml)
 [![licence](https://img.shields.io/github/license/RetroCoreLabs/TDV2USB)](LICENSE)
 
+Documentation site, with search and every document in a menu: <https://retrocorelabs.github.io/TDV2USB/>.
+Source, issues and releases: <https://github.com/RetroCoreLabs/TDV2USB>.
+
 [Make one](#make-one) · [Status](#status) · [What it does](#what-you-can-use-it-for) ·
 [Quick start](#quick-start) · [Building](#building-from-source) · [The keyboards](#about-the-tandberg-keyboards) ·
 [Documentation](#documentation)
@@ -17,11 +20,11 @@ keyboard on a modern PC.**
   <img src="docs/images/tdv2usb-pcb-3d.png" alt="The rev 1 board in 3D: RJ12 socket, module and USB-C socket" width="48%">
 </p>
 
-**[Open the interactive BOM](https://retrocorelabs.github.io/TDV2USB/tdv2usb-rev1-ibom.html)** - board
-front and back with every part, track and net. **[Board and case pages](https://retrocorelabs.github.io/TDV2USB/)** -
+**[Open the interactive BOM](https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html)** - board
+front and back with every part, track and net. **[Board and case files](docs/FILES.md)** -
 everything to download in one place.
 
-[![Interactive BOM of TDV2USB rev 1](docs/hardware/tdv2usb-rev1-ibom.png)](https://retrocorelabs.github.io/TDV2USB/tdv2usb-rev1-ibom.html)
+[![Interactive BOM of TDV2USB rev 1](docs/hardware/tdv2usb-rev1-ibom.png)](https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html)
 
 > [!WARNING]
 > Nothing here has been tried with a real keyboard yet. The wires in the TDV 1200 keyboard's RJ plug
@@ -37,7 +40,7 @@ The board and the case are drawn and checked but not made yet: see [Status](#sta
 |---|---|
 | **Print the case** | [TDV2USB-case-pins-bambu-studio.3mf](hardware/case/TDV2USB-case-pins-bambu-studio.3mf): Bambu Studio project, two colours, ready to slice, no screws needed. The screw version, STL, STEP and FreeCAD files, print settings and how the lid goes on: [hardware/case](hardware/case/README.md) |
 | **Order the board** | [TDV2USB-gerbers.zip](hardware/kicad/rev1/TDV2USB-manufacturing/TDV2USB-gerbers.zip), [bom-jlcpcb.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom-jlcpcb.csv) and [positions.csv](hardware/kicad/rev1/TDV2USB-manufacturing/positions.csv) for JLCPCB. Order settings and what to check before paying: [TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
-| **See where each part goes** | [Interactive BOM](https://retrocorelabs.github.io/TDV2USB/tdv2usb-rev1-ibom.html) |
+| **See where each part goes** | [Interactive BOM](https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html) |
 | **Read the parts list** | [bom.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom.csv), with manufacturer and part number |
 | **Know what it costs** | About 7 USD a board assembled in a batch of five, 10 to 18 USD for a finished adapter with module and case, before shipping and tax: [docs/COST.md](docs/COST.md). An estimate, not a quote |
 | **Understand or change the board** | [hardware/README.md](hardware/README.md), the [schematic (PDF)](hardware/kicad/rev1/TDV2USB-schematic.pdf) and the [KiCad 9 project](hardware/kicad/rev1) |
@@ -147,7 +150,7 @@ this repository are for this one; no board is drawn for it. The
 | [hardware/kicad/rev1/TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) | The files to upload to JLCPCB, and the order settings |
 | [docs/JLCPCB-PLACEMENT.md](docs/JLCPCB-PLACEMENT.md) | How the placement file is made and checked against JLCPCB's own footprints |
 | [docs/COST.md](docs/COST.md) | What a batch of five boards is estimated to cost, and how the estimate is made |
-| [Board and case pages](https://retrocorelabs.github.io/TDV2USB/) | The same files on one web page, with direct downloads |
+| [docs/FILES.md](docs/FILES.md) | Every file to download on one page: board, parts lists, case |
 | [Interactive BOM](docs/hardware/tdv2usb-rev1-ibom.html) | Where each part goes on the board (open the HTML file in a browser) |
 | [hardware/case/README.md](hardware/case/README.md) | The 3D-printed case, how to print it, and how to close and open it |
 | [docs/FIRMWARE.md](docs/FIRMWARE.md) | What the firmware does, its key map, how to build it |

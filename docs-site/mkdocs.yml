@@ -1,0 +1,105 @@
+# Documentation site, https://retrocorelabs.github.io/TDV2USB/
+#
+# Tool: MkDocs + Material, as the RetroCore Labs standard asks for a repository whose documents
+# are guides and hardware notes with no generated API reference (repo-standards,
+# standards/DOCS-SITE.md, section 1 rule 4). Same setup as NDInsight.
+#
+# Layout A: the repository IS the docs folder. Every README and note in the tree becomes a page,
+# nothing is copied, and the page tree on the left is made from the folders. docs_dir is the
+# repository root, so this file sits in a subfolder and the site must be built OUTSIDE the checkout:
+#   mkdocs build --strict -f docs-site/mkdocs.yml -d <folder outside the repository>
+site_name: TDV2USB
+site_description: Adapter board that makes a Tandberg TDV 1200 or TDV 2200 S terminal keyboard a USB keyboard
+site_url: https://retrocorelabs.github.io/TDV2USB/
+repo_url: https://github.com/RetroCoreLabs/TDV2USB
+repo_name: RetroCoreLabs/TDV2USB
+edit_uri: blob/master/
+
+docs_dir: ..
+
+theme:
+  name: material
+  # Adds the RetroCore Labs logo to the header (overrides/main.html), relative to this file.
+  custom_dir: overrides
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle: {icon: material/brightness-auto, name: Switch to light mode}
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Switch to dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Switch to system preference}
+  features:
+    - navigation.indexes
+    # a small site: show the whole page tree open, not folded sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+
+plugins:
+  - search
+
+# Link rewriting, GitHub alert boxes, the folded page tree and the old addresses: see hooks.py.
+hooks:
+  - hooks.py
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - footnotes
+  - def_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.tabbed
+  - mdx_truly_sane_lists:
+      nested_indent: 2
+
+extra:
+  # Addresses of the site as it was before this one, each forwarded to its new place (hooks.py).
+  legacy_redirects:
+    tdv2usb-rev1-ibom.html: docs/hardware/tdv2usb-rev1-ibom.html
+
+validation:
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+# What is NOT on the site. Links to these files go to GitHub (hooks.py).
+exclude_docs: |
+  .git/
+  .github/
+  .vscode/
+  build/
+  docs-site/
+  # firmware and test sources
+  src/
+  # the KiCad project: only what a reader downloads is on the site
+  /hardware/kicad/rev1/*
+  !/hardware/kicad/rev1/TDV2USB-manufacturing/
+  !/hardware/kicad/rev1/TDV2USB-schematic.pdf
+  !/hardware/kicad/rev1/TDV2USB.step
+  /hardware/kicad/rev1/TDV2USB-manufacturing/gerbers/
+  /hardware/kicad/tools/
+  # the scan of Tandberg's schematic is not ours to republish; links to it go to GitHub
+  /docs/reference/
+  # manufacturers' datasheets, kept beside the project but not ours to republish
+  /hardware/datasheets/
+  /LICENSE
+  *.json
+  *.py
+  *.FCBak
