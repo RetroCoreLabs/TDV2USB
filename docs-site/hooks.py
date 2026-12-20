@@ -16,11 +16,12 @@ Navigation. The page tree is made by MkDocs from the folders. A folder that hold
 section with a single child is replaced by that child.
 
 Old addresses. extra.legacy_redirects in mkdocs.yml maps an address of the earlier site to its new
-place; a small forwarding page is written for each.
+place. For a page a small forwarding page is written; any other file is copied to the old address.
 """
 import logging
 import os
 import re
+import shutil
 from urllib.parse import quote, unquote
 
 log = logging.getLogger("mkdocs.hooks.site")
@@ -134,6 +135,9 @@ def on_post_build(config):
             log.warning("legacy_redirects: %s is already a file of the site", old)
             continue
         os.makedirs(os.path.dirname(target) or site_dir, exist_ok=True)
+        if not old.endswith(".html"):
+            shutil.copyfile(os.path.join(site_dir, new), target)
+            continue
         href = os.path.relpath(os.path.join(site_dir, new), os.path.dirname(target)).replace("\\", "/")
         with open(target, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(

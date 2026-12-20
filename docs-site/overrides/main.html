@@ -38,6 +38,12 @@
       .md-header__topic .md-ellipsis { overflow: hidden; text-overflow: ellipsis; }
     }
   </style>
+  {#- A repository icon drawn in black is shown white on the coloured header: extra.logo_white in mkdocs.yml. -#}
+  {% if config.extra.logo_white %}
+  <style>
+    .md-logo img { filter: brightness(0) invert(1); }
+  </style>
+  {% endif %}
 {% endblock %}
 
 {% block header %}
