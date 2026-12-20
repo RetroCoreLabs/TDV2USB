@@ -16,7 +16,7 @@ To finish one adapter you add, per board:
 | What | Cost |
 |---|---|
 | LOLIN S2 Mini or S3 Mini module (JLCPCB does not sell or fit it) | About 2 to 5 for an S2 Mini and 5 to 10 for an S3 Mini, depending on the shop (prices seen on 2026-12-20) |
-| The printed case | About 25 g of PLA and 66 minutes on a P1S (sliced, [case README](../hardware/case/README.md)): under 1 at 20 to 25 per kg of filament |
+| The printed case | About 26 g of PLA and 67 minutes on a P1S (sliced, [case README](../hardware/case/README.md)): under 1 at 20 to 25 per kg of filament |
 | J1 and J4, if you left them out above | 0.10 and 0.04 at the price list used here, from another seller |
 
 So one finished adapter, board, module and case, comes to roughly **10 to 18 dollars** in a batch of
