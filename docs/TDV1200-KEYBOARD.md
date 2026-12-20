@@ -1,5 +1,16 @@
 # The TDV 1200 keyboard
 
+![The TDV 1200 series keyboard, Norsk Data model, seen from above](images/tdv1200-keyboard-top.jpg)
+
+Ronny's keyboard, photographed 2026-12-20. The label underneath reads "Keyboard TDV 1200 Series,
+Item No. 7672" (type and item number written in by hand), serial 12 019894 87, with a warranty grid
+for 1986 to 1990. The top carries the Norsk Data name. The cable plugs into an RJ12 socket on the
+back edge, beside one of the feet.
+
+![The underside of the keyboard with its label](images/tdv1200-keyboard-underside-label.jpg)
+![The label: Keyboard TDV 1200 Series, Item No. 7672](images/tdv1200-keyboard-label.jpg)
+![The RJ12 socket on the back edge of the keyboard](images/tdv1200-keyboard-rj12-socket.jpg)
+
 Ronny has a TDV 1200 terminal with this RJ12 keyboard, and a TDV 2200 whose keyboard plug is not
 checked yet. ND 246 is the name of a TDV 2200/9S *terminal* (Wikipedia, Deskthority), whose keyboard
 has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
@@ -67,6 +78,20 @@ There is no standard that fixes how a PCB footprint numbers these pins, so the b
 this table, not a library footprint's pin numbers, unless the two have been compared.
 
 ## Ronny's keyboard
+
+The board inside, "Tiny Keyboard", order no. 967003, revision 3 (Ronny's photos of 2026-12-14 and
+2026-12-19):
+
+![The controller board in the opened keyboard](images/tdv1200-keyboard-board.jpg)
+![J1, the RJ12 socket on the board, with the beeper and the earth clip](images/tdv1200-keyboard-board-j1.jpg)
+![The D8751H processor with its 967100 label, and the TC74HC244P and TC74HC240P buffers](images/tdv1200-keyboard-board-chips.jpg)
+![The Intel D8751H processor, label 967100 -3-](images/tdv1200-keyboard-board-processor.jpg)
+![The board name: Tandberg Data A.S, Tiny Keyboard, order no. 967003, revision 3](images/tdv1200-keyboard-board-name.jpg)
+
+The underside, whole and around J1:
+
+![The underside of the controller board](images/tdv1200-keyboard-board-underside.jpg)
+![The underside of the controller board around J1](images/tdv1200-keyboard-board-underside-j1.jpg)
 
 Read from Ronny's four photos of the opened keyboard, 2026-12-14:
 

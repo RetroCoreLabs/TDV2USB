@@ -6,14 +6,42 @@ keyboard on a modern PC.**
 [![build](https://github.com/RetroCoreLabs/TDV2USB/actions/workflows/build.yml/badge.svg)](https://github.com/RetroCoreLabs/TDV2USB/actions/workflows/build.yml)
 [![licence](https://img.shields.io/github/license/RetroCoreLabs/TDV2USB)](LICENSE)
 
-[What it does](#what-you-can-use-it-for) · [Status](#status) · [Quick start](#quick-start) ·
-[Building](#building-from-source) · [The keyboard](#about-the-tandberg-tdv-2200-s-keyboard)
+[Make one](#make-one) · [Status](#status) · [What it does](#what-you-can-use-it-for) ·
+[Quick start](#quick-start) · [Building](#building-from-source) · [The keyboards](#about-the-tandberg-keyboards) ·
+[Documentation](#documentation)
+
+![The TDV 1200 series keyboard, Norsk Data model, that the rev 1 board is made for](docs/images/tdv1200-keyboard-top.jpg)
+
+<p align="center">
+  <img src="docs/images/tdv2usb-case.png" alt="The 3D-printed case, closed, seen from the USB side" width="48%">
+  <img src="docs/images/tdv2usb-pcb-3d.png" alt="The rev 1 board in 3D: RJ12 socket, module and USB-C socket" width="48%">
+</p>
+
+**[Open the interactive BOM](https://retrocorelabs.github.io/TDV2USB/tdv2usb-rev1-ibom.html)** - board
+front and back with every part, track and net. **[Board and case pages](https://retrocorelabs.github.io/TDV2USB/)** -
+everything to download in one place.
+
+[![Interactive BOM of TDV2USB rev 1](docs/hardware/tdv2usb-rev1-ibom.png)](https://retrocorelabs.github.io/TDV2USB/tdv2usb-rev1-ibom.html)
 
 > [!WARNING]
 > Nothing here has been tried with a real keyboard yet. The wires in the TDV 1200 keyboard's RJ plug
 > were measured on one keyboard ([docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md)); those of the
 > TDV 2200 S are not known. 5 V on the wrong wire can destroy a keyboard: measure yours before you
 > connect it to anything built from this repository.
+
+## Make one
+
+The board and the case are drawn and checked but not made yet: see [Status](#status).
+
+| You want to | Go to |
+|---|---|
+| **Print the case** | [TDV2USB-case-pins-bambu-studio.3mf](hardware/case/TDV2USB-case-pins-bambu-studio.3mf): Bambu Studio project, two colours, ready to slice, no screws needed. The screw version, STL, STEP and FreeCAD files, print settings and how the lid goes on: [hardware/case](hardware/case/README.md) |
+| **Order the board** | [TDV2USB-gerbers.zip](hardware/kicad/rev1/TDV2USB-manufacturing/TDV2USB-gerbers.zip), [bom-jlcpcb.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom-jlcpcb.csv) and [positions.csv](hardware/kicad/rev1/TDV2USB-manufacturing/positions.csv) for JLCPCB. Order settings and what to check before paying: [TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
+| **See where each part goes** | [Interactive BOM](https://retrocorelabs.github.io/TDV2USB/tdv2usb-rev1-ibom.html) |
+| **Read the parts list** | [bom.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom.csv), with manufacturer and part number |
+| **Know what it costs** | About 7 USD a board assembled in a batch of five, 10 to 18 USD for a finished adapter with module and case, before shipping and tax: [docs/COST.md](docs/COST.md). An estimate, not a quote |
+| **Understand or change the board** | [hardware/README.md](hardware/README.md), the [schematic (PDF)](hardware/kicad/rev1/TDV2USB-schematic.pdf) and the [KiCad 9 project](hardware/kicad/rev1) |
+| **Know your keyboard** | [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md): photos, the measured RJ12 pinout, the protocol as far as it is known |
 
 ## Why it exists
 
@@ -48,7 +76,8 @@ No release yet.
 | Key map | Every key in the listing of keyboard ROM 965313 is tested on a PC, alone, with Shift and with Ctrl |
 | Wiring of the RJ plug | TDV 1200: measured 2026-12-19, see [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md). TDV 2200 S: not known |
 | Circuit board | Rev 1 for the **TDV 1200** keyboard (36 x 54 mm) drawn and checked in KiCad 9, with JLCPCB files: [hardware/README.md](hardware/README.md). Not built yet |
-| Case | Snap-fit, two colours, for the rev 1 board, with the board held by printed pins or by screws: [hardware/case/README.md](hardware/case/README.md). Not printed yet |
+| Case | Snap-fit, two colours, for the rev 1 board, with the board held by printed pins or by screws: [hardware/case/README.md](hardware/case/README.md). Sliced in Bambu Studio without warnings; not printed yet |
+| Cost | Estimated, not ordered: [docs/COST.md](docs/COST.md) |
 
 What is left, in order: [docs/PLAN.md](docs/PLAN.md).
 
@@ -86,13 +115,26 @@ arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=default src/TDV2USB
  - The keyboard never tells when a key is let go. Typing and key repeat are covered, games are not.
  - More in [docs/FIRMWARE.md](docs/FIRMWARE.md#limits-from-the-keyboard-itself).
 
-## About the Tandberg TDV 2200 S keyboard
+## About the Tandberg keyboards
 
 Tandberg Data was a Norwegian company that made computer terminals: a screen and a keyboard
-connected to a larger computer. The TDV 2200 series dates from around 1980, and Norsk Data sold
-the TDV 2200/9 S with its minicomputers. Its keyboard has over a hundred keys, many of them with
-Norwegian names for word processing. The
-[Deskthority wiki](https://deskthority.net/wiki/Tandberg_Data_TDV_2200_Series) has more.
+connected to a larger computer. Norsk Data sold them with its minicomputers, under its own name.
+Two of their keyboards matter here, and they are not alike inside.
+
+**TDV 1200 series keyboard.** The one on our bench, and the one the rev 1 board is drawn for. Its
+label reads "Keyboard TDV 1200 Series, Item No. 7672"; the top carries the Norsk Data name. The
+cable plugs into an RJ12 socket on the back edge. Inside is a small board, "Tiny Keyboard" (order
+no. 967003), with an Intel D8751H processor and ordinary 5 V logic on the line: one wire in each
+direction and a reset wire. Photos, pinout and protocol: [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md).
+
+![The RJ12 socket on the back edge of the TDV 1200 keyboard](docs/images/tdv1200-keyboard-rj12-socket.jpg)
+
+**TDV 2200 S keyboard** (item no. 4580). The TDV 2200 series dates from around 1980, and Norsk Data
+sold the TDV 2200/9 S with its minicomputers. Its keyboard has over a hundred keys, many of them with
+Norwegian names for word processing, and talks RS-422 on two wire pairs. The firmware and key map in
+this repository are for this one; no board is drawn for it. The
+[Deskthority wiki](https://deskthority.net/wiki/Tandberg_Data_TDV_2200_Series) has more, and
+[docs/HARDWARE.md](docs/HARDWARE.md) has its signals and circuit.
 
 ## Documentation
 
@@ -100,10 +142,12 @@ Norwegian names for word processing. The
 |---|---|
 | [docs/HARDWARE.md](docs/HARDWARE.md) | TDV 2200 S: keyboard signals, connector, circuit, and the source of each fact. No board is drawn for it |
 | [docs/MEASURE-FIRST.md](docs/MEASURE-FIRST.md) | TDV 2200 S: sheet to fill in with a multimeter before a board is drawn for it |
-| [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md) | TDV 1200: the measured pinout, what is known of the protocol, and what is still to measure |
+| [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md) | TDV 1200: photos of the keyboard, the measured pinout, what is known of the protocol, and what is still to measure |
 | [hardware/README.md](hardware/README.md) | The rev 1 board for the TDV 1200: circuit, checks, what to verify before soldering |
 | [hardware/kicad/rev1/TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) | The files to upload to JLCPCB, and the order settings |
 | [docs/JLCPCB-PLACEMENT.md](docs/JLCPCB-PLACEMENT.md) | How the placement file is made and checked against JLCPCB's own footprints |
+| [docs/COST.md](docs/COST.md) | What a batch of five boards is estimated to cost, and how the estimate is made |
+| [Board and case pages](https://retrocorelabs.github.io/TDV2USB/) | The same files on one web page, with direct downloads |
 | [Interactive BOM](docs/hardware/tdv2usb-rev1-ibom.html) | Where each part goes on the board (open the HTML file in a browser) |
 | [hardware/case/README.md](hardware/case/README.md) | The 3D-printed case, how to print it, and how to close and open it |
 | [docs/FIRMWARE.md](docs/FIRMWARE.md) | What the firmware does, its key map, how to build it |

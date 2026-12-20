@@ -35,3 +35,5 @@ rev 1 board, whose files are ready (step 2). Neither waits for the other.
 | JLCPCB files: gerber and drill zip, parts list, placement list, the placement checked against JLCPCB's footprints | 2026-12-19, gerbers again 2026-12-20 | [TDV2USB-manufacturing](../hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
 | 3D-printed case drawn, with print files for a screwless and a screw version | 2026-12-19 | [hardware/case/README.md](../hardware/case/README.md) |
 | Probe program for the TDV 1200 keyboard | 2026-12-19 | `src/TDV1200Probe` |
+| Cost of a batch of five boards estimated | 2026-12-20 | [COST.md](COST.md) |
+| Photos of the keyboard and its board in the repository, board and case pages published | 2026-12-20 | [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md), https://retrocorelabs.github.io/TDV2USB/ |
