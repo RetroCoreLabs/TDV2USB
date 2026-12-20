@@ -1,10 +1,16 @@
 # TDV2USB hardware, rev 1
 
 A small two-layer board (**36 x 54 mm**) that connects a **Tandberg TDV 1200 keyboard** (board 967003
-"Tiny Keyboard", RJ12 plug) to a PC over USB, or to the network over Wi-Fi, through a LOLIN S2 Mini or
-S3 Mini module.
+"Tiny Keyboard", RJ12 plug) to a PC over USB through a LOLIN S2 Mini or S3 Mini module. The module
+also has Wi-Fi; no firmware in this repository uses it.
+
+**State, 2026-12-20:** drawn and checked in KiCad, files for JLCPCB made, not built. The adapter
+firmware for this board is not written: `src/TDV2USB` is for the TDV 2200 S keyboard, and
+`src/TDV1200Probe` is a bench tool for finding out this keyboard's protocol
+([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)).
 
 ![TDV2USB rev 1, top](../docs/images/tdv2usb-pcb-top.png)
+![TDV2USB rev 1, bottom](../docs/images/tdv2usb-pcb-bottom.png)
 ![TDV2USB rev 1, 3D, USB side](../docs/images/tdv2usb-pcb-3d.png)
 ![TDV2USB rev 1, 3D, RJ12 side](../docs/images/tdv2usb-pcb-3d-rj12.png)
 
@@ -13,6 +19,7 @@ S3 Mini module.
 | KiCad 9 project | [kicad/rev1/TDV2USB.kicad_pro](kicad/rev1/TDV2USB.kicad_pro) |
 | Schematic (PDF) | [kicad/rev1/TDV2USB-schematic.pdf](kicad/rev1/TDV2USB-schematic.pdf) |
 | Board STEP (for the case) | [kicad/rev1/TDV2USB.step](kicad/rev1/TDV2USB.step) |
+| Design rules report (KiCad 9, 2026-12-20) | [kicad/rev1/TDV2USB-drc.json](kicad/rev1/TDV2USB-drc.json) |
 | JLCPCB files (gerbers, BOM, placement) | [kicad/rev1/TDV2USB-manufacturing](kicad/rev1/TDV2USB-manufacturing/README.md) |
 | How the placement file is made and checked against JLCPCB's footprints | [docs/JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |
@@ -32,7 +39,7 @@ S3 Mini module.
 | Module | U1 LOLIN S2 Mini or S3 Mini (same pads as HDLCGW) | USB to the PC, Wi-Fi |
 | External 5 V (optional) | J4 USB-C power-only (SHOU HAN TYPE-C 6P, C456012), R9/R10 5.1k on CC1/CC2, C3 22 uF + C4 100 nF | Any USB-C phone charger, for a keyboard that needs more current than the PC's port gives. The 5.1k resistors make a USB-C charger switch its 5 V on |
 | Keyboard power mux | U2 TPS2116 (C3235557), R13 33k / R14 10k | Picks the keyboard's 5 V: J4 when a supply is in it (above about 4.3 V, set by R13/R14 on PR1), else the module's USB 5 V. See "Power" below |
-| LEDs | D4 red + R11 1k, D3 green + R8 1k, D5 yellow + R12 330 | Left to right on the board and in the lid. **EXT** (red): a USB-C supply is in J4. **5V** (green): the module's USB has 5 V. **KBD** (yellow): driven by the firmware, on when the keyboard answers |
+| LEDs | D4 red + R11 1k, D3 green + R8 1k, D5 yellow + R12 330 | Left to right on the board and in the lid. **EXT** (red): a USB-C supply is in J4. **5V** (green): the module's USB has 5 V. **KBD** (yellow): driven by the firmware, on when the keyboard answers. A diode symbol in the silkscreen under each LED shows its direction: the bar is the cathode, on the right for all three |
 | Case earth | JP1 solder jumper on the back, open | The keyboard's case earth floats, as it does inside the keyboard. Close JP1 only if the keyboard needs earth |
 
 ### Power
@@ -82,7 +89,8 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 
 ## Layout
 
-- 36 x 54 mm, 3 mm rounded corners, four M3 holes in the corners, GND planes on both sides.
+- 36 x 54 mm, 3 mm rounded corners, four unplated 3.2 mm holes in the corners (for M3 screws or the
+  case's printed pins), GND planes on both sides.
 - RJ12 mouth on the left edge; J4 and the module's USB-C both on the right edge, 22 mm apart, so both
   cables fit side by side.
 - **Parts under the module:** U2, C1-C4, R9, R10, R13 and R14 sit under the module's right end, in the
@@ -95,7 +103,10 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 
 ## Checks done
 
-- KiCad 9 ERC: 0 errors, 0 warnings. DRC: 0 errors, 0 warnings, 0 unconnected, schematic and board agree.
+- KiCad 9 ERC: 0 errors, 0 warnings. DRC: 0 errors, 0 warnings, 0 unconnected, schematic and board agree
+  (run again on 2026-12-20, after the LED direction marks were added to the silkscreen).
+- The placement file for JLCPCB was checked against JLCPCB's own footprint for each part number, and
+  corrected where KiCad's export put a part off its pads: [JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md).
 - Against JLCPCB's published minimums (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-19):
   narrowest track 0.25 mm (min 0.10), smallest gap 0.20 mm (min 0.10), vias 0.3/0.6 mm (min 0.15/0.25),
   via hole to hole 0.50 mm (min 0.2), copper to edge 0.5 mm (min 0.2).
@@ -113,11 +124,13 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 
 1. **The keyboard's current.** Not measured. The TPS2116 carries up to 2.5 A and a PC port gives 500 mA,
    shared with the module. If the keyboard misbehaves on the PC's power, plug a charger into J4.
-2. **J4 in JLCPCB's placement preview.** The J4 footprint was re-checked against the SHOU HAN drawing
-   and the part's 3D model: the signal pads span 5.95-7.15 mm from the board edge (drawing: 5.95-6.95,
-   the leads 5.87-6.70), and the pad names now follow the drawing (they were mirrored before; harmless
-   on a power-only socket, where both sides carry the same signals). Still check that the part sits on
-   its pads in the preview: its origin is at the board edge.
+2. **The parts in JLCPCB's placement preview.** In the first upload both sockets, the three
+   transistors and U2 sat turned and off their pads, because JLCPCB places its own footprint for each
+   part number. The placement file is corrected and passes the check in
+   [JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), but JLCPCB's preview has the last word: look at
+   every part with a pin 1 or a polarity before paying. The J4 footprint itself was re-checked against
+   the SHOU HAN drawing and the part's 3D model: the signal pads span 5.95-7.15 mm from the board edge
+   (drawing: 5.95-6.95, the leads 5.87-6.70), and the pad names follow the drawing.
 3. **The S2/S3 Mini VBUS path.** Whether the module has a diode between its USB-C and its VBUS pad (which
    would lower the keyboard's 5 V when it runs from the PC) was not checked. Measure 5 V at J1 pin 1
    before plugging in the keyboard.
@@ -132,8 +145,12 @@ hardest part), the RJ12 socket and the USB-C socket. Solder the parts under the 
 JLCPCB can place everything except the module U1 (no LCSC number: buy the LOLIN S2 Mini or S3 Mini and
 solder it yourself).
 
+By hand, each LED goes with its cathode at the bar of the diode symbol printed under it (the right-hand
+pad); which end of the part is the cathode is in the LED's data sheet.
+
 Solder the module on its male pin headers. The case leaves 7 mm under the board, so the long ends of the
-pins may come through the board.
+pins may come through the board. In the case the board is held by printed pins or by four M3 x 6 mm
+self-tapping screws: [case/README.md](case/README.md).
 
 Before the keyboard goes in: USB in the module, the green 5V LED lights; measure about 5 V between
 J1 pins 1 and 4, and 3.3 V on the module's 3V3 pin. A charger in J4 lights the red EXT LED and J1 pin 1

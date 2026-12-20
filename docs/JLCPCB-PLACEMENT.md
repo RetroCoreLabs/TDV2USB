@@ -85,7 +85,8 @@ Then tell the person to confirm the polarity mark in JLCPCB's preview. Do not re
 ## Corrections for TDV2USB rev 1
 
 Degrees added to KiCad's exported rotation, and where the position differs. Found with the script
-against the board as committed on 2026-12-19; every pad lands within 0.3 mm afterwards.
+against the board as committed on 2026-12-19; every pad lands within 0.3 mm afterwards. Run again on
+2026-12-20 after the LED direction marks were added to the silkscreen (no part moved): exit code 0.
 
 | Part | JLCPCB part | KiCad's row | Corrected row | Why |
 |---|---|---|---|---|
@@ -94,7 +95,7 @@ against the board as committed on 2026-12-19; every pad lands within 0.3 mm afte
 | Q1, Q2, Q3 BSS138 | C40912 | ..., 90 | ..., **270** | SOT-23 half a turn apart |
 | U2 TPS2116 | C3235557 | 140.54, -113.05, 0 | 140.54, -113.05, **270** | SOT-583 three quarter turns apart |
 | R, C (0805) | several | unchanged | unchanged | same drawing |
-| D3, D4, D5 (0805 LEDs) | C2297, C84256, C2296 | ..., 180 | unchanged | cathode end of JLCPCB's outline is on the board's cathode pad; D3 and D5 only have their pin numbers reversed in JLCPCB's library. Confirm in the preview |
+| D3, D4, D5 (0805 LEDs) | C2297, C84256, C2296 | ..., 180 | unchanged | cathode end of JLCPCB's outline is on the board's cathode pad; D3 and D5 only have their pin numbers reversed in JLCPCB's library. Confirm in the preview: the board's silkscreen has a diode symbol under each LED, with its bar at the cathode pad |
 | U1 LOLIN module | none | in the file | in the file | JLCPCB does not place it: no part number |
 
 These numbers belong to these footprints and these part numbers. A different USB-C socket, or the same

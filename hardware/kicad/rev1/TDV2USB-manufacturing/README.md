@@ -4,6 +4,10 @@ Made with KiCad 9.0 from `TDV2USB.kicad_pcb`. The zones were filled in KiCad and
 reported 0 errors, 0 warnings, 0 unconnected items and no schematic/board differences
 (`design-rules-check.json`).
 
+The gerbers were made again on 2026-12-20, after a diode symbol was added to the top silkscreen under
+each LED. Only the top silkscreen layer differs from the files of 2026-12-19; the BOM and the placement
+file are the same. Upload the zip that is here now.
+
 | File | Upload where |
 |---|---|
 | `TDV2USB-gerbers.zip` | "Add gerber file" (copper, mask, paste, silkscreen, outline and Excellon drill in mm) |
@@ -45,7 +49,7 @@ How these were found, and the check to run before this file is changed or handed
 |---|---|
 | U2 (TPS2116, SOT-583-8) | Pin 1 dot on the silkscreen dot, at the corner toward the board's top-left of the part |
 | Q1, Q2, Q3 (BSS138, SOT-23) | Single pin (drain) and the two-pin side as the silkscreen outline shows; all three the same way |
-| D4 red, D3 green, D5 yellow (LEDs, 0805) | All three the same way: cathode (pad 1, GND) on the right, anode on the left toward its resistor (R11, R8, R12) |
+| D4 red, D3 green, D5 yellow (LEDs, 0805) | All three the same way: cathode (pad 1, GND) on the right, anode on the left toward its resistor (R11, R8, R12). The silkscreen has a diode symbol under each LED: the part's cathode mark must be at the symbol's bar |
 | J4 (USB-C) | Mouth at the board's right edge. The footprint's origin is at the board edge, 4.5 mm from the pad centre, so check it sits on its pads |
 | J1 (RJ12) | Through-hole: placed by the middle of its pads; mouth at the board's left edge |
 
