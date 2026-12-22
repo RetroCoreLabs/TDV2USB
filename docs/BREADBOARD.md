@@ -7,6 +7,10 @@ pins are in the last column of the wiring table.
 **State, 2026-12-22: written, not yet done.** Nothing on this page has been tried on the bench. The probe
 program builds for both modules (Arduino ESP32 core 3.3.12, no warnings) but has not run on either.
 
+**To run the test: [TESTPLAN.md](TESTPLAN.md)** - installing the tools, loading the code, testing the code
+on the bare module and through the shifter before the keyboard, numbered tests, a results sheet and a FAQ.
+This page is the circuit and the reasons behind it.
+
 ![Wiring: LOLIN S3 Mini to a BSS138 level shifter to the RJ12 breakout, every wire coloured by its signal, the keyboard cable in its own colours](images/breadboard-s3-wiring.svg)
 
 ## In short

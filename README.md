@@ -146,6 +146,7 @@ this repository are for this one; no board is drawn for it. The
 | [docs/HARDWARE.md](docs/HARDWARE.md) | TDV 2200 S: keyboard signals, connector, circuit, and the source of each fact. No board is drawn for it |
 | [docs/MEASURE-FIRST.md](docs/MEASURE-FIRST.md) | TDV 2200 S: sheet to fill in with a multimeter before a board is drawn for it |
 | [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md) | TDV 1200: photos of the keyboard, the measured pinout, what is known of the protocol, and what is still to measure |
+| [docs/TESTPLAN.md](docs/TESTPLAN.md) | TDV 1200: the test plan for the breadboard - tools, loading the code, testing it, the keyboard, results sheet, FAQ. Not yet run |
 | [docs/BREADBOARD.md](docs/BREADBOARD.md) | TDV 1200: the breadboard test with an S3 Mini (or S2 Mini) and the probe program, step by step, with a results table. Not yet done |
 | [hardware/README.md](hardware/README.md) | The rev 1 board for the TDV 1200: circuit, checks, what to verify before soldering |
 | [hardware/kicad/rev1/TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) | The files to upload to JLCPCB, and the order settings |

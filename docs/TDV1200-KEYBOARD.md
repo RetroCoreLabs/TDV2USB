@@ -277,7 +277,7 @@ coloured wire to K1-K6. Do not expect the same order: many such cables reverse i
 
 ## Step 2: breadboard
 
-**The full test is [BREADBOARD.md](BREADBOARD.md)** (written 2026-12-22, not yet done): the rev 1
+**The test plan is [TESTPLAN.md](TESTPLAN.md), the circuit [BREADBOARD.md](BREADBOARD.md)** (written 2026-12-22, not yet done): the rev 1
 circuit on a breadboard with a LOLIN S3 Mini (or S2 Mini), a 4-channel BSS138 module and a 1.5 kohm
 pull-down, driven by the probe program `src/TDV1200Probe`, which builds for both modules. It goes step by
 step from the power check through the reset level and the power-up test to the key codes, and ends with

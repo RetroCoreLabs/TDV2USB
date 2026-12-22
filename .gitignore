@@ -13,3 +13,6 @@ hardware/datasheets/
 ~*.lck
 # JLCPCB footprints fetched by hardware/kicad/tools/jlcpcb_placement_check.py
 jlcpcb-footprints/
+
+# logs written by src/tools/probe_check.py
+probe-log-*.txt
