@@ -7,6 +7,21 @@ pins are in the last column of the wiring table.
 **State, 2026-12-22: written, not yet done.** Nothing on this page has been tried on the bench. The probe
 program builds for both modules (Arduino ESP32 core 3.3.12, no warnings) but has not run on either.
 
+![Wiring: LOLIN S3 Mini to a BSS138 level shifter to the RJ12 breakout, every wire coloured by its signal, the keyboard cable in its own colours](images/breadboard-s3-wiring.svg)
+
+## In short
+
+1. Wire it as the picture: 3V3 to LV, VBUS to HV and to the white wire, GND to both GNDs and the red
+   wire, IO11 / IO12 / IO13 through channels 1 / 3 / 2 to yellow / black / green, 1.5 kohm from HV2 to
+   GND. Blue stays loose.
+2. Lift the module's 10 kohm on HV2, or use 1.0 kohm (the red note in the picture).
+3. Upload `src/TDV1200Probe` (board "LOLIN S3 Mini", USB CDC On Boot: Enabled), open the serial monitor.
+4. No keyboard yet: measure the six wires (step 2 below).
+5. Plug in the keyboard, type `r 0`, then `t`. **`TEST result 0: pass`** and the module's LED lights:
+   the keyboard works on the ESP32. Then press keys and write down what `RX` shows.
+
+Anything else: the steps below say what each result means.
+
 ## What the test is for
 
 Every point below is still open. Write each answer in the results table at the end.
@@ -72,23 +87,7 @@ can have its contacts in another order: beep each wire to its position before co
 | 5 | black | reset to the keyboard | HV3 / LV3 | IO12 | IO7 | Q2, R3, R4 |
 | 6 | blue | case earth | not connected | - | - | JP1 open |
 
-And: shifter LV to the module's 3V3 pin. HV4 / LV4 unused.
-
-```
-S3 Mini               BSS138 module                    loose 6P6C socket
-3V3  ---------------- LV           HV --------+------- 1 white  +5 V
-VBUS -----------------------------------------+
-GND  ---------------- GND         GND -------+-------- 4 red    ground
-                                             |
-IO11 ---------------> LV1         HV1 ----------------> 2 yellow data to the keyboard
-IO13 <--------------- LV2         HV2 <---+------------ 3 green  data from the keyboard
-                                          |
-                                        1.5 k   (1.0 k if HV2's 10 k stays: note above)
-                                          |
-                                         GND
-IO12 ---------------> LV3         HV3 ----------------> 5 black  reset to the keyboard
-                                                        6 blue   not connected
-```
+And: shifter LV to the module's 3V3 pin. HV4 / LV4 unused. The picture at the top shows the same.
 
 ### The module's extra pull-up on the green wire
 
