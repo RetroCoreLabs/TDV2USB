@@ -29,7 +29,8 @@ from the PC and logs every byte. The TDV 1200 firmware is written from the resul
 |---|---|
 | LOLIN S3 Mini | or an S2 Mini |
 | 4-channel BSS138 level-shifter module | the common "I2C level converter": pins LV, HV, GND and LV1-4 / HV1-4, a 10 kohm pull-up on every pin of both sides. 3 channels are used |
-| 1.5 kohm resistor, and a 1.0 kohm in reserve | pull-down on the line from the keyboard (R5 on the board) |
+| 1.5 kohm resistor, and a 1.0 kohm in reserve | pull-down on the line from the keyboard (R5 on the board). Read the note under "Wiring" before using the module's channel 2 |
+| Soldering iron, fine tweezers or a scalpel | only if the module's 10 kohm on HV2 is removed (the note under "Wiring") |
 | Loose 6P6C socket with wires (type 623K) | for the keyboard's own cable |
 | Breadboard and jumper wires | |
 | Multimeter | volts, and amps up to at least 1 A |
@@ -39,6 +40,24 @@ from the PC and logs every byte. The TDV 1200 firmware is written from the resul
 
 **Never a keyboard wire straight into the ESP32: 5 V on a pin can destroy it.** Every data wire goes
 through the shifter.
+
+> **Note: the module's 10 kohm pull-up on HV2 has to go, or the 1.5 kohm becomes 1.0 kohm.**
+> The module has a 10 kohm from HV2 to HV (5 V) that the rev 1 board does not have. With it, the line
+> from the keyboard sits at about 0.96 V when no keyboard is plugged in, and the ESP32 cannot be sure
+> that is a low: the probe may not notice the keyboard being unplugged. Key codes pass either way.
+> Pick one fix, before step 2:
+>
+> 1. **Remove the pull-up (the board's circuit exactly, about 0.43 V).** Module unplugged from
+>    everything. Each channel has two small resistors marked `103` (10 kohm), one on each side. With the
+>    meter on ohms, find the one that reads about 10 kohm between the HV2 pin and the HV pin. Lift one
+>    end with the soldering iron (or cut its track with the scalpel). Check: HV2 to HV now reads open.
+>    Leave the LV2 one and the other channels alone. Write "HV2 10k removed" on the module.
+> 2. **Or keep the module as it is and use 1.0 kohm instead of 1.5 kohm from HV2 to GND** (about
+>    0.69 V). The keyboard's 74HC244 then drives 5 mA into it, which it can do. The bench then differs
+>    from the board in this one resistor.
+>
+> Either way, step 2 measures the result: IO13 below 0.8 V with no keyboard. Worked out, not measured;
+> the details are in "The module's extra pull-up on the green wire" below.
 
 Positions and colours are the measured ones for Ronny's keyboard cable ([TDV1200-KEYBOARD.md, "Measured
 pinout of the RJ12 socket"](TDV1200-KEYBOARD.md#measured-pinout-of-the-rj12-socket)). A loose socket
@@ -64,7 +83,7 @@ GND  ---------------- GND         GND -------+-------- 4 red    ground
 IO11 ---------------> LV1         HV1 ----------------> 2 yellow data to the keyboard
 IO13 <--------------- LV2         HV2 <---+------------ 3 green  data from the keyboard
                                           |
-                                        1.5 k
+                                        1.5 k   (1.0 k if HV2's 10 k stays: note above)
                                           |
                                          GND
 IO12 ---------------> LV3         HV3 ----------------> 5 black  reset to the keyboard
