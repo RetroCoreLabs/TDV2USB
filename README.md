@@ -45,6 +45,7 @@ The board and the case are drawn and checked but not made yet: see [Status](#sta
 | **Know what it costs** | About 7 USD a board assembled in a batch of five, 10 to 18 USD for a finished adapter with module and case, before shipping and tax: [docs/COST.md](docs/COST.md). An estimate, not a quote |
 | **Understand or change the board** | [hardware/README.md](hardware/README.md), the [schematic (PDF)](hardware/kicad/rev1/TDV2USB-schematic.pdf) and the [KiCad 9 project](hardware/kicad/rev1) |
 | **Know your keyboard** | [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md): photos, the measured RJ12 pinout, the protocol as far as it is known |
+| **Test the keyboard on a breadboard** | [docs/TESTPLAN.md](docs/TESTPLAN.md): load the probe code, test it, then the keyboard with an ESP32-S3; results sheet and FAQ. The circuit with its wiring picture: [docs/BREADBOARD.md](docs/BREADBOARD.md) |
 
 ## Why it exists
 
