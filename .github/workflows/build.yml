@@ -33,8 +33,10 @@ jobs:
         include:
           - name: s2-mini
             board: esp32:esp32:esp32s2
+            probe: esp32:esp32:lolin_s2_mini
           - name: s3-mini
             board: esp32:esp32:lolin_s3_mini:USBMode=default
+            probe: esp32:esp32:lolin_s3_mini:CDCOnBoot=cdc
     steps:
       - uses: actions/checkout@v7
 
@@ -54,10 +56,9 @@ jobs:
           arduino-cli compile --fqbn "${{ matrix.board }}" --warnings all \
             --build-path "$PWD/build/firmware" src/TDV2USB
 
-      - name: Build the TDV 1200 keyboard probe (S2 Mini only)
-        if: matrix.name == 's2-mini'
+      - name: Build the TDV 1200 keyboard probe
         run: |
-          arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini --warnings all \
+          arduino-cli compile --fqbn "${{ matrix.probe }}" --warnings all \
             --build-path "$PWD/build/probe" src/TDV1200Probe
 
       - uses: actions/upload-artifact@v4

@@ -11,19 +11,20 @@
 // (docs/TDV1200-KEYBOARD.md, "The protocol, read from the terminal's program"). The probe lets
 // Ronny send any byte, change the speed, drive the reset line, and see the answer with its time.
 //
-// Wiring (LOLIN S2 Mini, through a 3.3 V / 5 V BSS138 level shifter; never wire 5 V straight to
-// an ESP32 pin):
-//   IO11 -> shifter -> RJ12 position 2, yellow, data to the keyboard
-//   IO9  <- shifter <- RJ12 position 3, green,  data from the keyboard, plus 1.5k from green
+// Wiring (LOLIN S2 Mini, or S3 Mini in brackets, through a 3.3 V / 5 V BSS138 level shifter; never
+// wire 5 V straight to an ESP32 pin). The step-by-step breadboard test is docs/BREADBOARD.md.
+//   IO11 -> shifter -> RJ12 position 2, yellow, data to the keyboard (S3 Mini: IO11 as well)
+//   IO9  <- shifter <- RJ12 position 3, green,  data from the keyboard (S3 Mini: IO13), plus 1.5k from green
 //          to GND (the same as R5 on hardware/kicad/rev1). With no keyboard the 1.5k pulls the
 //          5 V side low and the BSS138 then pulls IO9 low too (about 0.4 V, worked out in
 //          docs/TDV1200-KEYBOARD.md, "Decided for rev 1"), which is how an unplugged keyboard is seen.
-//   IO7  -> shifter -> RJ12 position 5, black,  reset to the keyboard
+//   IO7  -> shifter -> RJ12 position 5, black,  reset to the keyboard (S3 Mini: IO12)
 //          (setup() leaves it high. If the keyboard's reset is active high, as worked out in
 //          docs/TDV1200-KEYBOARD.md, high holds the keyboard in reset: then try r 0 before t.)
 //   VBUS (5 V)      -> RJ12 position 1, white;  GND -> RJ12 position 4, red
-//   IO15 = the S2 Mini's own LED: on while the keyboard has passed the test and is plugged in.
-// The same pads as hardware/kicad/rev1 uses for the S2 Mini.
+//   IO15 = the S2 Mini's own LED (S3 Mini: its RGB LED on IO47, needs Arduino core 3.x): on while
+//   the keyboard has passed the test and is plugged in.
+// The same pads as hardware/kicad/rev1 uses for the S2 Mini and the S3 Mini.
 //
 // Keyboard watching (on by default, command a): the data line from the keyboard should sit high
 // while it is idle (a serial line's rest level; NOT yet measured on this keyboard). Low for longer
@@ -58,14 +59,23 @@
 #error "Set USB CDC On Boot to Enabled: the probe talks to the PC on the USB serial port"
 #endif
 
-#if !defined(CONFIG_IDF_TARGET_ESP32S2)
-#error "The probe is wired for the LOLIN S2 Mini (ESP32-S2)"
-#endif
 
+// The same module pads on both: hardware/kicad/rev1 takes either module.
+#if defined(CONFIG_IDF_TARGET_ESP32S2)
 #define PIN_TO_KEYBOARD 11
 #define PIN_FROM_KEYBOARD 9
 #define PIN_RESET 7
 #define PIN_LED 15
+#elif defined(CONFIG_IDF_TARGET_ESP32S3)
+#define PIN_TO_KEYBOARD 11
+#define PIN_FROM_KEYBOARD 13
+#define PIN_RESET 12
+// The S3 Mini's LED is an RGB LED on IO47. The core's digitalWrite() drives it through LED_BUILTIN
+// (Arduino core 3.x, board "LOLIN S3 Mini"): HIGH is white, LOW is off.
+#define PIN_LED LED_BUILTIN
+#else
+#error "The probe is wired for the LOLIN S2 Mini (ESP32-S2) or S3 Mini (ESP32-S3)"
+#endif
 
 // A 00h byte at 2400 baud holds the line low for 9 bits, under 4 ms; 50 ms low is no byte.
 #define GONE_MS 50u
@@ -169,7 +179,7 @@ static void print_help(void)
     Serial.println("  w 500        answer wait for t, ms");
     Serial.println("  x            settings and error counts");
     Serial.println("  i            identity line (for programs)");
-    Serial.println("  a 0|1        keyboard watching off/on (LED on IO15)");
+    Serial.println("  a 0|1        keyboard watching off/on (LED on when the test passed)");
     Serial.println("  k 1 50       reset pulse before each automatic test (k 0 0 = none)");
     Serial.println("Plug in/out prints KEYBOARD GONE / BACK / OK / FAILED.");
     Serial.println("Every byte from the keyboard prints as: RX <ms since start> <hex> [<char>]");
@@ -423,6 +433,11 @@ static void run_command(char *line)
     {
     case 'i':
         Serial.println(IDENTITY);
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+        Serial.println("module: S3 Mini, data out IO11, data in IO13, reset IO12");
+#else
+        Serial.println("module: S2 Mini, data out IO11, data in IO9, reset IO7");
+#endif
         break;
     case '?':
         print_help();

@@ -277,43 +277,22 @@ coloured wire to K1-K6. Do not expect the same order: many such cables reverse i
 
 ## Step 2: breadboard
 
-Step 1 found one 5 V wire per direction, so this drawing applies. NOT VALIDATED: no result from it
-is written down here. It has no reset wire; the probe program's wiring adds one (IO7 through the shifter to position
-5) and the same 1.5 kohm pull-down as rev 1 on the line from the keyboard, so that an unplugged
-keyboard reads low (an earlier version of this page used a 10k/20k divider instead; dropped so the
-bench matches the board, see "Decided for rev 1"). Use the wiring in the head of `src/TDV1200Probe/TDV1200Probe.ino`
-when the probe is the program on the module.
+**The full test is [BREADBOARD.md](BREADBOARD.md)** (written 2026-12-22, not yet done): the rev 1
+circuit on a breadboard with a LOLIN S3 Mini (or S2 Mini), a 4-channel BSS138 module and a 1.5 kohm
+pull-down, driven by the probe program `src/TDV1200Probe`, which builds for both modules. It goes step by
+step from the power check through the reset level and the power-up test to the key codes, and ends with
+a results table to copy back here.
 
-```
-S2 Mini                  level shifter module             loose 6P6C socket
-                         (4 channels, BSS138)
-3V3  ------------------- LV          HV ---+------------- +5 V wire
-VBUS (USB 5 V) ----------------------------+
-GND  ------------------- GND        GND ----------------- GND wire
-GPIO9  (S3: GPIO13) <--- LV1        HV1 <---------------- data from the keyboard
-GPIO11 ----------------> LV2        HV2 ----------------> data to the keyboard
-```
+Two things from the earlier version of this section still hold:
 
-- **This drawing is for single wires only**, which is what step 1 found on the Tiny board. A
-  keyboard that sends on a pair needs another circuit.
-- Never a MAX232: its RS-232 voltages can destroy the keyboard.
-- The small BSS138 modules fit this slow line. The TXS0108E from the HDLCGW breadboard may work too, but
-  it is picky about extra resistors and capacitors on the wire, and the terminal end has both.
-- Never a keyboard wire straight into the ESP32: 5 V can destroy it.
+- Never a MAX232: its RS-232 voltages can destroy the keyboard. Never a keyboard wire straight into the
+  ESP32.
+- The TXS0108E from the HDLCGW breadboard may work too, but it is picky about extra resistors and
+  capacitors on the wire, and the terminal end has both. The BSS138 module is the one to use.
 
-In this order:
-
-1. Nothing plugged in: +5 V to GND in the loose socket must not be near 0 ohm.
-2. Module on USB, keyboard not connected: the socket shows 5 V on the right wire, with the right sign.
-3. Only +5 V and GND to the keyboard. A short beep or a lamp is a good sign. Measure the current and
-   the 5 V at U1 pins 40 and 20. Below 4.75 V: stop.
-4. Volts to GND on the two data wires at rest. Near 5 V is the normal rest state of a serial line.
-   **Near 0 V means the line is inverted: the firmware must then be changed first.**
-5. Connect only "data from the keyboard". Open the TDV2USB serial port, send `R`, press A. A code must
-   come each time. Write down the codes for A, 1, Return, STRYK, P1 and F1.
-6. Last, "data to the keyboard": the lamps and the beep.
-
-The present firmware can be used for step 5. It already listens at 2400 baud, 8 bits, no parity.
+The adapter firmware `src/TDV2USB` is for the TDV 2200 S keyboard. It does not drive the reset wire and
+does not know this keyboard's protocol, so it is not used for this test (an earlier version of this page
+said it could be).
 
 ## Step 3: the real board
 
