@@ -9691,7 +9691,7 @@
 			)
 		)
 	)
-	(text "Reset to keyboard: R3 holds the line high whenever the ESP32\ndoes not drive it, also at power-up. Whether high means \"in reset\"\non this keyboard is not known (inside: 74HC244 pin 17 -> 3 -> R6 -> CR1 -> 8751 RST)."
+	(text "Reset to keyboard: R3 holds the line high whenever the ESP32\ndoes not drive it, also at power-up.\nInside: 74HC244 pin 17 -> 3 -> R6 -> CR1 -> 8751 RST.\nFirmware must drive IO7 low for the keyboard to run\n(active-high reset, by reasoning, not measured)."
 		(exclude_from_sim no)
 		(at 45.72 76.2 0)
 		(effects
