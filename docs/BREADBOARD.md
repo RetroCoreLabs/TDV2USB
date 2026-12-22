@@ -12,13 +12,14 @@ program builds for both modules (Arduino ESP32 core 3.3.12, no warnings) but has
 ## In short
 
 1. Wire it as the picture: 3V3 to LV, VBUS to HV and to the white wire, GND to both GNDs and the red
-   wire, IO11 / IO12 / IO13 through channels 1 / 3 / 2 to yellow / black / green, 1.5 kohm from HV2 to
-   GND. Blue stays loose.
-2. Lift the module's 10 kohm on HV2, or use 1.0 kohm (the red note in the picture).
-3. Upload `src/TDV1200Probe` (board "LOLIN S3 Mini", USB CDC On Boot: Enabled), open the serial monitor.
-4. No keyboard yet: measure the six wires (step 2 below).
-5. Plug in the keyboard, type `r 0`, then `t`. **`TEST result 0: pass`** and the module's LED lights:
-   the keyboard works on the ESP32. Then press keys and write down what `RX` shows.
+   wire, IO11 / IO12 / IO13 through channels 1 / 3 / 2 to yellow / black / green. Blue stays loose.
+   **No resistor and no soldering needed**: the 1.5 kohm in the picture is optional (see the note under
+   "Wiring").
+2. Upload `src/TDV1200Probe` (board "LOLIN S3 Mini", USB CDC On Boot: Enabled), open the serial monitor.
+   Without the 1.5 kohm, type `a 0` first: the probe then stops looking for the keyboard by itself.
+3. No keyboard yet: measure the six wires (step 2 below).
+4. Plug in the keyboard.
+5. Type `r 0`, then `t`. **`TEST result 0: pass`** means the keyboard works on the ESP32. Then press keys and write down what `RX` shows.
 
 Anything else: the steps below say what each result means.
 
@@ -44,8 +45,8 @@ from the PC and logs every byte. The TDV 1200 firmware is written from the resul
 |---|---|
 | LOLIN S3 Mini | or an S2 Mini |
 | 4-channel BSS138 level-shifter module | the common "I2C level converter": pins LV, HV, GND and LV1-4 / HV1-4, a 10 kohm pull-up on every pin of both sides. 3 channels are used |
-| 1.5 kohm resistor, and a 1.0 kohm in reserve | pull-down on the line from the keyboard (R5 on the board). Read the note under "Wiring" before using the module's channel 2 |
-| Soldering iron, fine tweezers or a scalpel | only if the module's 10 kohm on HV2 is removed (the note under "Wiring") |
+| Optional: 1.5 kohm or 1.0 kohm resistor | only to see the keyboard being unplugged (R5 on the board); the note under "Wiring" |
+| Optional: soldering iron, fine tweezers or a scalpel | only with the 1.5 kohm, to lift the module's 10 kohm on HV2 |
 | Loose 6P6C socket with wires (type 623K) | for the keyboard's own cable |
 | Breadboard and jumper wires | |
 | Multimeter | volts, and amps up to at least 1 A |
@@ -56,23 +57,20 @@ from the PC and logs every byte. The TDV 1200 firmware is written from the resul
 **Never a keyboard wire straight into the ESP32: 5 V on a pin can destroy it.** Every data wire goes
 through the shifter.
 
-> **Note: the module's 10 kohm pull-up on HV2 has to go, or the 1.5 kohm becomes 1.0 kohm.**
-> The module has a 10 kohm from HV2 to HV (5 V) that the rev 1 board does not have. With it, the line
-> from the keyboard sits at about 0.96 V when no keyboard is plugged in, and the ESP32 cannot be sure
-> that is a low: the probe may not notice the keyboard being unplugged. Key codes pass either way.
-> Pick one fix, before step 2:
+> **Note: the 1.5 kohm from HV2 to GND is optional.**
+> It does one thing: with no keyboard plugged in it pulls the line low, so the ESP32 can tell
+> "unplugged" from "plugged in and idle" (both are high without it). Key codes, the power-up test and the
+> reset test work the same with or without it. The board has it (R5) so the adapter can see a keyboard
+> unplugged and plugged back in.
 >
-> 1. **Remove the pull-up (the board's circuit exactly, about 0.43 V).** Module unplugged from
->    everything. Each channel has two small resistors marked `103` (10 kohm), one on each side. With the
->    meter on ohms, find the one that reads about 10 kohm between the HV2 pin and the HV pin. Lift one
->    end with the soldering iron (or cut its track with the scalpel). Check: HV2 to HV now reads open.
->    Leave the LV2 one and the other channels alone. Write "HV2 10k removed" on the module.
-> 2. **Or keep the module as it is and use 1.0 kohm instead of 1.5 kohm from HV2 to GND** (about
->    0.69 V). The keyboard's 74HC244 then drives 5 mA into it, which it can do. The bench then differs
->    from the board in this one resistor.
->
-> Either way, step 2 measures the result: IO13 below 0.8 V with no keyboard. Worked out, not measured;
-> the details are in "The module's extra pull-up on the green wire" below.
+> - **Without it (simplest):** nothing to fit and nothing to solder. Type `a 0` in the probe once, or it
+>   will run its keyboard test every 3 s whether a keyboard is there or not. Run the test by hand with `t`.
+> - **With it:** the module's own 10 kohm from HV2 to 5 V spoils it (the line then sits at about 0.96 V
+>   with no keyboard, not clearly low; "The module's extra pull-up" below). Either lift that 10 kohm:
+>   module unplugged, find the resistor marked `103` that reads about 10 kohm between the HV2 pin and the
+>   HV pin, lift one end with the iron (or cut its track), check HV2 to HV now reads open, write "HV2 10k
+>   removed" on the module. Or keep the module as it is and use 1.0 kohm instead of 1.5 kohm (about
+>   0.69 V). Step 2 checks it: IO13 below 0.8 V with no keyboard.
 
 Positions and colours are the measured ones for Ronny's keyboard cable ([TDV1200-KEYBOARD.md, "Measured
 pinout of the RJ12 socket"](TDV1200-KEYBOARD.md#measured-pinout-of-the-rj12-socket)). A loose socket
@@ -82,7 +80,7 @@ can have its contacts in another order: beep each wire to its position before co
 |---|---|---|---|---|---|---|
 | 1 | white | +5 V to the keyboard | HV | VBUS | VBUS | KBD_SUPPLY |
 | 2 | yellow | data to the keyboard | HV1 / LV1 | IO11 | IO11 | Q1, R1, R2 |
-| 3 | green | data from the keyboard | HV2 / LV2, **plus 1.5 kohm from HV2 to GND** | IO13 | IO9 | Q3, R5, R6 |
+| 3 | green | data from the keyboard | HV2 / LV2 (optional: 1.5 kohm from HV2 to GND, the note above) | IO13 | IO9 | Q3, R5, R6 |
 | 4 | red | ground | GND (both sides) | GND | GND | GND |
 | 5 | black | reset to the keyboard | HV3 / LV3 | IO12 | IO7 | Q2, R3, R4 |
 | 6 | blue | case earth | not connected | - | - | JP1 open |
@@ -91,7 +89,7 @@ And: shifter LV to the module's 3V3 pin. HV4 / LV4 unused. The picture at the to
 
 ### The module's extra pull-up on the green wire
 
-The board has no pull-up on the 5 V side of the green line, the module has one (10 kohm to 5 V on HV2).
+Only with the optional 1.5 kohm. The board has no pull-up on the 5 V side of the green line, the module has one (10 kohm to 5 V on HV2).
 With no keyboard plugged in, IO13 then sits at about
 
     (3.3 V / 10k + 5 V / 10k) / (1/10k + 1/10k + 1/1.5k) = 0.96 V
@@ -157,9 +155,9 @@ the keyboard plugged into the socket: not near 0 ohm. Then without the keyboard:
 |---|---|
 | position 1, white | 4.75 to 5.25 V |
 | position 2, yellow | about 5 V (the line to the keyboard rests high) |
-| position 3, green | near 0 V (the 1.5 kohm) |
+| position 3, green | near 0 V with the 1.5 kohm; without it about 5 V (the module's pull-up) |
 | position 5, black | about 5 V (reset high) |
-| IO13 on the module | below 0.8 V; else see "The module's extra pull-up" |
+| IO13 on the module | with the 1.5 kohm: below 0.8 V, else see "The module's extra pull-up". Without it: about 3.3 V |
 | position 6, blue | nothing connected |
 
 `r 0`: position 5 goes to near 0 V. `r 1`: back to 5 V. Leave it at `r 1`.
@@ -176,15 +174,16 @@ and red connected. Plug in USB.
 
 ### 4. Green wire: the line's rest level
 
-Connect green as in the table (with the pull-down). Volts on position 3:
+Connect green as in the table. Volts on position 3 with the keyboard plugged in:
 
 - **near 5 V**: a normal serial line at rest. Go on.
 - **near 0 V**: the line is inverted or the keyboard is not running. Try `r 0` and measure again. Still
   near 0 V: stop, the probe and the firmware assume a normal line.
 
-The probe prints `KEYBOARD ... BACK` when the line goes high and, 0.2 s later, runs the test by itself.
-With the reset wire not connected yet that test cannot pass; `FAILED` and a retry every 3 s is expected.
-`a 0` stops the retries.
+With the 1.5 kohm and watching on, the probe prints `KEYBOARD ... BACK` when the line goes high and,
+0.2 s later, runs the test by itself. With the reset wire not connected yet that test cannot pass;
+`FAILED` and a retry every 3 s is expected. `a 0` stops the retries. Without the 1.5 kohm, watching
+should already be off (`a 0`).
 
 ### 5. Reset wire
 
@@ -223,9 +222,9 @@ If there is no pass:
 - No answers at any speed: swap nothing yet; check position 2 with the meter while sending `s 55 55 55`
   (the voltage should dip).
 
-When `t` passes, `a 1` turns watching on: unplugging the keyboard must print `GONE`, plugging it back in
+With the 1.5 kohm fitted: when `t` passes, `a 1` turns watching on: unplugging the keyboard must print `GONE`, plugging it back in
 `BACK` and then `OK` (if the reset level stays as set), and the module's LED lights (S3 Mini: the RGB LED,
-white).
+white). Without the resistor, skip this; the LED stays off.
 
 ### 7. Keys
 
@@ -247,7 +246,7 @@ Copy this table into [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md) when it is fille
 | What | Result |
 |---|---|
 | Module, core version | |
-| IO13 with no keyboard (V) | |
+| 1.5 kohm fitted? IO13 with no keyboard (V) | |
 | Keyboard current (mA) | |
 | 5 V at the keyboard (V) | |
 | Green at rest (V) | |
@@ -267,4 +266,4 @@ Copy this table into [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md) when it is fille
 | 07 / 08 | |
 | 09 / 0A / 0B | |
 | 12 / 27 / 02 / 04 | |
-| Unplug / replug seen (GONE / BACK / OK) | |
+| Unplug / replug seen (GONE / BACK / OK), only with the 1.5 kohm | |
