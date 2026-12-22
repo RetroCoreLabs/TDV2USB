@@ -91,8 +91,8 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 
 ## Layout
 
-- 36 x 54 mm, 3 mm rounded corners, four unplated 3.2 mm holes in the corners (for M3 screws or the
-  case's printed pins), GND planes on both sides.
+- 36 x 54 mm, 3 mm rounded corners, four unplated 3.2 mm holes in the corners (for the
+  case's printed pins, or M3 screws), GND planes on both sides.
 - RJ12 mouth on the left edge; J4 and the module's USB-C both on the right edge, 22 mm apart, so both
   cables fit side by side.
 - **Parts under the module:** U2, C1-C4, R9, R10, R13 and R14 sit under the module's right end, in the
@@ -151,8 +151,8 @@ By hand, each LED goes with its cathode at the bar of the diode symbol printed u
 pad); which end of the part is the cathode is in the LED's data sheet.
 
 Solder the module on its male pin headers. The case leaves 7 mm under the board, so the long ends of the
-pins may come through the board. In the case the board is held by printed pins or by four M3 x 6 mm
-self-tapping screws: [case/README.md](case/README.md).
+pins may come through the board. In the case the board is held by printed pins, no screws:
+[case/README.md](case/README.md).
 
 Before the keyboard goes in: USB in the module, the green 5V LED lights; measure about 5 V between
 J1 pins 1 and 4, and 3.3 V on the module's 3V3 pin. A charger in J4 lights the red EXT LED and J1 pin 1

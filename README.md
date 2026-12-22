@@ -38,7 +38,7 @@ The board and the case are drawn and checked but not made yet: see [Status](#sta
 
 | You want to | Go to |
 |---|---|
-| **Print the case** | [TDV2USB-case-pins-bambu-studio.3mf](hardware/case/TDV2USB-case-pins-bambu-studio.3mf): Bambu Studio project, two colours, ready to slice, no screws needed. The screw version, STL, STEP and FreeCAD files, print settings and how the lid goes on: [hardware/case](hardware/case/README.md) |
+| **Print the case** | [TDV2USB-case-pins-bambu-studio.3mf](hardware/case/TDV2USB-case-pins-bambu-studio.3mf): Bambu Studio project, two colours, ready to slice, no screws needed. STL, STEP and FreeCAD files, print settings and how the lid goes on: [hardware/case](hardware/case/README.md) |
 | **Order the board** | [TDV2USB-gerbers.zip](hardware/kicad/rev1/TDV2USB-manufacturing/TDV2USB-gerbers.zip), [bom-jlcpcb.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom-jlcpcb.csv) and [positions.csv](hardware/kicad/rev1/TDV2USB-manufacturing/positions.csv) for JLCPCB. Order settings and what to check before paying: [TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
 | **See where each part goes** | [Interactive BOM](https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html) |
 | **Read the parts list** | [bom.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom.csv), with manufacturer and part number |
@@ -80,7 +80,7 @@ No release yet.
 | Key map | Every key in the listing of keyboard ROM 965313 is tested on a PC, alone, with Shift and with Ctrl |
 | Wiring of the RJ plug | TDV 1200: measured 2026-12-19, see [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md). TDV 2200 S: not known |
 | Circuit board | Rev 1 for the **TDV 1200** keyboard (36 x 54 mm) drawn and checked in KiCad 9, with JLCPCB files: [hardware/README.md](hardware/README.md). Not built yet |
-| Case | Snap-fit, two colours, for the rev 1 board, with the board held by printed pins or by screws: [hardware/case/README.md](hardware/case/README.md). Sliced in Bambu Studio without warnings; not printed yet |
+| Case | Snap-fit, two colours, for the rev 1 board, held by printed pins (no screws): [hardware/case/README.md](hardware/case/README.md). Sliced in Bambu Studio without warnings; not printed yet |
 | Cost | Estimated, not ordered: [docs/COST.md](docs/COST.md) |
 
 What is left, in order: [docs/PLAN.md](docs/PLAN.md).

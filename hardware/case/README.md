@@ -2,8 +2,8 @@
 
 A two-part 3D-printed box for the rev 1 board (36 x 54 mm), drawn in FreeCAD 1.1 for a Bambu Lab P1S
 with AMS. The lid snaps onto the base, and the lid text and logo are printed in a second colour. The
-board is held either by printed pins and the lid (no screws at all) or by four screws: one parameter
-switches between the two, and both have print files here. Neither part has an opening with a roof
+board is held by printed pins and the lid: no screws at all. (A screw version is still one parameter
+away in the FreeCAD file, but has no print files: see "Holding the board".) Neither part has an opening with a roof
 of its own: the three socket openings are slots in the base, open to the rim, and the lid closes
 them, so the case prints without supports and without bridges over the openings.
 
@@ -11,22 +11,15 @@ them, so the case prints without supports and without bridges over the openings.
 ![Case, closed, RJ12 side](../../docs/images/tdv2usb-case-rj12-side.png)
 ![Case, lid lifted, with the board and its sockets and module](../../docs/images/tdv2usb-case-open.png)
 
-The pictures on this page show the **screwless version**, which is how the FreeCAD file is saved
-(`pcb_fix = 1`). The screw version looks the same from outside; inside, its posts have screw holes
-instead of pins and its lid has no sleeves.
 
 | File | Use |
 |---|---|
-| [TDV2USB-case.FCStd](TDV2USB-case.FCStd) | FreeCAD source. Every size is in the spreadsheet `Params`. Saved as the screwless version |
-| [TDV2USB-case-pins-bambu-studio.3mf](TDV2USB-case-pins-bambu-studio.3mf) | **Screwless version, open this one to print it.** Bambu Studio project, ready to slice: P1S 0.4 mm, 0.2 mm layers, 3 walls, the inlay already on filament 2 |
-| [TDV2USB-case-pins-print-plate.3mf](TDV2USB-case-pins-print-plate.3mf) | Screwless version as a plain 3MF: geometry only, no colours or settings. For other slicers |
-| [TDV2USB-case-base-pins.stl](TDV2USB-case-base-pins.stl), [TDV2USB-case-lid-pins.stl](TDV2USB-case-lid-pins.stl) | Screwless base and lid. The lid takes the inlay `TDV2USB-case-lid-inlay.stl` |
-| [TDV2USB-case-bambu-studio.3mf](TDV2USB-case-bambu-studio.3mf) | **Screw version, open this one to print it.** Bambu Studio project with the same settings and colours |
-| [TDV2USB-case-print-plate.3mf](TDV2USB-case-print-plate.3mf) | Screw version as a plain 3MF: geometry only |
-| [TDV2USB-case-base.stl](TDV2USB-case-base.stl), [TDV2USB-case-lid.stl](TDV2USB-case-lid.stl) | Screw-version base and lid |
-| [TDV2USB-case-lid-inlay.stl](TDV2USB-case-lid-inlay.stl) | The inlay (colour 2) for either lid. The lids and the inlay are already turned plate-down and aligned to each other |
-| [TDV2USB-case-pins.step](TDV2USB-case-pins.step) | Screwless version: base, lid and inlay as solids, assembled |
-| [TDV2USB-case.step](TDV2USB-case.step) | Screw version: base, lid and inlay as solids, assembled |
+| [TDV2USB-case.FCStd](TDV2USB-case.FCStd) | FreeCAD source. Every size is in the spreadsheet `Params` |
+| [TDV2USB-case-pins-bambu-studio.3mf](TDV2USB-case-pins-bambu-studio.3mf) | **Open this one to print it.** Bambu Studio project, ready to slice: P1S 0.4 mm, 0.2 mm layers, 3 walls, the inlay already on filament 2 |
+| [TDV2USB-case-pins-print-plate.3mf](TDV2USB-case-pins-print-plate.3mf) | The same as a plain 3MF: geometry only, no colours or settings. For other slicers |
+| [TDV2USB-case-base-pins.stl](TDV2USB-case-base-pins.stl), [TDV2USB-case-lid-pins.stl](TDV2USB-case-lid-pins.stl) | Base and lid. The lid takes the inlay `TDV2USB-case-lid-inlay.stl` |
+| [TDV2USB-case-lid-inlay.stl](TDV2USB-case-lid-inlay.stl) | The inlay (colour 2) for the lid. The lid and the inlay are already turned plate-down and aligned to each other |
+| [TDV2USB-case-pins.step](TDV2USB-case-pins.step) | Base, lid and inlay as solids, assembled |
 | [retrocore-logo-outline.json](retrocore-logo-outline.json) | The RetroCore logo outline in mm, used for the inlay |
 
 ## What it is
@@ -80,19 +73,11 @@ the 0.45 to 0.55 mm ledges of the snap ridge and its groove.
 Not printed yet: `roof_gap` may need one tuning print. Raise it (0.3 mm) if a tongue jams in its
 slot, lower it (0.1 mm) if the seam looks wide.
 
-## Holding the board: pins or screws
+## Holding the board: pins, no screws
 
-The parameter `pcb_fix` in `Params` chooses how the board is held on its four posts. After changing
-it, recompute and export the print files again.
-
-| `pcb_fix` | Base | Lid | Hardware |
-|---|---|---|---|
-| `1` (as saved) | A pin on each post, through the board's corner hole | Four sleeves that hold the board down | None |
-| `0` | A 2.6 mm pilot hole in each post | No sleeves | Four **M3 self-tapping screws, 6 mm long** |
-
-Neither version needs metal in the board: the four corner holes are unplated 3.2 mm holes.
-
-### Screwless (`pcb_fix = 1`)
+The board sits on four posts. A pin on each post goes through the board's corner hole, and four
+sleeves on the lid hold it down. No screws, no inserts, no metal in the board: the four corner holes
+are unplated 3.2 mm holes.
 
 ![The base alone: a pin on each post](../../docs/images/tdv2usb-case-base-pins.png)
 
@@ -115,12 +100,12 @@ Not printed yet. With this version the board is loose until the lid is on, the h
 the lid's snap, and the sleeve length may need one tuning print: `hold_gap` larger if the lid will
 not click, smaller if the board rattles.
 
-### Screws (`pcb_fix = 0`)
+### A screw version, if ever needed
 
-The posts have 2.6 mm pilot holes (`screw_d`) for M3 self-tapping screws, 6 mm long, through the
-board's four corner holes. Tighten gently: the threads are cut in plastic. For brass heat-set inserts
-set `screw_d` to the insert's hole size and recompute. The lid has no sleeves, so the board stays
-fixed with the lid off.
+The parameter `pcb_fix` in `Params` is `1` (pins, as above). Set to `0`, the posts get 2.6 mm pilot
+holes (`screw_d`) for four M3 self-tapping screws, 6 mm long, and the lid loses its sleeves. Its print
+files were removed on 2026-12-22 to keep one version: set `pcb_fix = 0`, recompute and export base,
+lid and inlay to make them. For brass heat-set inserts set `screw_d` to the insert's hole size.
 
 ## Snap-fit lid
 
@@ -137,18 +122,17 @@ then hold the lid: it does not come off by pulling.
 
 The lid fits one way only. Seen from below it has the lip, a snap ridge on each long side, a gap in
 the lip for the RJ12 socket, the two roof tongues for the USB slots, three light pipes at one end
-and, in the screwless version, a sleeve near each corner:
+and a sleeve near each corner:
 
 ![The lid from below](../../docs/images/tdv2usb-case-lid-underside.png)
 
-1. Put the board in the base first. Screwless version: lower it onto the four pins until it lies flat
-   on all four posts. Screw version: fasten it with four M3 x 6 mm self-tapping screws.
+1. Put the board in the base first: lower it onto the four pins until it lies flat on all four posts.
 2. Hold the lid over the base with the LED holes at the LED end, so the gap in the lip is over the
    RJ12 socket and the two tongues are over the USB slots. The text then reads with the RJ12 opening
    on the left.
 3. Lower it straight down. The longer tongue (J4) enters its slot first and guides the lid; then the
-   lip goes inside the rim and the light pipes stand over the LEDs. In the screwless version each
-   sleeve then stands over its pin.
+   lip goes inside the rim and the light pipes stand over the LEDs. Each sleeve then stands over its
+   pin.
 4. Press down on both long edges, thumbs near the middle, until each side clicks. The lid then lies
    flat on the rim all the way round, with no gap.
 
@@ -159,7 +143,7 @@ What happens at each long wall while you press:
 ![How the snap closes](../../docs/images/tdv2usb-case-lid-snap.png)
 
 If one side will not click, do not force it: check that the board lies flat on all four posts (every
-pin through its hole, or every screw in), that both tongues are in their slots, and that nothing (a
+pin through its hole), that both tongues are in their slots, and that nothing (a
 tall header pin, a wire) is under a light pipe, a sleeve or the lip.
 
 ### Opening the lid
@@ -181,8 +165,8 @@ RJ12 opening has a free end, so it bends easily.
    the blade.
 
 Do not lever against the RJ12 socket or push anything down through the LED holes. A metal blade can
-mark the plastic; a plastic one does not. In the screwless version nothing holds the board once the
-lid is off: keep the base upright.
+mark the plastic; a plastic one does not. Nothing holds the board once the lid is off: keep the base
+upright.
 
 - Too hard to close or open: lower `snap_p` (0.3 mm). Falls off: raise it (0.6 mm).
 - Too tight or loose sideways: `lip_gap` (0.1 tighter, 0.2 looser).
@@ -202,29 +186,21 @@ The inlay (RetroCore logo, "RetroCore", "TDV 1200", "Keyboard to USB" and the th
 0.6 mm deep and flush with the lid top. Because the lid prints plate-down, the inlay is the first three
 layers at 0.2 mm, so the colour change happens only at the start of the lid.
 
-In Bambu Studio: open `TDV2USB-case-pins-bambu-studio.3mf` (screwless) or
-`TDV2USB-case-bambu-studio.3mf` (screws). In both, the lid is one object with two parts, the lid on
-filament 1 and the inlay on filament 2, and both filament slots are there already (Generic PLA, dark
-and white as placeholders). Set the two slots to the spools you have loaded, or use **Sync info** to
-take them from the AMS, then slice.
+In Bambu Studio: open `TDV2USB-case-pins-bambu-studio.3mf`. The lid is one object with two parts, the
+lid on filament 1 and the inlay on filament 2, and both filament slots are there already (as saved on
+2026-12-20: Bambu PLA Basic, white and blue). Set the two slots to the spools you have loaded, or use
+**Sync info** to take them from the AMS, then slice.
 
-The plain `TDV2USB-case-pins-print-plate.3mf` and `TDV2USB-case-print-plate.3mf` carry no colours or
-settings: Bambu Studio loads the geometry only. It lists the lid's two parts as `TDV2USB-case-lid`
-(the lid) and `TDV2USB-case-lid_2` (the inlay), or `TDV2USB-case-lid-pins` and
-`TDV2USB-case-lid-pins_2` from the screwless plate: add a second filament, give the `_2` part that
-filament, and set the walls to 3. With the STL files,
+The plain `TDV2USB-case-pins-print-plate.3mf` carries no colours or settings: Bambu Studio loads the
+geometry only. It lists the lid's two parts as `TDV2USB-case-lid-pins` (the lid) and
+`TDV2USB-case-lid-pins_2` (the inlay): add a second filament, give the `_2` part that filament, and
+set the walls to 3. With the STL files,
 import the lid STL and `TDV2USB-case-lid-inlay.stl` together and choose "load as a single object with
 multiple parts"; the inlay is then the part named after `TDV2USB-case-lid-inlay.stl`.
 
-Sliced as saved (2026-12-20, Bambu Studio 2.9), valid with no warnings, no supports, both colours on
-layers 1 to 3 only:
-
-| Version | Time | Plastic |
-|---|---|---|
-| Screwless | about 67 minutes | 26 g |
-| Screws | about 60 minutes | 24 g |
-
-In both, 1.8 g is the second colour, nearly all of it purge and prime tower.
+Sliced as saved (2026-12-20, Bambu Studio 2.9): valid with no warnings, no supports, both colours on
+layers 1 to 3 only, about 67 minutes and 26 g of plastic. 1.8 g of it is the second colour, nearly all
+of it purge and prime tower.
 
 The smallest inlay details are the dots of "RC" in the logo, about 0.5 mm. They print with a 0.4 mm
 nozzle, but a 0.2 mm nozzle or a larger `logo_h` gives sharper dots. Text and logo sizes and positions
@@ -249,16 +225,13 @@ Mini on 2.5 mm headers. No part intersects the base or the lid. Smallest gaps: R
 0.85 mm (the model is 11.65 mm tall) and to the left wall 0.2 mm, J4 to the lid 3.4 mm, the module's
 USB-C to the right wall 0.65 mm, the module's pin ends 2.5 mm above the floor. The module model is not
 from a LOLIN drawing: its USB-C height depends on the headers you use. The gaps around the roof
-tongues are under "USB openings" above, those around the pins and sleeves of the screwless version
-under "Holding the board".
+tongues are under "USB openings" above, those around the pins and sleeves under "Holding the board".
 
 ## Assembly
 
 1. Solder the module on male headers, long ends through the board.
 2. Put the board in from above, RJ12 side first, so the sockets line up with their openings.
-3. Screwless version: press the board down onto the four pins until it lies flat on the posts.
-   Screw version: four M3 x 6 mm self-tapping screws through the board into the posts. Tighten gently:
-   the threads are cut in plastic.
+3. Press the board down onto the four pins until it lies flat on the posts.
 4. Snap the lid on, LED holes over the LEDs (the LED row is at the short end away from the module):
    see "Closing the lid" above.
 
@@ -269,7 +242,7 @@ under "Holding the board".
 - The snap stiffness. It depends on material and print settings; tune `snap_p`. The USB side holds
   with 18 mm of ridge since the slots were opened to the rim, against 46 mm before.
 - How the roof tongues slide into their slots (`roof_gap`, 0.2 mm per side) and how the seams look.
-- Neither version has been printed. For the screwless one, how firmly the sleeves hold the board
-  (`hold_gap`) is known only from the model.
+- The case has not been printed. How firmly the sleeves hold the board (`hold_gap`) is known only
+  from the model.
 - The module's BOOT and RESET buttons are inside the case. Flashing normally works over USB without
   them; if a module needs BOOT held, open the lid.

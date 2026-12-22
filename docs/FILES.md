@@ -43,20 +43,18 @@ Read with it:
 
 ![The case with the lid lifted, the board inside](images/tdv2usb-case-open.png)
 
-Two versions, the same from outside. In the screwless one the board sits on printed pins and the lid
-holds it down; in the other it is held by four M3 x 6 mm self-tapping screws. The lid text and logo
-are a second colour. No opening is bridged: the socket openings are slots in the base, closed by the
-lid.
+No screws: the board sits on printed pins and the lid holds it down. The lid text and logo are a
+second colour. No opening is bridged: the socket openings are slots in the base, closed by the lid.
 
-| What | Screwless | Screws |
-|---|---|---|
-| Bambu Studio project, ready to slice, two colours | [TDV2USB-case-pins-bambu-studio.3mf](../hardware/case/TDV2USB-case-pins-bambu-studio.3mf) | [TDV2USB-case-bambu-studio.3mf](../hardware/case/TDV2USB-case-bambu-studio.3mf) |
-| Plain 3MF plate for other slicers | [TDV2USB-case-pins-print-plate.3mf](../hardware/case/TDV2USB-case-pins-print-plate.3mf) | [TDV2USB-case-print-plate.3mf](../hardware/case/TDV2USB-case-print-plate.3mf) |
-| Base, STL | [TDV2USB-case-base-pins.stl](../hardware/case/TDV2USB-case-base-pins.stl) | [TDV2USB-case-base.stl](../hardware/case/TDV2USB-case-base.stl) |
-| Lid, STL | [TDV2USB-case-lid-pins.stl](../hardware/case/TDV2USB-case-lid-pins.stl) | [TDV2USB-case-lid.stl](../hardware/case/TDV2USB-case-lid.stl) |
-| Assembled, STEP | [TDV2USB-case-pins.step](../hardware/case/TDV2USB-case-pins.step) | [TDV2USB-case.step](../hardware/case/TDV2USB-case.step) |
+| What | File |
+|---|---|
+| Bambu Studio project, ready to slice, two colours | [TDV2USB-case-pins-bambu-studio.3mf](../hardware/case/TDV2USB-case-pins-bambu-studio.3mf) |
+| Plain 3MF plate for other slicers | [TDV2USB-case-pins-print-plate.3mf](../hardware/case/TDV2USB-case-pins-print-plate.3mf) |
+| Base, STL | [TDV2USB-case-base-pins.stl](../hardware/case/TDV2USB-case-base-pins.stl) |
+| Lid, STL | [TDV2USB-case-lid-pins.stl](../hardware/case/TDV2USB-case-lid-pins.stl) |
+| Assembled, STEP | [TDV2USB-case-pins.step](../hardware/case/TDV2USB-case-pins.step) |
 
-For both versions: the lid inlay in the second colour,
+Also: the lid inlay in the second colour,
 [TDV2USB-case-lid-inlay.stl](../hardware/case/TDV2USB-case-lid-inlay.stl), and the FreeCAD source
 with every size a parameter, [TDV2USB-case.FCStd](../hardware/case/TDV2USB-case.FCStd).
 
