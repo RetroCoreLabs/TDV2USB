@@ -14,11 +14,13 @@
 // Wiring (LOLIN S2 Mini, through a 3.3 V / 5 V BSS138 level shifter; never wire 5 V straight to
 // an ESP32 pin):
 //   IO11 -> shifter -> RJ12 position 2, yellow, data to the keyboard
-//   IO9  <- divider <- RJ12 position 3, green,  data from the keyboard
-//          (10k from green to IO9, 20k from IO9 to GND: 5 V becomes 3.3 V, and with no keyboard
-//          the 20k pulls IO9 low, which is how an unplugged keyboard is seen. A BSS138 channel
-//          here would also work for data, but it pulls up, so unplug could not be seen.)
+//   IO9  <- shifter <- RJ12 position 3, green,  data from the keyboard, plus 1.5k from green
+//          to GND (the same as R5 on hardware/kicad/rev1). With no keyboard the 1.5k pulls the
+//          5 V side low and the BSS138 then pulls IO9 low too (about 0.4 V, worked out in
+//          docs/TDV1200-KEYBOARD.md, "Decided for rev 1"), which is how an unplugged keyboard is seen.
 //   IO7  -> shifter -> RJ12 position 5, black,  reset to the keyboard
+//          (setup() leaves it high. If the keyboard's reset is active high, as worked out in
+//          docs/TDV1200-KEYBOARD.md, high holds the keyboard in reset: then try r 0 before t.)
 //   VBUS (5 V)      -> RJ12 position 1, white;  GND -> RJ12 position 4, red
 //   IO15 = the S2 Mini's own LED: on while the keyboard has passed the test and is plugged in.
 // The same pads as hardware/kicad/rev1 uses for the S2 Mini.

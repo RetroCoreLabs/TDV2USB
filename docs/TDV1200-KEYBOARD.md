@@ -279,8 +279,9 @@ coloured wire to K1-K6. Do not expect the same order: many such cables reverse i
 
 Step 1 found one 5 V wire per direction, so this drawing applies. NOT VALIDATED: no result from it
 is written down here. It has no reset wire; the probe program's wiring adds one (IO7 through the shifter to position
-5), and puts a resistor divider instead of a shifter channel on the line from the keyboard, so that
-an unplugged keyboard reads low. Use the wiring in the head of `src/TDV1200Probe/TDV1200Probe.ino`
+5) and the same 1.5 kohm pull-down as rev 1 on the line from the keyboard, so that an unplugged
+keyboard reads low (an earlier version of this page used a 10k/20k divider instead; dropped so the
+bench matches the board, see "Decided for rev 1"). Use the wiring in the head of `src/TDV1200Probe/TDV1200Probe.ino`
 when the probe is the program on the module.
 
 ```
@@ -330,6 +331,38 @@ Drawn on 2026-12-19, before any breadboard result was written down here: rev 1, 
 
 Added since the plan: a second USB-C socket (J4) for an external 5 V supply, a power mux that picks
 between it and the module's USB 5 V, and three LEDs.
+
+### Decided for rev 1 (2026-12-22)
+
+Several sessions worked on this board. These are the choices that stand; the bench wiring follows them.
+
+**Data from the keyboard: a BSS138 channel with 1.5 kohm to GND on the 5 V side (Q3, R5, R6 10k to
+3.3 V).** Not the 10k/20k divider. Both see an unplugged keyboard as a low line; the shifter is
+already on the drawn board. Worked out, not measured:
+
+- Keyboard sends high: the TC74HC244P drives 5 V, the BSS138 is off, R6 holds IO9 at 3.3 V. The
+  chip drives 5 V / 1.5 kohm = 3.3 mA into R5, well inside what a 74HC244 output can give.
+- Keyboard sends low: the BSS138 pulls IO9 to about 0 V.
+- No keyboard: R5 pulls the 5 V side low and the BSS138 turns on. IO9 ends near
+  3.3 V x 1.5k / (10k + 1.5k) = 0.43 V, below the ESP32-S2 low limit of 0.25 x 3.3 V = 0.83 V
+  (from memory of the ESP32-S2 data sheet, not looked up), so it reads low.
+
+**Power: as drawn** (USB-C J4, the TPS2116 mux, the LEDs). The keyboard's current is still not
+measured.
+
+**Reset (black wire): R3 10k up to 5 V, Q2 BSS138 from IO7. No change to the board.** Worked out from
+the measured path, not measured: black goes through the TC74HC244P, which does not invert, then R6
+and CR1 to pin 9 (RST) of the 967100 chip (Intel D8751H). An 8051-family chip is held in reset while
+RST is high. So, if CR1 passes that way (its direction is not checked):
+
+- IO7 low: Q2 pulls black low, the keyboard runs;
+- IO7 high, or the ESP32 still starting up: R3 pulls black high, the keyboard is held in reset.
+
+That is a working circuit, as long as the firmware drives IO7 low to let the keyboard run. Being
+held in reset while the ESP32 starts does no harm. The terminal's program fits this too (GUESS,
+NOT VALIDATED: that its ACIA RTS output is wired to black at all): it keeps RTS low in normal use (reading 95h and D5h as MC6850 control words, bits 6-5: 00 RTS low, 10 RTS high; from memory of that data sheet, not looked up)
+and makes it high only briefly ("The protocol, read from the terminal's program"). The probe's
+`r 0` / `r 1` then `t` settle which level lets the keyboard answer.
 
 The board is drawn for the keyboard's own cable, plugged straight from the keyboard into the adapter:
 that cable carried +5 V and ground straight through when it was beeped ("The 90-degree PCB socket
