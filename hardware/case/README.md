@@ -17,10 +17,6 @@ them, so the case prints without supports and without bridges over the openings.
 | [TDV2USB-case.FCStd](TDV2USB-case.FCStd) | FreeCAD source. Every size is in the spreadsheet `Params` |
 | [TDV2USB-case-pins-bambu-studio.3mf](TDV2USB-case-pins-bambu-studio.3mf) | **Open this one to print it.** Bambu Studio project, ready to slice: P1S 0.4 mm, 0.2 mm layers, 3 walls, the inlay already on filament 2 |
 | [TDV2USB-case-pins-print-plate.3mf](TDV2USB-case-pins-print-plate.3mf) | The same as a plain 3MF: geometry only, no colours or settings. For other slicers |
-| [TDV2USB-case-base-pins.stl](TDV2USB-case-base-pins.stl), [TDV2USB-case-lid-pins.stl](TDV2USB-case-lid-pins.stl) | Base and lid. The lid takes the inlay `TDV2USB-case-lid-inlay.stl` |
-| [TDV2USB-case-lid-inlay.stl](TDV2USB-case-lid-inlay.stl) | The inlay (colour 2) for the lid. The lid and the inlay are already turned plate-down and aligned to each other |
-| [TDV2USB-case-pins.step](TDV2USB-case-pins.step) | Base, lid and inlay as solids, assembled |
-| [retrocore-logo-outline.json](retrocore-logo-outline.json) | The RetroCore logo outline in mm, used for the inlay |
 
 ## What it is
 
@@ -194,9 +190,12 @@ lid on filament 1 and the inlay on filament 2, and both filament slots are there
 The plain `TDV2USB-case-pins-print-plate.3mf` carries no colours or settings: Bambu Studio loads the
 geometry only. It lists the lid's two parts as `TDV2USB-case-lid-pins` (the lid) and
 `TDV2USB-case-lid-pins_2` (the inlay): add a second filament, give the `_2` part that filament, and
-set the walls to 3. With the STL files,
-import the lid STL and `TDV2USB-case-lid-inlay.stl` together and choose "load as a single object with
-multiple parts"; the inlay is then the part named after `TDV2USB-case-lid-inlay.stl`.
+set the walls to 3.
+
+STL or STEP files are not kept here (removed on 2026-12-23, so there is one file to print from and one
+source). To make them, open `TDV2USB-case.FCStd` in FreeCAD 1.1 and export the base, the lid and the
+inlay (`File > Export`); the lid and the inlay are already turned plate-down and aligned to each other.
+Import the lid and the inlay together as one object with two parts to keep the second colour.
 
 Sliced as saved (2026-12-20, Bambu Studio 2.9): valid with no warnings, no supports, both colours on
 layers 1 to 3 only, about 67 minutes and 26 g of plastic. 1.8 g of it is the second colour, nearly all
@@ -215,7 +214,7 @@ are parameters too (`logo_h`, `brand_size`, `title_size`, `label_size` and the `
 | Walls | 3 |
 | Infill | 15-20 % |
 | Supports | None. No opening is bridged: all three are slots open to the rim of the base, closed by the lid |
-| Orientation | Base on its floor; lid on its top face (as in all the 3MF files and the lid STLs) |
+| Orientation | Base on its floor; lid on its top face (as in both 3MF files) |
 
 ## Fit check
 

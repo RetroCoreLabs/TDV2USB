@@ -38,7 +38,7 @@ The board and the case are drawn and checked but not made yet: see [Status](#sta
 
 | You want to | Go to |
 |---|---|
-| **Print the case** | [TDV2USB-case-pins-bambu-studio.3mf](hardware/case/TDV2USB-case-pins-bambu-studio.3mf): Bambu Studio project, two colours, ready to slice, no screws needed. STL, STEP and FreeCAD files, print settings and how the lid goes on: [hardware/case](hardware/case/README.md) |
+| **Print the case** | [TDV2USB-case-pins-bambu-studio.3mf](hardware/case/TDV2USB-case-pins-bambu-studio.3mf): Bambu Studio project, two colours, ready to slice, no screws needed. The plain 3MF for other slicers, the FreeCAD source, print settings and how the lid goes on: [hardware/case](hardware/case/README.md) |
 | **Order the board** | [TDV2USB-gerbers.zip](hardware/kicad/rev1/TDV2USB-manufacturing/TDV2USB-gerbers.zip), [bom-jlcpcb.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom-jlcpcb.csv) and [positions.csv](hardware/kicad/rev1/TDV2USB-manufacturing/positions.csv) for JLCPCB. Order settings and what to check before paying: [TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
 | **See where each part goes** | [Interactive BOM](https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html) |
 | **Read the parts list** | [bom.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom.csv), with manufacturer and part number |

@@ -50,13 +50,7 @@ second colour. No opening is bridged: the socket openings are slots in the base,
 |---|---|
 | Bambu Studio project, ready to slice, two colours | [TDV2USB-case-pins-bambu-studio.3mf](../hardware/case/TDV2USB-case-pins-bambu-studio.3mf) |
 | Plain 3MF plate for other slicers | [TDV2USB-case-pins-print-plate.3mf](../hardware/case/TDV2USB-case-pins-print-plate.3mf) |
-| Base, STL | [TDV2USB-case-base-pins.stl](../hardware/case/TDV2USB-case-base-pins.stl) |
-| Lid, STL | [TDV2USB-case-lid-pins.stl](../hardware/case/TDV2USB-case-lid-pins.stl) |
-| Assembled, STEP | [TDV2USB-case-pins.step](../hardware/case/TDV2USB-case-pins.step) |
-
-Also: the lid inlay in the second colour,
-[TDV2USB-case-lid-inlay.stl](../hardware/case/TDV2USB-case-lid-inlay.stl), and the FreeCAD source
-with every size a parameter, [TDV2USB-case.FCStd](../hardware/case/TDV2USB-case.FCStd).
+| FreeCAD source, every size a parameter (export STL or STEP from it) | [TDV2USB-case.FCStd](../hardware/case/TDV2USB-case.FCStd) |
 
 Read with it: [the case](../hardware/case/README.md), with sizes, print settings, how to close
 and open the lid, and the fit check.
