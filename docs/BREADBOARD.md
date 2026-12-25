@@ -38,10 +38,9 @@ Every point below is still open. Write each answer in the results table at the e
 4. Whether the keyboard answers the terminal's power-up test (01, 11, 10) at 2400 baud, 8N1.
 5. The codes the keys send, and what the bytes to the keyboard do (lamps, beep).
 
-**Use the probe, not the adapter firmware.** `src/TDV2USB` is written for the TDV 2200 S keyboard: it
-neither drives the reset wire nor knows the TDV 1200 protocol. With the reset wire held high by the
-shifter, the keyboard would probably stay silent. The probe, `src/TDV1200Probe`, drives every wire by hand
-from the PC and logs every byte. The TDV 1200 firmware is written from the results of this test.
+**The test is run with the probe program.** There is no adapter firmware yet. The probe,
+`src/TDV1200Probe`, drives every wire by hand from the PC and logs every byte. The adapter firmware is
+written from the results of this test.
 
 ## Parts
 

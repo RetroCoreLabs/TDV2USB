@@ -9,7 +9,7 @@
 # repository root, so this file sits in a subfolder and the site must be built OUTSIDE the checkout:
 #   mkdocs build --strict -f docs-site/mkdocs.yml -d <folder outside the repository>
 site_name: TDV2USB
-site_description: Adapter board that makes a Tandberg TDV 1200 or TDV 2200 S terminal keyboard a USB keyboard
+site_description: Adapter board that makes the Tandberg TDV 1200 terminal keyboard (RJ12 plug) a USB keyboard
 site_url: https://retrocorelabs.github.io/TDV2USB/
 repo_url: https://github.com/RetroCoreLabs/TDV2USB
 repo_name: RetroCoreLabs/TDV2USB
@@ -86,7 +86,7 @@ exclude_docs: |
   .vscode/
   build/
   docs-site/
-  # firmware and test sources
+  # program sources
   src/
   # the KiCad project: only what a reader downloads is on the site
   /hardware/kicad/rev1/*
@@ -95,8 +95,6 @@ exclude_docs: |
   !/hardware/kicad/rev1/TDV2USB.step
   /hardware/kicad/rev1/TDV2USB-manufacturing/gerbers/
   /hardware/kicad/tools/
-  # the scan of Tandberg's schematic is not ours to republish; links to it go to GitHub
-  /docs/reference/
   # manufacturers' datasheets, kept beside the project but not ours to republish
   /hardware/datasheets/
   /LICENSE

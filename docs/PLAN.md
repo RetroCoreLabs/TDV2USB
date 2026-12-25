@@ -16,13 +16,14 @@ rev 1 board, whose files are ready (step 2). Neither waits for the other.
    on the socket before a keyboard is plugged in, and go through "Not verified" in that file.
 3. Print the case, base first, and try the board in it: [hardware/case/README.md](../hardware/case/README.md).
 4. Firmware and key map for the TDV 1200, from what step 1 finds. The KBD LED is on another pin on the
-   board than in the probe program (see "Module pins" in the hardware README).
-5. Firmware on the real board: the PC sees the keyboard and the serial port with the names in
-   [FIRMWARE.md](FIRMWARE.md#the-serial-port).
+   board than in the probe program (see "Module pins" in the hardware README). The first firmware in
+   this repository was written for the TDV 2200 S keyboard, which TDV2USB is not for, and was removed
+   with its key map test and documents. Its USB side may be worth reading again: a USB keyboard and a
+   USB serial port at once, found by USB name, special keys silent until a program switches them on.
+   It is in the git history, last in commit f08a78b (`src/TDV2USB`, `docs/FIRMWARE.md`).
+5. Firmware on the real board: the PC sees the keyboard and the serial port by their USB names.
 6. RetroTerm and ndterm find the adapter by its port name and switch the special keys on.
 7. Own USB product number: [USB-NUMBER.md](USB-NUMBER.md).
-8. The TDV 2200 S keyboard: its RJ plug is still not measured ([MEASURE-FIRST.md](MEASURE-FIRST.md)),
-   and the circuit in [HARDWARE.md](HARDWARE.md) has no board.
 
 ## Done
 

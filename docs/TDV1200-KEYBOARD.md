@@ -13,8 +13,8 @@ back edge, beside one of the feet.
 
 Ronny has a TDV 1200 terminal with this RJ12 keyboard, and a TDV 2200 whose keyboard plug is not
 checked yet. ND 246 is the name of a TDV 2200/9S *terminal* (Wikipedia, Deskthority), whose keyboard
-has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug. The circuit in [HARDWARE.md](HARDWARE.md) and
-the firmware so far are for the TDV 2200 S keyboard. **Do not connect a TDV 1200 keyboard to them.**
+has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug, and
+everything in this repository is for that keyboard only.
 
 What exists for this keyboard, 2026-12-20:
 
@@ -183,7 +183,7 @@ Read on 2026-12-19 from the TDV 1200 terminal ROM 967200 in Ghidra (program `/TD
 RetroGhidra project). Addresses are in that program. "Read" means the instructions were read;
 "guess" means not proven. Chip register meanings are from memory, not checked against a data sheet.
 
-**This is not the TDV 2200 scheme.** The 2200 command list in [FIRMWARE.md](FIRMWARE.md) does not apply.
+**This is not the TDV 2200 scheme.** The TDV 2200 keyboard's command list does not apply.
 
 **The line.** The keyboard line is the serial chip at ports 80h (control/status) and 81h (data). The
 port is read; that it is the keyboard is a strong guess (its traffic is a self-test, lamp pairs and key
@@ -290,9 +290,8 @@ Two things from the earlier version of this section still hold:
 - The TXS0108E from the HDLCGW breadboard may work too, but it is picky about extra resistors and
   capacitors on the wire, and the terminal end has both. The BSS138 module is the one to use.
 
-The adapter firmware `src/TDV2USB` is for the TDV 2200 S keyboard. It does not drive the reset wire and
-does not know this keyboard's protocol, so it is not used for this test (an earlier version of this page
-said it could be).
+There is no adapter firmware for this keyboard yet. The probe program is what runs in this test, and
+the adapter firmware is written from what it finds.
 
 ## Step 3: the real board
 

@@ -4,11 +4,10 @@
 
 | # | Requirement | Needed for | How to check |
 |---|---|---|---|
-| 1 | arduino-cli with the ESP32 core 3.3.12 | the firmware | `arduino-cli core list` |
-| 2 | CMake 3.16 or newer and a C11 compiler | the key map test | `cmake --version` |
-| 3 | Python 3 | the document check and the documentation site | `python --version` |
+| 1 | arduino-cli with the ESP32 core 3.3.12 | the probe program | `arduino-cli core list` |
+| 2 | Python 3 | the document check and the documentation site | `python --version` |
 
-The commands are in [docs/FIRMWARE.md](../docs/FIRMWARE.md#build-and-test).
+The commands are in the [README](../README.md#building-from-source).
 
 ## Documentation site
 
@@ -32,11 +31,11 @@ On Windows the two programs are in `..\tdv2usb-site-venv\Scripts\`.
 
 ## What the code is expected to look like
 
- - C11. Keyboard logic goes in the C files; `TDV2USB.ino` only joins them to the Arduino USB classes.
+ - C11. Keyboard logic goes in C files; the `.ino` file only joins them to the Arduino USB classes.
  - Four spaces, braces on their own line, 100 columns, plain ASCII.
  - Functions are named `module_verb` and documented in the header.
- - No warnings with the flags in `src/tests/CMakeLists.txt`.
- - A new or changed key code gets a check in `src/tests/test_keymap.c`.
+ - No warnings with `arduino-cli compile --warnings all`.
+ - A new or changed key code gets a unit test.
  - Keep the comments that name a source: a ROM address, a manual page, a measurement.
 
 ## Facts about the hardware
@@ -48,9 +47,9 @@ guess, write that it is. A wrong pin can destroy a keyboard that cannot be repla
 
  1. Branch off `master`.
  2. One change per commit. Say what changed and why, in plain words.
- 3. Run the test, build for both modules, and run `python src/tools/check-docs.py`. After a change
-    to a document, build the documentation site as above.
- 4. Say in the pull request what you checked and how: "Ctrl+F2 read from a 965313-1 keyboard, test
-    added" rather than "works".
+ 3. Build for both modules, and run `python src/tools/check-docs.py`. After a change to a document,
+    build the documentation site as above.
+ 4. Say in the pull request what you checked and how: "reset level measured on a 967003 revision 3
+    keyboard" rather than "works".
 
 By contributing you agree that your work is under the MIT licence in [LICENSE](../LICENSE).

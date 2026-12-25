@@ -1,4 +1,4 @@
-# Checks the documents, runs the key map test, and builds the firmware for both modules.
+# Checks the documents and builds the TDV 1200 keyboard probe for both modules.
 # Same tools as the local build: Arduino ESP32 core 3.3.12.
 name: build
 
@@ -20,22 +20,14 @@ jobs:
       - name: Check the documents
         run: python3 src/tools/check-docs.py
 
-      - name: Build and run the key map test
-        run: |
-          cmake -S src/tests -B build/tests -DHOUSE_WERROR=ON
-          cmake --build build/tests
-          ctest --test-dir build/tests --output-on-failure --no-tests=error
-
-  firmware:
+  probe:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         include:
           - name: s2-mini
-            board: esp32:esp32:esp32s2
             probe: esp32:esp32:lolin_s2_mini
           - name: s3-mini
-            board: esp32:esp32:lolin_s3_mini:USBMode=default
             probe: esp32:esp32:lolin_s3_mini:CDCOnBoot=cdc
     steps:
       - uses: actions/checkout@v7
@@ -51,18 +43,7 @@ jobs:
           arduino-cli core update-index --additional-urls "$URL"
           arduino-cli core install esp32:esp32@3.3.12 --additional-urls "$URL"
 
-      - name: Build
-        run: |
-          arduino-cli compile --fqbn "${{ matrix.board }}" --warnings all \
-            --build-path "$PWD/build/firmware" src/TDV2USB
-
       - name: Build the TDV 1200 keyboard probe
         run: |
           arduino-cli compile --fqbn "${{ matrix.probe }}" --warnings all \
             --build-path "$PWD/build/probe" src/TDV1200Probe
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TDV2USB-${{ matrix.name }}
-          path: build/firmware/TDV2USB.ino*.bin
-          if-no-files-found: error

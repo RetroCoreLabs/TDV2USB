@@ -190,9 +190,8 @@ resistor ([BREADBOARD.md](BREADBOARD.md#wiring)).
 **The S3 Mini's LED never lights.**
 It lights only when watching is on (with the 1.5 kohm) and the test has passed. It needs the ESP32 core 3.x.
 
-**Can I use the TDV2USB adapter firmware for this?**
-No. `src/TDV2USB` is for the TDV 2200 S keyboard: it does not drive the reset wire and does not know this
-keyboard's protocol.
+**Is there adapter firmware I can use for this instead?**
+No. It is not written yet: it will be written from what this test finds.
 
 **Can I use an S2 Mini?**
 Yes: IO9 instead of IO13, IO7 instead of IO12, board "LOLIN S2 Mini". Everything else is the same.

@@ -65,4 +65,3 @@ pinout of the RJ12 socket, and what is known of the protocol.
 ## More
 
 - [What is done and what is left](PLAN.md).
-- [The firmware](FIRMWARE.md) and its key map.

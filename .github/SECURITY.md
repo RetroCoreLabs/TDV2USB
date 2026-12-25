@@ -24,11 +24,12 @@ same advisory.
 
 The adapter is a USB keyboard, so it can type on the PC it is plugged into. In scope:
 
- - bytes on the keyboard line (`src/TDV2USB/tdv_line.c`, `tdv_decoder.c`) that crash the firmware
-   or make it type something the keyboard did not send;
+ - bytes on the keyboard line that crash the firmware or make it type something the keyboard did
+   not send;
  - bytes a PC program sends to the USB serial port that do anything other than reach the keyboard.
 
-The firmware has no Wi-Fi, no network port and no file handling.
+The adapter firmware is not written yet. The program in the repository today, `src/TDV1200Probe`,
+is a bench tool: it uses no Wi-Fi, no network port and no file handling.
 
 ## What is not in scope
 

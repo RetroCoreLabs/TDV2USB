@@ -5,8 +5,7 @@ A small two-layer board (**36 x 54 mm**) that connects a **Tandberg TDV 1200 key
 also has Wi-Fi; no firmware in this repository uses it.
 
 **State, 2026-12-20:** drawn and checked in KiCad, files for JLCPCB made, not built. The adapter
-firmware for this board is not written: `src/TDV2USB` is for the TDV 2200 S keyboard, and
-`src/TDV1200Probe` is a bench tool for finding out this keyboard's protocol
+firmware for this board is not written; `src/TDV1200Probe` is a bench tool for finding out this keyboard's protocol
 ([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)).
 
 ![TDV2USB rev 1, top](../docs/images/tdv2usb-pcb-top.png)
