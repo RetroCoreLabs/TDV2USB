@@ -97,10 +97,30 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 - **Parts under the module:** U2, C1-C4, R9, R10, R13 and R14 sit under the module's right end, in the
   2.5 mm gap the header plastic leaves. The tallest is 1.25 mm (the 22 uF 0805 capacitors). This assumes
   the module's underside is flat (the LOLIN S2/S3 Mini have parts on the top only); check yours.
-- Module antenna end: no copper on either layer under it (keep-out zone).
+- Module antenna end: no copper on either layer under it (rule area "Antenna keep-out", 8 x 33 mm,
+  both layers, no tracks, vias or pour; checked 2026-12-26: no copper inside). See "Antenna" below.
 - **Nothing but ground on the top layer under the J4 shell.** The USB-C socket's metal shell sits on
   the board, so the +5V LED feed and CC1 run on the back layer there, and the signal pads start
   0.35 mm behind the shell's rear edge.
+
+### Antenna
+
+Checked 2026-12-26. No firmware in this repository uses Wi-Fi, so rev 1 is ordered as it is.
+
+- **Which end.** The LOLIN S2 Mini and S3 Mini both have a PCB trace antenna on the short end
+  opposite their USB-C, between the module's two mounting holes, next to the EN pin (A1). Same size
+  (34.3 x 25.4 mm), same end on both modules ([S2 Mini](https://www.wemos.cc/en/latest/s2/s2_mini.html),
+  [S3 Mini](https://www.wemos.cc/en/latest/s3/s3_mini.html)). On this board the module's USB-C is at the
+  right edge, so the antenna is at the left end of U1, over the keep-out.
+- **Size.** The keep-out runs from the board edge to 6.5 mm in under the module, across its full width.
+  The S3 Mini's antenna reaches about 4-4.5 mm in from the module's end (scaled from the WEMOS photo,
+  not from a drawing), so about 2 mm to spare.
+- **Against Espressif's guideline** ([ESP32-S2 PCB layout](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s2/pcb-layout-design.html)):
+  not met. Espressif wants the antenna outside the base board, or the board cut away under it, and
+  15 mm free of copper, tracks and parts all round. Here the antenna sits over the board (FR-4 under
+  it, the module 2.5 mm above), with only 1.5 mm of board past the module's end. The RJ12 J1 starts
+  0.3 mm from the module's side near the antenna end. The corner hole H1 (unplated, but it takes a
+  printed pin or an M3 screw) is about 8 mm away.
 
 ## Checks done
 
@@ -138,6 +158,20 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
 4. **The module's underside** is clear of the parts below it (see "Layout").
 5. **Reset polarity and length**, and the baud rate (2400 is read from the terminal ROM, not measured):
    see the measuring steps in [TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md).
+
+## For rev 2
+
+Only needed if the firmware will use Wi-Fi.
+
+1. **Antenna over the edge.** Move U1 (or make the board shorter at that end) so the module's antenna
+   end, at least the first 6.5 mm, hangs past the board edge. Second choice: cut the board away under
+   the antenna (routed slot), not only a copper keep-out.
+2. **Keep metal away from the antenna end.** Move J1 (RJ12) away from the module's antenna corner, and
+   never put a metal screw in H1, aiming at Espressif's 15 mm where the 36 mm width allows.
+3. **Case.** Keep the printed case free of metal (inserts, screws) near the antenna end, and check that
+   the case wall in front of the antenna stays plastic only.
+4. **Measure first.** Before changing the board, measure Wi-Fi signal strength (RSSI) with rev 1 in its
+   case next to the module loose on a bench; change the layout only if rev 1 is clearly worse.
 
 ## Assembly
 
