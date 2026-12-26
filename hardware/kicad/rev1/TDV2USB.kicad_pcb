@@ -7,6 +7,12 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "TDV2USB - Tandberg TDV 1200 keyboard to USB adapter")
+		(date "2026-12")
+		(rev "1")
+		(company "RetroCoreLabs")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
