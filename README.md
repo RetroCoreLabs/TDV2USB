@@ -160,4 +160,9 @@ board, are the most useful thing you can send. See [CONTRIBUTING.md](.github/CON
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE). Copyright Ronny Hansen, 2026. Third-party files keep their own
+licences: the RJ12 and USB-C 3D models in `hardware/kicad/rev1/TDV2USB.3dshapes/`
+(`RJ12_EVERCOM_5301-6P6C_C3097716.step`, `USB_C_SHOUHAN_TYPE-C-6P_C456012.step`) are the LCSC/EasyEDA
+models of those parts, and the interactive BOM page `docs/hardware/tdv2usb-rev1-ibom.html` is made by
+InteractiveHtmlBom and keeps the licence notices of the scripts inside it. The LOLIN S2 Mini model
+in the same folder was drawn for this project.
