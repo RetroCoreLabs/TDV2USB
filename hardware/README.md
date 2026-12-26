@@ -8,6 +8,14 @@ also has Wi-Fi; no firmware in this repository uses it.
 firmware for this board is not written; `src/TDV1200Probe` is a bench tool for finding out this keyboard's protocol
 ([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)).
 
+**github.io:** the documents of the repository are published at
+<https://retrocorelabs.github.io/TDV2USB/> by `.github/workflows/docs.yml` on every push to `master`
+(MkDocs, set up in `docs-site/`). The interactive BOM is at
+<https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html>; the files for JLCPCB
+(gerbers, BOM, placement) are listed in the
+[manufacturing README](kicad/rev1/TDV2USB-manufacturing/README.md), and every file to download in
+[FILES.md](../docs/FILES.md).
+
 ![TDV2USB rev 1, top](../docs/images/tdv2usb-pcb-top.png)
 ![TDV2USB rev 1, bottom](../docs/images/tdv2usb-pcb-bottom.png)
 ![TDV2USB rev 1, 3D, USB side](../docs/images/tdv2usb-pcb-3d.png)
