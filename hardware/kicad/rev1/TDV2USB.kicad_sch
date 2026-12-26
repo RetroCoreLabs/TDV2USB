@@ -3,6 +3,12 @@
 	(generator "vector")
 	(uuid "499a1c1d-779c-44b3-b58c-e75f2ea715c7")
 	(paper "A4")
+	(title_block
+		(title "TDV2USB - Tandberg TDV 1200 keyboard to USB adapter")
+		(date "2026-12")
+		(rev "1")
+		(company "RetroCoreLabs")
+	)
 	(lib_symbols
 		(symbol "Connector:6P6C"
 			(pin_names
