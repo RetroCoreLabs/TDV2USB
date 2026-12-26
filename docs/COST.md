@@ -1,15 +1,21 @@
 # What a TDV2USB costs to make
 
-An estimate made on 2026-12-20 for **five boards** from JLCPCB (its smallest order), with JLCPCB
-fitting the parts. All sums are US dollars. Nothing has been ordered yet, so none of this is a
-quote or an invoice.
+## JLCPCB's quote (2026-12-26)
+
+JLCPCB's order page on 2026-12-26 for **five boards**, **purple** solder mask, with JLCPCB fitting the
+parts in the BOM (everything except the module U1). All sums are US dollars. Shipping, customs and tax
+are not included.
 
 | What | 5 boards | Per board |
 |---|---|---|
-| Bare boards, 36 x 54 mm, 2 layers | from 2.00 | from 0.40 |
-| Assembly and parts, every part fitted by JLCPCB | 33.18 | 6.64 |
-| **Boards, assembled** | **about 35** | **about 7** |
-| The same with J1 (RJ12) and J4 (USB-C) left out, to solder yourself | about 24 | about 4.8 |
+| Bare boards, 36 x 54 mm, 2 layers, purple | 4.00 | 0.80 |
+| Assembly and parts (PCBA) | 29.40 | 5.88 |
+| **Boards, assembled** | **33.40** | **6.68** |
+
+The line-by-line split of the PCBA price was not recorded. The estimate further down (made before the
+quote, from JLCPCB's published Economic PCBA fees) shows where the money goes; it came to 33.18 for
+assembly and parts. Leaving J1 (RJ12) and J4 (USB-C) out to solder yourself was estimated to save
+about 9 for five boards.
 
 To finish one adapter you add, per board:
 
@@ -19,10 +25,12 @@ To finish one adapter you add, per board:
 | The printed case | About 26 g of PLA and 67 minutes on a P1S (sliced, [case README](../hardware/case/README.md)): under 1 at 20 to 25 per kg of filament |
 | J1 and J4, if you left them out above | 0.10 and 0.04 at the price list used here, from another seller |
 
-So one finished adapter, board, module and case, comes to roughly **10 to 18 dollars** in a batch of
-five, before shipping and tax.
+So one finished adapter, board (6.68), module and case, comes to roughly **10 to 18 dollars** in a
+batch of five, before shipping and tax.
 
-## The sum for five boards
+## The estimate made before the quote (2026-12-20)
+
+### The estimate, line by line
 
 Board: 36.0 x 54.0 mm, 2 layers, 1.6 mm thick.
 Order: 5 boards, Economic PCBA, every part in the BOM with an LCSC number fitted.

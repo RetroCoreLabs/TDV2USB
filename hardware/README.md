@@ -20,7 +20,7 @@ firmware for this board is not written; `src/TDV1200Probe` is a bench tool for f
 | Board STEP (for the case) | [kicad/rev1/TDV2USB.step](kicad/rev1/TDV2USB.step) |
 | Design rules report (KiCad 9, 2026-12-20) | [kicad/rev1/TDV2USB-drc.json](kicad/rev1/TDV2USB-drc.json) |
 | JLCPCB files (gerbers, BOM, placement) | [kicad/rev1/TDV2USB-manufacturing](kicad/rev1/TDV2USB-manufacturing/README.md) |
-| Estimated cost of a batch of five | [docs/COST.md](../docs/COST.md) |
+| Cost of a batch of five (JLCPCB quote: 33.40 USD) | [docs/COST.md](../docs/COST.md) |
 | The same files on one page, with the case files | [docs/FILES.md](../docs/FILES.md) |
 | How the placement file is made and checked against JLCPCB's footprints | [docs/JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |

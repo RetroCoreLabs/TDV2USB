@@ -37,7 +37,7 @@ Read with it:
   JLCPCB's placement preview before paying.
 - [The board](../hardware/README.md): circuit, power, module pins, checks done, what to verify
   before soldering.
-- [What it costs to make](COST.md): an estimate for five boards.
+- [What it costs to make](COST.md): JLCPCB's quote for five boards, 33.40 USD (PCB 4.00 + PCBA 29.40).
 
 ## The case
 

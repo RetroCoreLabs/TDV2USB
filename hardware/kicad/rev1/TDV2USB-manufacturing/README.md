@@ -22,7 +22,8 @@ file are the same. Upload the zip that is here now.
 - **U1 (LOLIN S2/S3 Mini) has no LCSC number**: leave it unselected; you solder it yourself.
 - **U2 TPS2116 (C3235557) is an extended part** (one extended-part fee). Check the flags JLCPCB shows
   for the rest: the parts-list copy used for the cost estimate on 2026-12-20 marks Q1-Q3 (C40912), J1
-  and J4 as extended too, which makes four fees, not one. The estimate: [docs/COST.md](../../../../docs/COST.md).
+  and J4 as extended too, which makes four fees, not one. JLCPCB's quote on 2026-12-26: PCB 4.00 + PCBA 29.40 = 33.40 USD for five, purple
+  ([docs/COST.md](../../../../docs/COST.md)).
 - J1 (RJ12) is through-hole and J4 (USB-C) has through-hole shell legs: JLCPCB charges extra for
   through-hole parts. Leaving them out and soldering them yourself is cheaper.
 - JP1 (solder jumper) and the mounting holes are not in the BOM on purpose.
