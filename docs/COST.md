@@ -1,7 +1,7 @@
 # What a TDV2USB costs to make
 
-JLCPCB's own quote for **five boards** with the parts fitted, read from its order page on
-2026-12-26: the price of the bare boards, every assembly fee and the price of every part.
+JLCPCB's own quote for **five boards** with the parts fitted, from its order page in
+December 2026: the price of the bare boards, every assembly fee and the price of every part.
 All sums are US dollars, for five boards unless a column says per board.
 
 > [!NOTE]
@@ -24,7 +24,7 @@ Build time quoted: PCB 24 hours, assembly 2-3 days, no extra charge.
 | Per adapter | USD |
 |---|---:|
 | Assembled board (above) | 6.68 |
-| LOLIN S2 Mini or S3 Mini (JLCPCB does not sell or fit it) | about 2-5 (S2) or 5-10 (S3), prices seen 2026-12-20 |
+| LOLIN S2 Mini or S3 Mini (JLCPCB does not sell or fit it) | about 2-5 (S2) or 5-10 (S3), December 2026 |
 | Printed case: about 26 g of PLA, 67 minutes on a P1S ([case README](../hardware/case/README.md)) | under 1 |
 | **One finished adapter** | **about 10 to 18** |
 
@@ -114,78 +114,9 @@ BOM step). Buy it and solder it yourself.
 - The LOLIN module and the printed case (see "A finished adapter").
 - Prices move. This is JLCPCB's quote on the day, not an invoice: the order page has the last word.
 
-<details markdown="1">
-<summary>The estimate made before the quote (2026-12-20)</summary>
+## Estimating another order
 
-Made from JLCPCB's published Economic PCBA fees and a copy of its parts list, before the board was
-quoted. It came to 33.18 for assembly and parts; the quote is 29.40.
-
-Board: 36.0 x 54.0 mm, 2 layers, 1.6 mm thick.
-Order: 5 boards, Economic PCBA, every part in the BOM with an LCSC number fitted.
-
-| Item | USD for 5 boards |
-|---|---|
-| Setup | 8.18 |
-| Stencil | 1.53 |
-| Surface-mount joints, 63 per board | 0.50 |
-| Through-hole joints by hand, 10 per board, and the labour fee | 4.40 |
-| Extended parts, 4 different | 12.28 |
-| Parts, 1.26 per board | 6.29 |
-| **Assembly and parts, without the bare boards** | **33.18** |
-| The same per board | 6.64 |
-
-Leaving J1 and J4 out removes the through-hole fee and two extended-part fees:
-
-| Item | USD for 5 boards |
-|---|---|
-| Setup | 8.18 |
-| Stencil | 1.53 |
-| Surface-mount joints, 57 per board | 0.46 |
-| Through-hole joints by hand, 0 per board, and the labour fee | 0.00 |
-| Extended parts, 2 different | 6.14 |
-| Parts, 1.12 per board | 5.60 |
-| **Assembly and parts, without the bare boards** | **21.91** |
-| The same per board | 4.38 |
-
-#### Parts in the estimate
-
-| Part | LCSC | Per board | Unit USD | Kind |
-|---|---|---|---|---|
-| 22uF | C45783 | 2 | 0.2384 | basic |
-| TPS2116 | C3235557 | 1 | 0.3770 | extended |
-| BSS138 | C40912 | 3 | 0.0445 | extended |
-| RJ12 6P6C | C3097716 | 1 | 0.0979 | extended |
-| USB-C 5V in | C456012 | 1 | 0.0391 | extended |
-| 100nF | C49678 | 2 | 0.0189 | basic |
-| 10k | C17414 | 6 | 0.0034 | basic |
-| green 5V | C2297 | 1 | 0.0164 | basic |
-| yellow KBD | C2296 | 1 | 0.0147 | basic |
-| red EXT | C84256 | 1 | 0.0135 | basic |
-| 5.1k | C27834 | 2 | 0.0056 | basic |
-| 1k | C17513 | 2 | 0.0035 | basic |
-| 330 | C17630 | 1 | 0.0050 | basic |
-| 33k | C17633 | 1 | 0.0039 | basic |
-| 1.5k | C4310 | 1 | 0.0031 | basic |
-| LOLIN S2 Mini or S3 Mini | none | 1 | not priced | not fitted by JLCPCB |
-
-The price list marks Q1-Q3 (C40912), J1, J4 and U2 as extended parts, each with its 3.07 fee. That is
-most of the assembly cost: a basic part for Q1-Q3 would save one fee.
-
-#### How the estimate was made
-
-- **Fees** are JLCPCB's published Economic PCBA fees, from its help article
-  [PCB Assembly Cost: What Does the Price Include?](https://jlcpcb.com/help/article/pcb-assembly-price)
-  as last updated 2026-10-22: setup 8.18, stencil 1.53, 0.0016 per surface-mount joint, 0.0164 per
-  hand-soldered through-hole joint plus 3.58 labour per order, 3.07 for each different extended
-  part.
-- **Joints** are counted from the board file: the pads of the parts in the BOM.
-- **Part prices** and the basic / preferred / extended flags are from
-  [jlcsearch.tscircuit.com](https://jlcsearch.tscircuit.com), a third party's copy of JLCPCB's parts
-  list, read on 2026-12-20, at the price step for five boards' worth of each part.
-- **Bare boards** are not in JLCPCB's published tables. JLCPCB advertises "from $2.00" for five
-  boards of 1 to 4 layers up to 100 x 100 mm
-  ([jlcpcb.com/ads/pcb-prototype](https://jlcpcb.com/ads/pcb-prototype)); anything else is priced
-  only in its quote form.
-- The sum was made with `hardware/kicad/tools/jlcpcb_cost_estimate.py`.
-
-</details>
+`hardware/kicad/tools/jlcpcb_cost_estimate.py` adds up JLCPCB's published Economic PCBA fees
+([PCB Assembly Cost: What Does the Price Include?](https://jlcpcb.com/help/article/pcb-assembly-price))
+and the part prices for a board file and a BOM, for any number of boards. It is an estimate: for
+this board it came to 33.18 for assembly and parts, where JLCPCB's quote was 29.40.

@@ -4,10 +4,6 @@ Made with KiCad 9.0 from `TDV2USB.kicad_pcb`. The zones were filled in KiCad and
 reported 0 errors, 0 warnings, 0 unconnected items and no schematic/board differences
 (`design-rules-check.json`).
 
-The gerbers were made again on 2026-12-20, after a diode symbol was added to the top silkscreen under
-each LED. Only the top silkscreen layer differs from the files of 2026-12-19; the BOM and the placement
-file are the same. Upload the zip that is here now.
-
 | File | Upload where |
 |---|---|
 | `TDV2USB-gerbers.zip` | "Add gerber file" (copper, mask, paste, silkscreen, outline and Excellon drill in mm) |
@@ -20,9 +16,9 @@ file are the same. Upload the zip that is here now.
 - 2 layers, **36 x 54 mm**, FR-4, 1.6 mm, 1 oz copper. Any solder-mask colour. HASL or ENIG.
 - Assembly: top side only. Economic PCBA is enough.
 - **U1 (LOLIN S2/S3 Mini) has no LCSC number**: leave it unselected; you solder it yourself.
-- **U2 TPS2116 (C3235557) is an extended part** (one extended-part fee). Check the flags JLCPCB shows
-  for the rest: the parts-list copy used for the cost estimate on 2026-12-20 marks Q1-Q3 (C40912), J1
-  and J4 as extended too, which makes four fees, not one. JLCPCB's quote on 2026-12-26: PCB 4.00 + PCBA 29.40 = 33.40 USD for five, purple
+- **U2 TPS2116 (C3235557) is an extended part** (one extended-part fee). In JLCPCB's
+  quote of December 2026, Q1-Q3 (C40912), J1 and J4 were extended parts too, which makes four fees.
+  That quote: PCB 4.00 + PCBA 29.40 = 33.40 USD for five boards with a purple solder mask
   ([docs/COST.md](../../../../docs/COST.md)).
 - J1 (RJ12) is through-hole and J4 (USB-C) has through-hole shell legs: JLCPCB charges extra for
   through-hole parts. Leaving them out and soldering them yourself is cheaper.
@@ -44,7 +40,7 @@ board's pads and holes; every pad lands within 0.3 mm):
 Without them JLCPCB's preview shows both connectors, the transistors and U2 turned off their pads.
 The resistors, capacitors and LEDs need no correction. Still check every part below in the preview.
 
-The check to run before this file is changed or handed over again:
+The check to run after the placement file is changed:
 [jlcpcb_placement_check.py](../../tools/jlcpcb_placement_check.py).
 
 | Part | Look for |
@@ -55,5 +51,5 @@ The check to run before this file is changed or handed over again:
 | J4 (USB-C) | Mouth at the board's right edge. The footprint's origin is at the board edge, 4.5 mm from the pad centre, so check it sits on its pads |
 | J1 (RJ12) | Through-hole: placed by the middle of its pads; mouth at the board's left edge |
 
-Parts and stock were checked in JLCPCB's catalogue on 2026-12-19; confirm stock on each LCSC listing
-when ordering.
+Every part was in JLCPCB's catalogue in December 2026; confirm stock on each LCSC listing when
+ordering.

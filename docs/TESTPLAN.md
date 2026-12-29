@@ -4,9 +4,9 @@ From an empty desk to a keyboard that answers the ESP32: what to install, how to
 test the code before any keyboard wire is connected, then the keyboard itself. Every test has a number,
 what to do, and what counts as a pass. Write the results in the sheet at the end.
 
-**State, 2026-12-22: written, not yet run.** The probe program builds for the S3 Mini and the S2 Mini
-(Arduino ESP32 core 3.3.12, no warnings). The check script `src/tools/probe_check.py` was tried only
-against a simulated probe, not a real module.
+The probe program builds for the S3 Mini and the S2 Mini with the Arduino ESP32 core 3.3.12. No
+result of this plan with a real keyboard is recorded yet: the expected values below come from the
+circuit and from the terminal's program, not from a run.
 
 | Phase | What | Needs | About |
 |---|---|---|---|
@@ -108,7 +108,7 @@ If D-04 fails at both levels: the FAQ, "The power-up test never passes".
 
 ## Results sheet
 
-Copy into [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md) with the date when done. Attach the log files.
+Fill it in as you go, and keep the log files with it.
 
 | Test | Result | Value / notes |
 |---|---|---|

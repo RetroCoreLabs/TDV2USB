@@ -68,7 +68,7 @@ everything to download in one place.
 | **Order the board** | [TDV2USB-gerbers.zip](hardware/kicad/rev1/TDV2USB-manufacturing/TDV2USB-gerbers.zip), [bom-jlcpcb.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom-jlcpcb.csv) and [positions.csv](hardware/kicad/rev1/TDV2USB-manufacturing/positions.csv) for JLCPCB. Order settings and what to check before paying: [TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) |
 | **See where each part goes** | [Interactive BOM](https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html) |
 | **Read the parts list** | [bom.csv](hardware/kicad/rev1/TDV2USB-manufacturing/bom.csv), with manufacturer and part number |
-| **Know what it costs** | JLCPCB's quote for five boards (purple): PCB 4.00 + PCBA 29.40 = 33.40 USD, 6.68 USD a board; 10 to 18 USD for a finished adapter with module and case, before shipping and tax: [docs/COST.md](docs/COST.md) |
+| **Know what it costs** | JLCPCB's quote for five boards (purple solder mask, December 2026): PCB 4.00 + PCBA 29.40 = 33.40 USD, 6.68 USD a board; 10 to 18 USD for a finished adapter with module and case, before shipping and tax: [docs/COST.md](docs/COST.md) |
 | **Understand or change the board** | [hardware/README.md](hardware/README.md), the [schematic (PDF)](hardware/kicad/rev1/TDV2USB-schematic.pdf) and the [KiCad 9 project](hardware/kicad/rev1) |
 | **Know your keyboard** | [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md): photos, the measured RJ12 pinout, the protocol as far as it is known |
 | **Test the keyboard on a breadboard** | [docs/TESTPLAN.md](docs/TESTPLAN.md): load the probe code, test it, then the keyboard with an ESP32-S3; results sheet and FAQ. The circuit with its wiring picture: [docs/BREADBOARD.md](docs/BREADBOARD.md) |
@@ -138,11 +138,11 @@ arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini src/TDV1200Probe
 | Document | What |
 |---|---|
 | [docs/TDV1200-KEYBOARD.md](docs/TDV1200-KEYBOARD.md) | Photos of the keyboard, the measured pinout, what is known of the protocol, and what is still to measure |
-| [docs/TESTPLAN.md](docs/TESTPLAN.md) | The test plan for the breadboard: tools, loading the code, testing it, the keyboard, results sheet, FAQ. Not yet run |
-| [docs/BREADBOARD.md](docs/BREADBOARD.md) | The breadboard test with an S3 Mini (or S2 Mini) and the probe program, step by step, with a results table. Not yet done |
+| [docs/TESTPLAN.md](docs/TESTPLAN.md) | The test plan for the breadboard: tools, loading the code, testing it, the keyboard, results sheet, FAQ |
+| [docs/BREADBOARD.md](docs/BREADBOARD.md) | The breadboard test with an S3 Mini (or S2 Mini) and the probe program, step by step, with a results table |
 | [hardware/README.md](hardware/README.md) | The rev 1 board: circuit, checks, what to verify before soldering |
 | [hardware/kicad/rev1/TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) | The files to upload to JLCPCB, and the order settings |
-| [docs/COST.md](docs/COST.md) | What a batch of five boards costs: JLCPCB's quote and the estimate behind it |
+| [docs/COST.md](docs/COST.md) | What a batch of five boards costs: JLCPCB's quote, every fee and every part price |
 | [docs/FILES.md](docs/FILES.md) | Every file to download on one page: board, parts lists, case |
 | [Interactive BOM](docs/hardware/tdv2usb-rev1-ibom.html) | Where each part goes on the board (open the HTML file in a browser) |
 | [hardware/case/README.md](hardware/case/README.md) | The 3D-printed case, how to print it, and how to close and open it |

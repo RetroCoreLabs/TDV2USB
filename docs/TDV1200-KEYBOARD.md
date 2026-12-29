@@ -2,21 +2,21 @@
 
 ![The TDV 1200 series keyboard, Norsk Data model, seen from above](images/tdv1200-keyboard-top.jpg)
 
-Ronny's keyboard, photographed 2026-12-20. The label underneath reads "Keyboard TDV 1200 Series,
-Item No. 7672" (type and item number written in by hand), serial 12 019894 87, with a warranty grid
-for 1986 to 1990. The top carries the Norsk Data name. The cable plugs into an RJ12 socket on the
+The keyboard TDV2USB is made for. The label underneath the one photographed here reads "Keyboard
+TDV 1200 Series, Item No. 7672" (type and item number written in by hand), with a warranty grid for
+1986 to 1990. The top carries the Norsk Data name. The cable plugs into an RJ12 socket on the
 back edge, beside one of the feet.
 
 ![The underside of the keyboard with its label](images/tdv1200-keyboard-underside-label.jpg)
 ![The label: Keyboard TDV 1200 Series, Item No. 7672](images/tdv1200-keyboard-label.jpg)
 ![The RJ12 socket on the back edge of the keyboard](images/tdv1200-keyboard-rj12-socket.jpg)
 
-Ronny has a TDV 1200 terminal with this RJ12 keyboard, and a TDV 2200 whose keyboard plug is not
-checked yet. ND 246 is the name of a TDV 2200/9S *terminal* (Wikipedia, Deskthority), whose keyboard
-has a 9-pin plug; ND-322 is the name of a graphics terminal. Neither is the name of this keyboard. Ronny's keyboard is a TDV 1200 type with an RJ12 plug, and
-everything in this repository is for that keyboard only.
+It belongs to the TDV 1200 terminal. Two names that are sometimes used for it are not its names:
+ND 246 is a TDV 2200/9S *terminal* (Wikipedia, Deskthority), whose keyboard has a 9-pin plug, and
+ND-322 is a graphics terminal. Everything in this repository is for the TDV 1200 keyboard with the
+RJ12 plug only.
 
-What exists for this keyboard, 2026-12-20:
+What exists for this keyboard:
 
 | What | State |
 |---|---|
@@ -24,15 +24,15 @@ What exists for this keyboard, 2026-12-20:
 | `src/TDV1200Probe`, a bench program for the S2 Mini | Sends any byte to the keyboard, drives the reset line, logs every byte that comes back. Its wiring and commands are in the head of `src/TDV1200Probe/TDV1200Probe.ino`. Builds; no result with the keyboard is recorded here yet |
 | Adapter firmware and key map for this keyboard | Not written. They wait for what the probe finds |
 
-No schematic or manual page for this connector has been found (searched 2026-12-14: both TDV 1200
-user guides, the programmer's guide, the TDV 2200 and 2215 papers, and the web). The pinout below
-was measured instead.
+No schematic or manual page for this connector is known: it is not in the two TDV 1200 user guides,
+the programmer's guide, or the TDV 2200 and 2215 papers. The pinout below was measured instead.
 
 ## Measured pinout of the RJ12 socket
 
-Ronny's beep test on his Tiny Keyboard (967003 rev 3), 2026-12-19, with the keyboard unplugged and
-a 6-wire RJ12 breakout cable. Position 1 is the leftmost contact when the socket on the board is seen
-from the top as in Ronny's photos of that day. The colours are those of his breakout cable.
+Measured with a continuity tester on a Tiny Keyboard board (967003 revision 3), with the keyboard
+unplugged and a 6-wire RJ12 breakout cable. Position 1 is the leftmost contact when the socket on the
+board is seen from the top, as in the photo of J1 below. The colours are those of the breakout cable
+used; another cable can have other colours.
 
 | Position | Breakout wire | Path on the keyboard board | Signal |
 |---|---|---|---|
@@ -50,17 +50,17 @@ The 74HC244 pin functions are from TI's SN74HC244 data sheet (2Y3 on pin 5 drive
 level, buffered by the 74HC244, and there is a reset line from the terminal that the TDV 2200
 keyboard does not have.
 
-Not measured yet: the values of the two resistors, which way CR1 points, and the speed and level of
+Not measured: the values of the two resistors, which way CR1 points, and the speed and level of
 the signals with the terminal on.
 
 ### The 90-degree PCB socket for the adapter
 
-Ronny's 6P6C right-angle PCB socket (AliExpress), beeped 2026-12-19. Held with the opening towards
+A common 6P6C right-angle PCB socket (sold on AliExpress), measured the same way. Held with the opening towards
 you and the six pins on top, the pins stand in two rows of three. The keyboard's own cable, plugged
 into the keyboard at one end and this socket at the other, carries the signals straight through: +5 V
 (D8751H pin 40) reached the front-right pin and ground (D8751H pin 20) the back-middle pin, as the
-table below predicts. The other four follow from the breakout-cable beep test; they were not beeped
-through the keyboard cable.
+table below predicts. The other four follow from the breakout-cable measurement; they were not
+measured through the keyboard cable.
 
 | Socket pin | Breakout colour | Signal |
 |---|---|---|
@@ -71,16 +71,15 @@ through the keyboard cable.
 | front-left | black | reset, adapter to keyboard |
 | back-left | blue | case earth |
 
-**The terminal supplies the power.** Breakout plugged straight into the TDV 1200's keyboard socket,
-terminal on, 2026-12-19: white to red measured **+5.16 V**.
+**The terminal supplies the power.** With the breakout plugged straight into the TDV 1200's keyboard
+socket and the terminal on, white to red measured **+5.16 V**.
 
 There is no standard that fixes how a PCB footprint numbers these pins, so the board layout must follow
 this table, not a library footprint's pin numbers, unless the two have been compared.
 
-## Ronny's keyboard
+## The board inside
 
-The board inside, "Tiny Keyboard", order no. 967003, revision 3 (Ronny's photos of 2026-12-14 and
-2026-12-19):
+"Tiny Keyboard", order no. 967003, revision 3:
 
 ![The controller board in the opened keyboard](images/tdv1200-keyboard-board.jpg)
 ![J1, the RJ12 socket on the board, with the beeper and the earth clip](images/tdv1200-keyboard-board-j1.jpg)
@@ -93,7 +92,7 @@ The underside, whole and around J1:
 ![The underside of the controller board](images/tdv1200-keyboard-board-underside.jpg)
 ![The underside of the controller board around J1](images/tdv1200-keyboard-board-underside-j1.jpg)
 
-Read from Ronny's four photos of the opened keyboard, 2026-12-14:
+Read from photos of the opened keyboard:
 
 | Part | Marking |
 |---|---|
@@ -106,22 +105,17 @@ Read from Ronny's four photos of the opened keyboard, 2026-12-14:
 | J1 | RJ socket with 6 contacts |
 | U5 | Not found in the photos |
 | Beside J1 | two 33 ohm resistors, R10, R13, R18, coil L3, C9 22 uF |
-| RS-422 chip | **None.** None in the photos of the top side, and Ronny looked: no chips on the underside |
+| RS-422 chip | **None.** None on the top side, and no chips at all on the underside |
 
-More photos from Ronny, 2026-12-19:
-
-| Part | Marking |
-|---|---|
 | Board name | Printed beside U4: "TANDBERG DATA A.S, **TINY KEYBOARD**" |
 | ST1 | Green jumper block, two jumpers, beside U1 and crystal Y1. What it sets is not known |
 | Key board (the large board the switches sit on) | "TINY", C23972-F8101-C1-53-26 |
 
 The D8751H keeps its program inside the chip, in memory that can be erased; the label covers the
-window. Whether the C23972 number is a Siemens part number (it would fit the Siemens switches) is a
-guess, NOT VALIDATED.
+window. Whether the C23972 number is a Siemens part number (it would fit the Siemens switches) is
+not confirmed.
 
-**Another TDV 1200 keyboard board exists.** A 2023 photo in Ronny's own photo folder (not in this
-repository) shows "TANDBERG DATA A/S ... RUBY KEYBOARD", REV 2, with an AMD 967144-1 "(C) INTEL
+**Another TDV 1200 keyboard board exists.** A photo of one (not in this repository) shows "TANDBERG DATA A/S ... RUBY KEYBOARD", REV 2, with an AMD 967144-1 "(C) INTEL
 1980" processor, CD74HC244E, CD74HC240E, CD74HC154E, an 11.0 MHz crystal, an RJ12 socket J2 and a
 second connector beside it. It has no RS-422 chip either. Whether its RJ12 contacts match the Tiny
 board's is not known.
@@ -134,12 +128,12 @@ A photo of a keyboard numbered 967003 in the RetroTerm documents shows the Norsk
 same NOTIS keys as the TDV 2200 S (STRYK, KOPI, FLYTT, P1-P8, F1-F8).
 
 **The photos do not show which contact carries what.** The copper from J1 runs under the parts and on
-the underside. The beep test of 2026-12-19 settled it: "Measured pinout" at the top of this page.
+the underside. The continuity measurement settled it: "Measured pinout" at the top of this page.
 
 ### What the sintran.com photos add
 
-sintran.com has photos of both sides of the same board type, 967003 (revision 2; Ronny's is
-revision 3) [S967]. Read from those photos on 2026-12-14, not measured:
+sintran.com has photos of both sides of the same board type, 967003, in revision 2 [S967]. Read from
+those photos, not measured:
 
 | Contacts of J1 | Where the copper goes |
 |---|---|
@@ -150,12 +144,12 @@ revision 3) [S967]. Read from those photos on 2026-12-14, not measured:
 The same page calls the board **"TDV-1200 keyboard", keyboard item type 8720**, with 114 keys on
 **Siemens D11-K6** switches.
 
-These photos did not settle which contact is which. The beep test of 2026-12-19 did: "Measured
+These photos do not settle which contact is which. The continuity measurement does: "Measured
 pinout" at the top of this page.
 
 The book that should hold the TDV 1200 schematics is **ND-721100, "Maintenance & Parts Manual for
-ND-110140"** (ND-110140 is the TDV 1200). It is listed in ND's service handbook; no copy has been
-found, and whether it holds the keyboard schematic is not known.
+ND-110140"** (ND-110140 is the TDV 1200). It is listed in ND's service handbook; no copy is
+known, and whether it holds the keyboard schematic is not known.
 
 ## What is known about the TDV 1200 line
 
@@ -166,22 +160,20 @@ found, and whether it holds the keyboard schematic is not known.
 | Just before that it makes a 38400 Hz signal in the chip beside it (MC2681: 3.6864 MHz / 16 / 6) | ROM, F000:0D4D to 0D5E, and the data sheet |
 | In the terminal, next to U28: a shielded connector J6, an open-collector buffer 7407 and two filter coils | Photo [CPU] |
 
-Guesses, NOT VALIDATED:
+Not confirmed:
 
 - U28 is the keyboard line and J6 the keyboard socket.
 - Speed from the keyboard: 38400 / 16 = **2400 baud**, as on the TDV 2200. Speed to the keyboard: 600
   baud, if the 74LS107 beside U28 divides by 4.
-- (Settled 2026-12-19 by the beep test above: one 5 V wire per direction, through the 74HC244, not
-  the 74HC240; no pairs.)
 - Q1 to Q3 are probably the beeper circuit, as on the TDV 2200 schematic (BC489B, BC548B, BC558).
 - The key codes are those of the TDV 2200 S.
-- Ronny's older board works like the later one and like this terminal.
+- The Tiny board works like the later board 967032 and like this terminal expects.
 
 ## The protocol, read from the terminal's program
 
-Read on 2026-12-19 from the TDV 1200 terminal ROM 967200 in Ghidra (program `/TDV1200-main` in the
-RetroGhidra project). Addresses are in that program. "Read" means the instructions were read;
-"guess" means not proven. Chip register meanings are from memory, not checked against a data sheet.
+Read from a disassembly of the TDV 1200 terminal's ROM 967200. Addresses are those of the ROM as the
+terminal's processor sees it (F000:xxxx). "Read" means the instructions were read; "guess" means not
+proven. The meanings of the chip registers have not been compared with the chips' data sheets.
 
 **This is not the TDV 2200 scheme.** The TDV 2200 keyboard's command list does not apply.
 
@@ -230,9 +222,9 @@ and pulse length must be measured (an oscilloscope on the reset contact while th
 
 ## Step 1: find the six signals
 
-**Done for Ronny's Tiny Keyboard on 2026-12-19: the result is "Measured pinout" at the top of this
-page.** The sheet below is kept for another keyboard: the Ruby board, another revision, or a second
-Tiny board to compare.
+For the Tiny Keyboard board in revision 3 the result is "Measured pinout" at the top of this page.
+The sheet below is for another keyboard: the Ruby board, another revision, or a second Tiny board to
+compare.
 
 Cable out, no power. Meter on beep, then on ohm where it does not beep.
 
@@ -277,17 +269,17 @@ coloured wire to K1-K6. Do not expect the same order: many such cables reverse i
 
 ## Step 2: breadboard
 
-**The test plan is [TESTPLAN.md](TESTPLAN.md), the circuit [BREADBOARD.md](BREADBOARD.md)** (written 2026-12-22, not yet done): the rev 1
+**The test plan is [TESTPLAN.md](TESTPLAN.md), the circuit [BREADBOARD.md](BREADBOARD.md)**: the rev 1
 circuit on a breadboard with a LOLIN S3 Mini (or S2 Mini), a 4-channel BSS138 module and a 1.5 kohm
 pull-down, driven by the probe program `src/TDV1200Probe`, which builds for both modules. It goes step by
 step from the power check through the reset level and the power-up test to the key codes, and ends with
-a results table to copy back here.
+a results table.
 
-Two things from the earlier version of this section still hold:
+Two warnings:
 
 - Never a MAX232: its RS-232 voltages can destroy the keyboard. Never a keyboard wire straight into the
   ESP32.
-- The TXS0108E from the HDLCGW breadboard may work too, but it is picky about extra resistors and
+- A TXS0108E level-shifter module may work too, but it is picky about extra resistors and
   capacitors on the wire, and the terminal end has both. The BSS138 module is the one to use.
 
 There is no adapter firmware for this keyboard yet. The probe program is what runs in this test, and
@@ -295,40 +287,35 @@ the adapter firmware is written from what it finds.
 
 ## Step 3: the real board
 
-Drawn on 2026-12-19, before any breadboard result was written down here: rev 1, in
-[hardware/README.md](../hardware/README.md). It is not built yet. What became of each planned part:
+Rev 1 is described in [hardware/README.md](../hardware/README.md). It was drawn from the measured
+pinout, before the keyboard had been run on a breadboard. What it has for this keyboard:
 
-| Planned | On rev 1 |
+| Part | On rev 1 |
 |---|---|
-| S2 or S3 Mini | The same |
-| 6P6C socket for boards, its pins on the signals found in step 1 | EVERCOM 5301-6P6C (C3097716). The footprint's pad numbers were checked against its drawing. The AliExpress socket that was beeped has its rows the other way round and does not fit the board as wired |
-| 2 x BSS138 and 4 x 10 kohm, one shifter per direction | 3 x BSS138: the third is for the reset line. The line from the keyboard is pulled down with 1.5 kohm on the keyboard side, so an unplugged keyboard reads low |
-| 6 solder bridges or a pin row between socket and circuit, to fix a wrong contact order without a new board | **Not there.** The socket is wired straight to the circuit: a wrong order means a new board. The only jumper is JP1, for the case earth |
-| 100 nF and 22 uF on the 5 V wire | C2 and C1, at the socket |
-| The cable type printed on the board | The contact list is printed on the back: 1 +5V, 2 data to keyboard, 3 data from keyboard, 4 GND, 5 reset to keyboard, 6 earth |
+| Module | LOLIN S2 Mini or S3 Mini |
+| Keyboard socket | EVERCOM 5301-6P6C (C3097716). The footprint's pad numbers were compared with its drawing. The AliExpress socket measured above has its rows the other way round and does not fit the board as wired |
+| Level shifters | 3 x BSS138: one per data direction and one for the reset line. The line from the keyboard is pulled down with 1.5 kohm on the keyboard side, so an unplugged keyboard reads low |
+| Contact order | The socket is wired straight to the circuit, with no solder bridges to swap contacts: a keyboard with another contact order needs another board. The only jumper is JP1, for the case earth |
+| Capacitors on the 5 V wire | 100 nF and 22 uF, C2 and C1, at the socket |
+| Printed on the back | The contact list: 1 +5V, 2 data to keyboard, 3 data from keyboard, 4 GND, 5 reset to keyboard, 6 earth |
+| Power | A second USB-C socket (J4) for an external 5 V supply, a power mux that picks between it and the module's USB 5 V, and three LEDs |
 
-Added since the plan: a second USB-C socket (J4) for an external 5 V supply, a power mux that picks
-between it and the module's USB 5 V, and three LEDs.
-
-### Decided for rev 1 (2026-12-22)
-
-Several sessions worked on this board. These are the choices that stand; the bench wiring follows them.
+### Why rev 1 is wired this way
 
 **Data from the keyboard: a BSS138 channel with 1.5 kohm to GND on the 5 V side (Q3, R5, R6 10k to
-3.3 V).** Not the 10k/20k divider. Both see an unplugged keyboard as a low line; the shifter is
-already on the drawn board. Worked out, not measured:
+3.3 V).** A 10k/20k divider would also show an unplugged keyboard as a low line; the shifter was
+chosen because the other two lines use the same part. Worked out, not measured:
 
 - Keyboard sends high: the TC74HC244P drives 5 V, the BSS138 is off, R6 holds IO9 at 3.3 V. The
   chip drives 5 V / 1.5 kohm = 3.3 mA into R5, well inside what a 74HC244 output can give.
 - Keyboard sends low: the BSS138 pulls IO9 to about 0 V.
 - No keyboard: R5 pulls the 5 V side low and the BSS138 turns on. IO9 ends near
   3.3 V x 1.5k / (10k + 1.5k) = 0.43 V, below the ESP32-S2 low limit of 0.25 x 3.3 V = 0.83 V
-  (from memory of the ESP32-S2 data sheet, not looked up), so it reads low.
+  (this limit has not been compared with the ESP32-S2 data sheet), so it reads low.
 
-**Power: as drawn** (USB-C J4, the TPS2116 mux, the LEDs). The keyboard's current is still not
-measured.
+**Power:** USB-C J4, the TPS2116 mux and the LEDs. The keyboard's current is not measured.
 
-**Reset (black wire): R3 10k up to 5 V, Q2 BSS138 from IO7. No change to the board.** Worked out from
+**Reset (black wire): R3 10k up to 5 V, Q2 BSS138 from IO7.** Worked out from
 the measured path, not measured: black goes through the TC74HC244P, which does not invert, then R6
 and CR1 to pin 9 (RST) of the 967100 chip (Intel D8751H). An 8051-family chip is held in reset while
 RST is high. So, if CR1 passes that way (its direction is not checked):
@@ -337,13 +324,14 @@ RST is high. So, if CR1 passes that way (its direction is not checked):
 - IO7 high, or the ESP32 still starting up: R3 pulls black high, the keyboard is held in reset.
 
 That is a working circuit, as long as the firmware drives IO7 low to let the keyboard run. Being
-held in reset while the ESP32 starts does no harm. The terminal's program fits this too (GUESS,
-NOT VALIDATED: that its ACIA RTS output is wired to black at all): it keeps RTS low in normal use (reading 95h and D5h as MC6850 control words, bits 6-5: 00 RTS low, 10 RTS high; from memory of that data sheet, not looked up)
+held in reset while the ESP32 starts does no harm. The terminal's program fits this too (not
+confirmed: that its ACIA RTS output is wired to black at all): it keeps RTS low in normal use (reading
+95h and D5h as MC6850 control words, bits 6-5: 00 RTS low, 10 RTS high; not compared with that chip's data sheet)
 and makes it high only briefly ("The protocol, read from the terminal's program"). The probe's
 `r 0` / `r 1` then `t` settle which level lets the keyboard answer.
 
 The board is drawn for the keyboard's own cable, plugged straight from the keyboard into the adapter:
-that cable carried +5 V and ground straight through when it was beeped ("The 90-degree PCB socket
+that cable carried +5 V and ground straight through when it was measured ("The 90-degree PCB socket
 for the adapter" above).
 
 ## Sources

@@ -4,9 +4,8 @@ Everything to download for TDV2USB rev 1 in one place: the 36 x 54 mm adapter bo
 TDV 1200 terminal keyboard, with a LOLIN S2 Mini or S3 Mini module, and its 3D-printed case.
 
 > [!NOTE]
-> State, 2026-12-20: the board is drawn and checked, the case is drawn and sliced. Neither has been
-> made yet, and nothing has been connected to a real keyboard. The firmware for the TDV 1200
-> keyboard is not written.
+> The board is drawn and passes KiCad's checks, and the case is drawn and sliced. Nothing has been
+> connected to a real keyboard, and the adapter firmware is not written.
 
 **[Open the interactive BOM](hardware/tdv2usb-rev1-ibom.html)** ·
 **[Download the case to print](../hardware/case/TDV2USB-case-pins-bambu-studio.3mf)** ·

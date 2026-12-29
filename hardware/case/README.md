@@ -37,10 +37,9 @@ them, so the case prints without supports and without bridges over the openings.
 
 ## USB openings: slots in the base, roof on the lid
 
-Until 2026-12-20 the two USB openings were windows in the wall, each with 3.4 to 6.9 mm of wall above
-it. That strip is printed in the air over a 14 mm gap. Now each opening is a slot from its lower edge
-up to the rim of the base, and the lid carries a tongue that slides down into the slot and is the
-roof of the opening.
+A window in the wall would leave 3.4 to 6.9 mm of wall above each USB opening, printed in the air
+over a 14 mm gap. So each opening is a slot from its lower edge up to the rim of the base, and the
+lid carries a tongue that slides down into the slot and is the roof of the opening.
 
 ![Slot in the base and tongue on the lid](../../docs/images/tdv2usb-case-usb-roof.png)
 
@@ -52,19 +51,18 @@ roof of the opening.
   sides and lies against the inside of the wall, 0.15 mm from it (`lip_gap`), so the tongue is guided
   as it goes down, cannot be pulled outwards, and no light shows through the seam. Pushed inwards it
   is held by the lid alone.
-- The tongue's lower edge is the top of the opening, at the same height as the old window: the
-  openings are still 14 x 8 mm, 5.63 mm (J4) and 9.1 mm (module) above the board. The J4 tongue is
+- The tongue's lower edge is the top of the opening: the
+  openings are 14 x 8 mm, 5.63 mm (J4) and 9.1 mm (module) above the board. The J4 tongue is
   6.87 mm long, the module's 3.4 mm.
 - Both parts print with these features standing straight up from the plate: the base on its floor,
   the lid on its top face.
 
-Checked in the model: nothing of the lid intersects the base or the board with the lid on, or with
+In the model, nothing of the lid intersects the base or the board with the lid on, or with
 the lid lifted straight up by 1 to 10 mm (apart from the snap ridges, which are meant to push the
 walls out by 0.45 mm on the way down). Tilting the lid off about the USB edge, the tongues touch
 neither the base nor the board at any angle tried (1 to 25 degrees). Nearest board part to a tongue:
-the J4 socket, 2.4 mm from the J4 tongue, and the module's USB-C, 2.4 mm from the module's tongue. Sliced in Bambu Studio before and after:
-the two "overhang wall" layers over the old windows (at 16.4 and 20.0 mm) are gone; what is left are
-the 0.45 to 0.55 mm ledges of the snap ridge and its groove.
+the J4 socket, 2.4 mm from the J4 tongue, and the module's USB-C, 2.4 mm from the module's tongue. Sliced in Bambu Studio, the only
+overhangs are the 0.45 to 0.55 mm ledges of the snap ridge and its groove.
 
 Not printed yet: `roof_gap` may need one tuning print. Raise it (0.3 mm) if a tongue jams in its
 slot, lower it (0.1 mm) if the seam looks wide.
@@ -99,8 +97,8 @@ not click, smaller if the board rattles.
 ### A screw version, if ever needed
 
 The parameter `pcb_fix` in `Params` is `1` (pins, as above). Set to `0`, the posts get 2.6 mm pilot
-holes (`screw_d`) for four M3 self-tapping screws, 6 mm long, and the lid loses its sleeves. Its print
-files were removed on 2026-12-22 to keep one version: set `pcb_fix = 0`, recompute and export base,
+holes (`screw_d`) for four M3 self-tapping screws, 6 mm long, and the lid loses its sleeves. There
+are no print files for it: set `pcb_fix = 0`, recompute and export base,
 lid and inlay to make them. For brass heat-set inserts set `screw_d` to the insert's hole size.
 
 ## Snap-fit lid
@@ -183,8 +181,8 @@ The inlay (RetroCore logo, "RetroCore", "TDV 1200", "Keyboard to USB" and the th
 layers at 0.2 mm, so the colour change happens only at the start of the lid.
 
 In Bambu Studio: open `TDV2USB-case-pins-bambu-studio.3mf`. The lid is one object with two parts, the
-lid on filament 1 and the inlay on filament 2, and both filament slots are there already (as saved on
-2026-12-20: Bambu PLA Basic, white and blue). Set the two slots to the spools you have loaded, or use
+lid on filament 1 and the inlay on filament 2, and both filament slots are there already (saved with
+Bambu PLA Basic, white and blue). Set the two slots to the spools you have loaded, or use
 **Sync info** to take them from the AMS, then slice.
 
 The plain `TDV2USB-case-pins-print-plate.3mf` carries no colours or settings: Bambu Studio loads the
@@ -192,12 +190,11 @@ geometry only. It lists the lid's two parts as `TDV2USB-case-lid-pins` (the lid)
 `TDV2USB-case-lid-pins_2` (the inlay): add a second filament, give the `_2` part that filament, and
 set the walls to 3.
 
-STL or STEP files are not kept here (removed on 2026-12-23, so there is one file to print from and one
-source). To make them, open `TDV2USB-case.FCStd` in FreeCAD 1.1 and export the base, the lid and the
+STL and STEP files are not kept here, so there is one file to print from and one source. To make them, open `TDV2USB-case.FCStd` in FreeCAD 1.1 and export the base, the lid and the
 inlay (`File > Export`); the lid and the inlay are already turned plate-down and aligned to each other.
 Import the lid and the inlay together as one object with two parts to keep the second colour.
 
-Sliced as saved (2026-12-20, Bambu Studio 2.9): valid with no warnings, no supports, both colours on
+Sliced as saved, in Bambu Studio 2.9: valid with no warnings, no supports, both colours on
 layers 1 to 3 only, about 67 minutes and 26 g of plastic. 1.8 g of it is the second colour, nearly all
 of it purge and prime tower.
 
@@ -234,12 +231,12 @@ tongues are under "USB openings" above, those around the pins and sleeves under 
 4. Snap the lid on, LED holes over the LEDs (the LED row is at the short end away from the module):
    see "Closing the lid" above.
 
-## Not checked
+## Not tried on a printed case
 
 - The real connector shapes and the exact height of the module's USB-C (it depends on the header
   height). **Print the base first** and try the board before printing the lid.
 - The snap stiffness. It depends on material and print settings; tune `snap_p`. The USB side holds
-  with 18 mm of ridge since the slots were opened to the rim, against 46 mm before.
+  with only 18 mm of ridge, because the two slots interrupt the wall there.
 - How the roof tongues slide into their slots (`roof_gap`, 0.2 mm per side) and how the seams look.
 - The case has not been printed. How firmly the sleeves hold the board (`hold_gap`) is known only
   from the model.

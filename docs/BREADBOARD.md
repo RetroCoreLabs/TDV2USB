@@ -4,8 +4,9 @@ The first time the keyboard meets an ESP32. The circuit is the rev 1 board's, bu
 module and loose parts, so what is learnt here holds for the board. The S2 Mini works the same way; its
 pins are in the last column of the wiring table.
 
-**State, 2026-12-22: written, not yet done.** Nothing on this page has been tried on the bench. The probe
-program builds for both modules (Arduino ESP32 core 3.3.12, no warnings) but has not run on either.
+No result of this test with a real keyboard is recorded yet: the expected values on this page are
+worked out from the circuit and from the terminal's program. The probe program builds for both modules
+with the Arduino ESP32 core 3.3.12.
 
 **To run the test: [TESTPLAN.md](TESTPLAN.md)** - installing the tools, loading the code, testing the code
 on the bare module and through the shifter before the keyboard, numbered tests, a results sheet and a FAQ.
@@ -34,7 +35,7 @@ Every point below is still open. Write each answer in the results table at the e
 1. How much current the keyboard draws, and whether a PC's USB port can feed it.
 2. Whether the data line from the keyboard rests high (a normal serial line) or low (inverted).
 3. Which level on the reset wire lets the keyboard run. Worked out, not measured: low runs, high holds it
-   in reset ("Decided for rev 1" in [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md)).
+   in reset ("Why rev 1 is wired this way" in [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md)).
 4. Whether the keyboard answers the terminal's power-up test (01, 11, 10) at 2400 baud, 8N1.
 5. The codes the keys send, and what the bytes to the keyboard do (lamps, beep).
 
@@ -75,7 +76,7 @@ through the shifter.
 >   removed" on the module. Or keep the module as it is and use 1.0 kohm instead of 1.5 kohm (about
 >   0.69 V). Step 2 checks it: IO13 below 0.8 V with no keyboard.
 
-Positions and colours are the measured ones for Ronny's keyboard cable ([TDV1200-KEYBOARD.md, "Measured
+Positions and colours are the measured ones for one keyboard cable ([TDV1200-KEYBOARD.md, "Measured
 pinout of the RJ12 socket"](TDV1200-KEYBOARD.md#measured-pinout-of-the-rj12-socket)). A loose socket
 can have its contacts in another order: beep each wire to its position before connecting anything.
 
@@ -170,7 +171,7 @@ the keyboard plugged into the socket: not near 0 ohm. Then without the keyboard:
 Unplug USB. Put the meter (amps) in series with the white wire, or plug the keyboard in with only white
 and red connected. Plug in USB.
 
-- Write down the current. MAMMUX's notes say it may be close to 500 mA (not measured).
+- Write down the current. It is not known.
 - Measure the 5 V at the keyboard (U1 pins 40 and 20, or white to red at the socket). **Below 4.75 V:
   stop.** The keyboard resets itself below about 4.65 V. Use a stronger USB port or a powered hub.
 - A short beep or a lamp at power-on is a good sign; write down what happens.
@@ -244,7 +245,7 @@ Send each and write down what the keyboard does (lamp, beep, an answer):
 
 ## Results
 
-Copy this table into [TDV1200-KEYBOARD.md](TDV1200-KEYBOARD.md) when it is filled in, with the date.
+Fill in this table as you go.
 
 | What | Result |
 |---|---|

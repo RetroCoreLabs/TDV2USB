@@ -4,13 +4,11 @@ A small two-layer board (**36 x 54 mm**) that connects a **Tandberg TDV 1200 key
 "Tiny Keyboard", RJ12 plug) to a PC over USB through a LOLIN S2 Mini or S3 Mini module. The module
 also has Wi-Fi; no firmware in this repository uses it.
 
-**State, 2026-12-20:** drawn and checked in KiCad, files for JLCPCB made, not built. The adapter
-firmware for this board is not written; `src/TDV1200Probe` is a bench tool for finding out this keyboard's protocol
-([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)).
+**State:** drawn, passes KiCad's checks, files for JLCPCB made. No board has been tried with a
+keyboard. The adapter firmware for this board is not written; `src/TDV1200Probe` is a bench tool for
+finding out this keyboard's protocol ([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)).
 
-**github.io:** the documents of the repository are published at
-<https://retrocorelabs.github.io/TDV2USB/> by `.github/workflows/docs.yml` on every push to `master`
-(MkDocs, set up in `docs-site/`). The interactive BOM is at
+The interactive BOM is at
 <https://retrocorelabs.github.io/TDV2USB/docs/hardware/tdv2usb-rev1-ibom.html>; the files for JLCPCB
 (gerbers, BOM, placement) are listed in the
 [manufacturing README](kicad/rev1/TDV2USB-manufacturing/README.md), and every file to download in
@@ -26,16 +24,15 @@ firmware for this board is not written; `src/TDV1200Probe` is a bench tool for f
 | KiCad 9 project | [kicad/rev1/TDV2USB.kicad_pro](kicad/rev1/TDV2USB.kicad_pro) |
 | Schematic (PDF) | [kicad/rev1/TDV2USB-schematic.pdf](kicad/rev1/TDV2USB-schematic.pdf) |
 | Board STEP (for the case) | [kicad/rev1/TDV2USB.step](kicad/rev1/TDV2USB.step) |
-| Design rules report (KiCad 9, 2026-12-20) | [kicad/rev1/TDV2USB-drc.json](kicad/rev1/TDV2USB-drc.json) |
+| Design rules report (KiCad 9) | [kicad/rev1/TDV2USB-drc.json](kicad/rev1/TDV2USB-drc.json) |
 | JLCPCB files (gerbers, BOM, placement) | [kicad/rev1/TDV2USB-manufacturing](kicad/rev1/TDV2USB-manufacturing/README.md) |
-| Cost of a batch of five (JLCPCB quote: 33.40 USD) | [docs/COST.md](../docs/COST.md) |
+| Cost of a batch of five (JLCPCB quote, December 2026: 33.40 USD) | [docs/COST.md](../docs/COST.md) |
 | The same files on one page, with the case files | [docs/FILES.md](../docs/FILES.md) |
 | The program that checks the placement file against JLCPCB's footprints | [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |
 | 3D-printed case | [case/README.md](case/README.md) |
 | Footprints drawn for this board | [kicad/rev1/TDV2USB.pretty](kicad/rev1/TDV2USB.pretty) |
 | 3D models of the sockets and the module | [kicad/rev1/TDV2USB.3dshapes](kicad/rev1/TDV2USB.3dshapes): the RJ12 and USB-C are the LCSC/EasyEDA models of the exact parts (C3097716, C456012); the LOLIN S2 Mini is a simplified model drawn in FreeCAD (outline, headers, USB-C and chip positions from the footprint, not from a LOLIN drawing) |
-| Datasheets used | `hardware/datasheets/` (LCSC copies; not in git, see below) |
 
 ## The circuit
 
@@ -43,9 +40,9 @@ firmware for this board is not written; `src/TDV1200Probe` is a bench tool for f
 
 | Block | Parts | What it does |
 |---|---|---|
-| Keyboard socket | J1 RJ12 6P6C (EVERCOM 5301-6P6C, C3097716), C1 22 uF + C2 100 nF | The keyboard's own plug, wired straight to the circuit. Contacts as measured on 2026-12-19 ([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)): 1 +5 V, 2 data to keyboard, 3 data from keyboard, 4 GND, 5 reset to keyboard, 6 case earth |
+| Keyboard socket | J1 RJ12 6P6C (EVERCOM 5301-6P6C, C3097716), C1 22 uF + C2 100 nF | The keyboard's own plug, wired straight to the circuit. Contacts as measured on the keyboard ([TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)): 1 +5 V, 2 data to keyboard, 3 data from keyboard, 4 GND, 5 reset to keyboard, 6 case earth |
 | Level shifters | Q1-Q3 BSS138, R1-R4 and R6 10k, R5 1.5k | One per signal: data to the keyboard, reset to the keyboard, data from the keyboard. 3.3 V on the module side, keyboard supply on the other. The same circuit as a 4-channel BSS138 breakout module, except R5: on the data-from-keyboard line it pulls the keyboard side **down** (1.5k to GND) instead of up, so the adapter can see whether a keyboard is plugged in (below) |
-| Module | U1 LOLIN S2 Mini or S3 Mini (same pads as HDLCGW) | USB to the PC, Wi-Fi |
+| Module | U1 LOLIN S2 Mini or S3 Mini | USB to the PC, Wi-Fi |
 | External 5 V (optional) | J4 USB-C power-only (SHOU HAN TYPE-C 6P, C456012), R9/R10 5.1k on CC1/CC2, C3 22 uF + C4 100 nF | Any USB-C phone charger, for a keyboard that needs more current than the PC's port gives. The 5.1k resistors make a USB-C charger switch its 5 V on |
 | Keyboard power mux | U2 TPS2116 (C3235557), R13 33k / R14 10k | Picks the keyboard's 5 V: J4 when a supply is in it (above about 4.3 V, set by R13/R14 on PR1), else the module's USB 5 V. See "Power" below |
 | LEDs | D4 red + R11 1k, D3 green + R8 1k, D5 yellow + R12 330 | Left to right on the board and in the lid. **EXT** (red): a USB-C supply is in J4. **5V** (green): the module's USB has 5 V. **KBD** (yellow): driven by the firmware, on when the keyboard answers. A diode symbol in the silkscreen under each LED shows its direction: the bar is the cathode, on the right for all three |
@@ -67,7 +64,7 @@ firmware for this board is not written; `src/TDV1200Probe` is a bench tool for f
 
 ### Module pins
 
-Pad letters as in HDLCGW (docs/S2-S3-Dual-Target-Brief.md there).
+The pad letters are those of the U1 symbol in the schematic.
 
 | Signal | Module pad | S2 Mini | S3 Mini |
 |---|---|---|---|
@@ -77,8 +74,8 @@ Pad letters as in HDLCGW (docs/S2-S3-Dual-Target-Brief.md there).
 | KBD LED (D5), high = on | A3 | GPIO5 | GPIO4 |
 
 TX and RX are the pads the probe program (src/TDV1200Probe) uses. **The KBD LED is on GPIO5 (S2) /
-GPIO4 (S3), not on the module's own LED pin (GPIO15) that the probe program uses today**: the firmware
-must change that pin. Reset polarity and pulse length are not known (see "Reset" in
+GPIO4 (S3), not on the module's own LED pin (GPIO15) that the probe program uses**: adapter firmware
+must use the board's pin. Reset polarity and pulse length are not known (see "Reset" in
 [TDV1200-KEYBOARD.md](../docs/TDV1200-KEYBOARD.md)); the shifter passes either level, so the firmware
 decides. While the module boots, the 10k pull-ups hold the two lines to the keyboard high.
 
@@ -92,7 +89,7 @@ line is high. R5 pulls that line low when nothing drives it, so:
 | Plugged in and powered | High when idle, bytes when keys are pressed |
 | Unplugged (or without power) | Held low: R5 1.5k against the 10k pull-up R6 gives $3.3 \cdot \frac{1.5}{10 + 1.5} \approx 0.43$ V, below the ESP32-S2/S3 input low limit of $0.25 \cdot 3.3 \approx 0.83$ V |
 
-This is what the probe program already expects: RX low for 50 ms = keyboard gone, high for 200 ms =
+This is what the probe program expects: RX low for 50 ms = keyboard gone, high for 200 ms =
 keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 3.3$ mA into R5, well within a
 74HC244 output.
 
@@ -106,14 +103,14 @@ keyboard back. The keyboard's idle line sources $\frac{5}{1.5\,k\Omega} \approx 
   2.5 mm gap the header plastic leaves. The tallest is 1.25 mm (the 22 uF 0805 capacitors). This assumes
   the module's underside is flat (the LOLIN S2/S3 Mini have parts on the top only); check yours.
 - Module antenna end: no copper on either layer under it (rule area "Antenna keep-out", 8 x 33 mm,
-  both layers, no tracks, vias or pour; checked 2026-12-26: no copper inside). See "Antenna" below.
+  both layers, no tracks, vias or pour). See "Antenna" below.
 - **Nothing but ground on the top layer under the J4 shell.** The USB-C socket's metal shell sits on
   the board, so the +5V LED feed and CC1 run on the back layer there, and the signal pads start
   0.35 mm behind the shell's rear edge.
 
 ### Antenna
 
-Checked 2026-12-26. No firmware in this repository uses Wi-Fi, so rev 1 is ordered as it is.
+No firmware in this repository uses Wi-Fi, so rev 1 does not follow Espressif's antenna guideline.
 
 - **Which end.** The LOLIN S2 Mini and S3 Mini both have a PCB trace antenna on the short end
   opposite their USB-C, between the module's two mounting holes, next to the EN pin (A1). Same size
@@ -130,19 +127,18 @@ Checked 2026-12-26. No firmware in this repository uses Wi-Fi, so rev 1 is order
   0.3 mm from the module's side near the antenna end. The corner hole H1 (unplated, but it takes a
   printed pin or an M3 screw) is about 8 mm away.
 
-## Checks done
+## Design checks
 
-- KiCad 9 ERC: 0 errors, 0 warnings. DRC: 0 errors, 0 warnings, 0 unconnected, schematic and board agree
-  (run again on 2026-12-20, after the LED direction marks were added to the silkscreen).
-- The placement file for JLCPCB was checked against JLCPCB's own footprint for each part number, and
-  corrected where KiCad's export put a part off its pads: [jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py).
-- Against JLCPCB's published minimums (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-19):
+- KiCad 9 ERC: 0 errors, 0 warnings. DRC: 0 errors, 0 warnings, 0 unconnected, schematic and board agree.
+- The placement file for JLCPCB matches JLCPCB's own footprint for each part number; it is corrected
+  where KiCad's export put a part off its pads: [jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py).
+- Against JLCPCB's published minimums (jlcpcb.com/capabilities/pcb-capabilities, December 2026):
   narrowest track 0.25 mm (min 0.10), smallest gap 0.20 mm (min 0.10), vias 0.3/0.6 mm (min 0.15/0.25),
   via hole to hole 0.50 mm (min 0.2), copper to edge 0.5 mm (min 0.2).
 - Supply tracks 0.3 mm (0.25 mm at U2's pins). Drop from mux to J1 about 59 mOhm, see "Power".
-- **J1 pinout:** the footprint's pad n is contact n of the EVERCOM 5301 (checked against its drawing:
-  pads 1, 3, 5 in the row away from the opening, pad 1 on the left). The 90-degree socket from
-  AliExpress that was beeped on the bench has its rows the other way round (pads 1/2, 3/4 and 5/6
+- **J1 pinout:** the footprint's pad n is contact n of the EVERCOM 5301 (as in its drawing:
+  pads 1, 3, 5 in the row away from the opening, pad 1 on the left). A common 90-degree socket from
+  AliExpress has its rows the other way round (pads 1/2, 3/4 and 5/6
   swapped), so **only the EVERCOM part (or one with the same drawing) fits this board as wired.**
 - Level shifters: a 10k pull-up against roughly 100 pF of cable and inputs gives a rise time near 1 us;
   one bit at 2400 baud is 417 us.
@@ -153,15 +149,15 @@ Checked 2026-12-26. No firmware in this repository uses Wi-Fi, so rev 1 is order
 
 1. **The keyboard's current.** Not measured. The TPS2116 carries up to 2.5 A and a PC port gives 500 mA,
    shared with the module. If the keyboard misbehaves on the PC's power, plug a charger into J4.
-2. **The parts in JLCPCB's placement preview.** In the first upload both sockets, the three
-   transistors and U2 sat turned and off their pads, because JLCPCB places its own footprint for each
-   part number. The placement file is corrected and passes the check in
+2. **The parts in JLCPCB's placement preview.** JLCPCB places its own footprint for each part
+   number, so KiCad's plain export puts both sockets, the three transistors and U2 turned and off
+   their pads. The placement file is corrected for that and passes the check in
    [jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py), but JLCPCB's preview has the last word: look at
-   every part with a pin 1 or a polarity before paying. The J4 footprint itself was re-checked against
+   every part with a pin 1 or a polarity before paying. The J4 footprint follows
    the SHOU HAN drawing and the part's 3D model: the signal pads span 5.95-7.15 mm from the board edge
    (drawing: 5.95-6.95, the leads 5.87-6.70), and the pad names follow the drawing.
 3. **The S2/S3 Mini VBUS path.** Whether the module has a diode between its USB-C and its VBUS pad (which
-   would lower the keyboard's 5 V when it runs from the PC) was not checked. Measure 5 V at J1 pin 1
+   would lower the keyboard's 5 V when it runs from the PC) is not known. Measure 5 V at J1 pin 1
    before plugging in the keyboard.
 4. **The module's underside** is clear of the parts below it (see "Layout").
 5. **Reset polarity and length**, and the baud rate (2400 is read from the terminal ROM, not measured):
@@ -201,6 +197,5 @@ switches to it. The yellow KBD LED is the firmware's: it lights once the keyboar
 
 ## Datasheets
 
-The LCSC data sheets read for this board are kept locally in `hardware/datasheets/` (named by LCSC
-number: C3097716 RJ12, C456012 USB-C, C3235557 TPS2116). They belong to their makers and are not
-committed; the LCSC numbers fetch them again.
+The data sheets of the RJ12 socket, the USB-C socket and the TPS2116 are on their LCSC pages:
+C3097716, C456012 and C3235557. They belong to their makers and are not in this repository.
