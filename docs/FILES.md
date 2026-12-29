@@ -61,7 +61,3 @@ and open the lid, and the fit check.
 
 [The TDV 1200 keyboard](TDV1200-KEYBOARD.md): photos of the keyboard and its board, the measured
 pinout of the RJ12 socket, and what is known of the protocol.
-
-## More
-
-- [What is done and what is left](PLAN.md).

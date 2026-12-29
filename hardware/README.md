@@ -30,7 +30,7 @@ firmware for this board is not written; `src/TDV1200Probe` is a bench tool for f
 | JLCPCB files (gerbers, BOM, placement) | [kicad/rev1/TDV2USB-manufacturing](kicad/rev1/TDV2USB-manufacturing/README.md) |
 | Cost of a batch of five (JLCPCB quote: 33.40 USD) | [docs/COST.md](../docs/COST.md) |
 | The same files on one page, with the case files | [docs/FILES.md](../docs/FILES.md) |
-| How the placement file is made and checked against JLCPCB's footprints | [docs/JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
+| The program that checks the placement file against JLCPCB's footprints | [kicad/tools/jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py) |
 | Interactive BOM (open in a browser) | [../docs/hardware/tdv2usb-rev1-ibom.html](../docs/hardware/tdv2usb-rev1-ibom.html) |
 | 3D-printed case | [case/README.md](case/README.md) |
 | Footprints drawn for this board | [kicad/rev1/TDV2USB.pretty](kicad/rev1/TDV2USB.pretty) |
@@ -135,7 +135,7 @@ Checked 2026-12-26. No firmware in this repository uses Wi-Fi, so rev 1 is order
 - KiCad 9 ERC: 0 errors, 0 warnings. DRC: 0 errors, 0 warnings, 0 unconnected, schematic and board agree
   (run again on 2026-12-20, after the LED direction marks were added to the silkscreen).
 - The placement file for JLCPCB was checked against JLCPCB's own footprint for each part number, and
-  corrected where KiCad's export put a part off its pads: [JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md).
+  corrected where KiCad's export put a part off its pads: [jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py).
 - Against JLCPCB's published minimums (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-19):
   narrowest track 0.25 mm (min 0.10), smallest gap 0.20 mm (min 0.10), vias 0.3/0.6 mm (min 0.15/0.25),
   via hole to hole 0.50 mm (min 0.2), copper to edge 0.5 mm (min 0.2).
@@ -156,7 +156,7 @@ Checked 2026-12-26. No firmware in this repository uses Wi-Fi, so rev 1 is order
 2. **The parts in JLCPCB's placement preview.** In the first upload both sockets, the three
    transistors and U2 sat turned and off their pads, because JLCPCB places its own footprint for each
    part number. The placement file is corrected and passes the check in
-   [JLCPCB-PLACEMENT.md](../docs/JLCPCB-PLACEMENT.md), but JLCPCB's preview has the last word: look at
+   [jlcpcb_placement_check.py](kicad/tools/jlcpcb_placement_check.py), but JLCPCB's preview has the last word: look at
    every part with a pin 1 or a polarity before paying. The J4 footprint itself was re-checked against
    the SHOU HAN drawing and the part's 3D model: the signal pads span 5.95-7.15 mm from the board edge
    (drawing: 5.95-6.95, the leads 5.87-6.70), and the pad names follow the drawing.

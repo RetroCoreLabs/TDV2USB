@@ -103,8 +103,6 @@ No release yet.
 | Adapter firmware and key map | Not written. They wait for what the probe finds |
 | Cost | JLCPCB quote, 33.40 USD for five boards: [docs/COST.md](docs/COST.md) |
 
-What is left, in order: [docs/PLAN.md](docs/PLAN.md).
-
 ## Prerequisites
 
 | # | Requirement | Needed for | How to check |
@@ -144,13 +142,10 @@ arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini src/TDV1200Probe
 | [docs/BREADBOARD.md](docs/BREADBOARD.md) | The breadboard test with an S3 Mini (or S2 Mini) and the probe program, step by step, with a results table. Not yet done |
 | [hardware/README.md](hardware/README.md) | The rev 1 board: circuit, checks, what to verify before soldering |
 | [hardware/kicad/rev1/TDV2USB-manufacturing](hardware/kicad/rev1/TDV2USB-manufacturing/README.md) | The files to upload to JLCPCB, and the order settings |
-| [docs/JLCPCB-PLACEMENT.md](docs/JLCPCB-PLACEMENT.md) | How the placement file is made and checked against JLCPCB's own footprints |
 | [docs/COST.md](docs/COST.md) | What a batch of five boards costs: JLCPCB's quote and the estimate behind it |
 | [docs/FILES.md](docs/FILES.md) | Every file to download on one page: board, parts lists, case |
 | [Interactive BOM](docs/hardware/tdv2usb-rev1-ibom.html) | Where each part goes on the board (open the HTML file in a browser) |
 | [hardware/case/README.md](hardware/case/README.md) | The 3D-printed case, how to print it, and how to close and open it |
-| [docs/USB-NUMBER.md](docs/USB-NUMBER.md) | How the adapter gets its own USB number |
-| [docs/PLAN.md](docs/PLAN.md) | What is done and what is left, next step first |
 
 ## Contributing
 

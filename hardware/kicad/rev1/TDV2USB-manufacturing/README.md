@@ -44,8 +44,8 @@ board's pads and holes; every pad lands within 0.3 mm):
 Without them JLCPCB's preview shows both connectors, the transistors and U2 turned off their pads.
 The resistors, capacitors and LEDs need no correction. Still check every part below in the preview.
 
-How these were found, and the check to run before this file is changed or handed over again:
-[docs/JLCPCB-PLACEMENT.md](../../../../docs/JLCPCB-PLACEMENT.md).
+The check to run before this file is changed or handed over again:
+[jlcpcb_placement_check.py](../../tools/jlcpcb_placement_check.py).
 
 | Part | Look for |
 |---|---|
